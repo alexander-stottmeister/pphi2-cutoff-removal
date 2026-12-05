@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-labelledby="figtitle figdesc">
-<title id="figtitle">Where the super-polynomial rate comes from</title>
-<desc id="figdesc">Left: the filter kernel |W_gamma(t)| on log-log axes with its envelope and the fixed powers t^-2 and t^-6 anchored on it. Right: the exponential and filter-tail summands of Psi_gamma(d), with the trivial bound 2 dashed.</desc>
+<title id="figtitle">Cutoff comparison at the gap exponent</title>
+<desc id="figdesc">The left panel shows the fixed filter and its envelope. The right panel plots the bound D exp(-gamma d) on the local state error and the two terms in the fixed-filter estimate. All three use gamma = M = 1.</desc>
 <style>
   text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-       fill:#1f2328}
-  .mut{fill:#6e7781} .sm{font-size:11px} .xs{font-size:9.5px} .b{font-weight:600}
-  .ax{stroke:#d0d7de;stroke-width:1;fill:none}
-  .gr{stroke:#d0d7de;stroke-width:.5;fill:none;opacity:.6}
+       fill:#e6edf3}
+  .mut{fill:#8d96a0} .sm{font-size:11px} .xs{font-size:9.5px} .b{font-weight:600}
+  .ax{stroke:#30363d;stroke-width:1;fill:none}
+  .gr{stroke:#30363d;stroke-width:.5;fill:none;opacity:.6}
 </style>
 <rect width="720" height="400" fill="#0d1117"/>
-<text x="24.00" y="20.00" class="b">Two decay mechanisms, and which one survives</text>
-<text x="700.00" y="20.00" class="mut xs" text-anchor="end">computed from Lemmas 9.1 and 10.5</text>
+<text x="24.00" y="20.00" class="b">Cutoff comparison at the gap exponent</text>
+<text x="700.00" y="20.00" class="mut xs" text-anchor="end">working units, γ = M = 1</text>
 <line x1="60.00" y1="62.00" x2="392.00" y2="62.00" class="gr"/>
 <text x="54.00" y="65.50" class="mut xs" text-anchor="end">1e0</text>
 <line x1="60.00" y1="128.00" x2="392.00" y2="128.00" class="gr"/>
@@ -62,14 +62,20 @@
 <line x1="452.00" y1="62.00" x2="452.00" y2="326.00" class="ax"/>
 <path d="M452.00 71.48 L456.03 73.31 L460.07 74.91 L464.10 76.31 L468.13 77.55 L472.17 78.74 L476.20 79.96 L480.23 81.26 L484.27 82.58 L488.30 83.88 L492.33 85.11 L496.37 86.27 L500.40 87.37 L504.43 88.46 L508.47 89.58 L512.50 90.77 L516.53 92.00 L520.57 93.20 L524.60 94.36 L528.63 95.44 L532.67 96.46 L536.70 97.45 L540.73 98.44 L544.77 99.49 L548.80 100.58 L552.83 101.64 L556.87 102.66 L560.90 103.60 L564.93 104.47 L568.97 105.28 L573.00 106.07 L577.03 106.88 L581.07 107.72 L585.10 108.54 L589.13 109.33 L593.17 110.07 L597.20 110.74 L601.23 111.36 L605.27 111.95 L609.30 112.54 L613.33 113.13 L617.37 113.74 L621.40 114.35 L625.43 114.94 L629.47 115.52 L633.50 116.08 L637.53 116.64 L641.57 117.20 L645.60 117.76 L649.63 118.34 L653.67 118.93 L657.70 119.53 L661.73 120.14 L665.77 120.77 L669.80 121.43 L673.83 122.11 L677.87 122.82 L681.90 123.54 L685.93 124.27 L689.97 124.99 L694.00 125.70" fill="none" stroke="#4493f8" stroke-width="2.2"/>
 <path d="M452.00 80.28 L456.03 83.86 L460.07 87.44 L464.10 91.03 L468.13 94.61 L472.17 98.19 L476.20 101.77 L480.23 105.36 L484.27 108.94 L488.30 112.52 L492.33 116.11 L496.37 119.69 L500.40 123.27 L504.43 126.86 L508.47 130.44 L512.50 134.02 L516.53 137.60 L520.57 141.19 L524.60 144.77 L528.63 148.35 L532.67 151.94 L536.70 155.52 L540.73 159.10 L544.77 162.68 L548.80 166.27 L552.83 169.85 L556.87 173.43 L560.90 177.02 L564.93 180.60 L568.97 184.18 L573.00 187.77 L577.03 191.35 L581.07 194.93 L585.10 198.51 L589.13 202.10 L593.17 205.68 L597.20 209.26 L601.23 212.85 L605.27 216.43 L609.30 220.01 L613.33 223.59 L617.37 227.18 L621.40 230.76 L625.43 234.34 L629.47 237.93 L633.50 241.51 L637.53 245.09 L641.57 248.67 L645.60 252.26 L649.63 255.84 L653.67 259.42 L657.70 263.01 L661.73 266.59 L665.77 270.17 L669.80 273.76 L673.83 277.34 L677.87 280.92 L681.90 284.50 L685.93 288.09 L689.97 291.67 L694.00 295.25" fill="none" stroke="#db6d28" stroke-width="2" stroke-dasharray="4 2"/>
-<line x1="476.20" y1="62.00" x2="476.20" y2="326.00" class="" stroke="#3fb950" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="480.20" y="72.00" class="xs" fill="#3fb950">d₀</text>
+<line x1="452.00" y1="108.88" x2="513.10" y2="326.00" class="" stroke="#3fb950" stroke-width="2.2"/>
+<circle cx="452.00" cy="108.88" r="2.50" fill="#3fb950"/>
+<line x1="476.20" y1="62.00" x2="476.20" y2="326.00" class="" stroke="#8d96a0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="480.20" y="72.00" class="xs mut">d₀</text>
 <line x1="452.00" y1="151.07" x2="694.00" y2="151.07" class="" stroke="#8d96a0" stroke-width="1" stroke-dasharray="6 3"/>
 <text x="690.00" y="146.07" class="xs mut" text-anchor="end">trivial bound 2</text>
-<text x="452.00" y="40.00" class="sm b">Ψ_γ(d) , split into its two summands</text>
-<text x="452.00" y="54.00" class="xs" fill="#4493f8">filter tail</text>
-<text x="514.00" y="54.00" class="xs" fill="#db6d28">exponential part</text>
-<text x="573.00" y="358.00" class="mut sm" text-anchor="middle">d = dist(O, {g &lt; 1})</text>
-<text x="452.00" y="374.00" class="xs mut">One admissible χ; Lemma 9.1 leaves χ free and the constants</text>
-<text x="452.00" y="388.00" class="xs mut">depend on it. Ψ_γ is an upper bound, not a measured decay.</text>
+<text x="452.00" y="40.00" class="sm b">The endpoint bound and the fixed-filter terms</text>
+<line x1="452.00" y1="51.00" x2="462.00" y2="51.00" class="" stroke="#3fb950" stroke-width="2"/>
+<text x="466.00" y="54.00" class="xs">D exp(−γd)</text>
+<line x1="540.00" y1="51.00" x2="550.00" y2="51.00" class="" stroke="#4493f8" stroke-width="2"/>
+<text x="554.00" y="54.00" class="xs">filter tail</text>
+<line x1="610.00" y1="51.00" x2="620.00" y2="51.00" class="" stroke="#db6d28" stroke-width="2"/>
+<text x="624.00" y="54.00" class="xs">filter exponential</text>
+<text x="573.00" y="358.00" class="mut sm" text-anchor="middle">d (radius of cutoff agreement around O)</text>
+<text x="452.00" y="374.00" class="xs mut">D = 24M / [γ (1 − exp(−γ))] in the endpoint bound.</text>
+<text x="452.00" y="388.00" class="xs mut">The two fixed-filter terms add to Ψγ above d₀.</text>
 </svg>

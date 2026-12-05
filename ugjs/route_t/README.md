@@ -1,5 +1,12 @@
 # Route T: a note for Phase C3 of `../PLAN.md`
 
+**5 December 2026.** This note describes an alternative to the November proof.
+The revised Part I derives the sharp-time interaction moment by comparing cutoffs
+on growing intervals. It proves local convergence at the gap exponent and purity of the
+limiting vacuum. In Route T's derivative formula, the filter integral acts on an
+individual vector. The account below records the scope and audits of the November
+note. [Current Part I manuscript](../../part_i/main.pdf)
+
 `route_t.tex` (33 pages) was commissioned by the author on 23 November 2026, after the status
 council of 22 November proposed "Route T" as the content of Phase C3. It was written by an AI
 agent (Claude Opus), audited the same day by two other agents that had written none of it, revised,
@@ -7,7 +14,7 @@ re-checked by both, revised once more for the re-checks' MINOR points, and confi
 the two on 24 November. **Nothing in it has been read by a human, and it is not integrated into
 the record: `../../part_i/main.tex` and its Theorem 12.2 are unchanged by it.**
 
-## What it shows
+## What the November audits established
 
 Its Theorem T.2 is "proved, conditional on" the imports A1–A8 of the record (A8(iv) used only in
 the cases P1–P4, A8(iv)-T not used, A2 used at two times placed asymmetrically in a slab), the
@@ -64,13 +71,27 @@ the interior functions as functions of finitely many fields; for other bounded f
 printed basis is the Remark after Theorem V.15, which the source does not prove. The record's
 Lemma 4.1 relies on this. Step 1 of the proof of Lemma T.15(ii) of the note derives the two-time case it
 uses from the bounded case of Theorem V.15 by approximation; by the auditor's remark the same
-argument would serve the record's Lemma 4.1. It is not yet in the record.
+argument would serve the record's Lemma 4.1. The December edition of Part I now gives
+the measurable extension there.
 
 ## Build
 
+Run the following command three times for the 5 December edition. The date on
+the title page records the original note of 23 November.
+
 ```sh
-SOURCE_DATE_EPOCH=1795392000 FORCE_SOURCE_DATE=1 pdflatex route_t.tex   # x3
+SOURCE_DATE_EPOCH=1796428800 FORCE_SOURCE_DATE=1 pdflatex route_t.tex
 ```
 
-Three passes reproduce the committed PDF under pdfTeX 1.40.29 (TeX Live 2026): 33 pages, no
-errors, no overfull boxes, no undefined references.
+The December PDF was built with pdfTeX 1.40.26 (TeX Live 2025/dev/Debian) and
+Computer Modern Super Type 1 fonts. It has 33 pages, measures 783,280 bytes, and
+has no unresolved references or citations. Its SHA-256 is
+`69a0f05617157fe2747c6f25f6f2f35d2d4287e0397facac8a762faa5a9bc7a5`.
+
+The November edition used the following command three times with pdfTeX 1.40.29
+(TeX Live 2026). That build produced 33 pages with no errors, overfull boxes or
+undefined references.
+
+```sh
+SOURCE_DATE_EPOCH=1795392000 FORCE_SOURCE_DATE=1 pdflatex route_t.tex
+```

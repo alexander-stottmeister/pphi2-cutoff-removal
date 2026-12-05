@@ -8,11 +8,7 @@ Documentation for a Hamiltonian proof that the net of spatially cutoff P(φ)₂ 
 states converges in norm on every local algebra. This is a research record, not a
 published paper.
 
-> **Read this first.** Theorem 12.2 is an implication from the eight printed imports A1–A8
-> of §2.4, with one GJS theorem imported since 7 November 2026: Theorem 1.1.7, which is also
-> used across strips transverse to the time-zero line, a case its printed proof does not reach
-> (A8(iv)-T). The uniform local moment is a theorem of the record (Appendix D); the former
-> moment input U_GJS is retired.
+> **5 December 2026.** Theorem 12.2 gives exponential convergence and a pure, gapped limiting vacuum. All five conclusions use the time-separated case of the classical clustering theorem. Appendix D also gives two proofs of a uniform sharp-time moment for general spacetime cutoffs, and a weaker exponential estimate for the particular transverse covariance used in D.4. Their source assumptions are stated separately. [Proof and source dependencies](imports.md)
 >
 > **21 November 2026.** An audit of 9 November found the record's free-field layer (momentum
 > field, free Hamiltonian, the action of translations, parity and dilations) used without
@@ -37,9 +33,7 @@ averaging — converges in norm on every local algebra A(O),
 \lim_{g\in\mathcal G}\ \bigl\|(\omega_g-\omega_\infty)|_{\mathfrak A(O)}\bigr\| = 0 ,
 ```
 
-with a super-polynomial rate in dist(O, {g < 1}), given by an explicit formula in unevaluated constants: those of the imported GJS Theorem 1.1.7 and the stability constant S₂ (Definition N.14), finite by Theorem C.5; Appendix A also names V_*, which the record bounds explicitly, and the filter of Lemma 9.1. The limit is locally normal,
-translation invariant, ℤ₂ invariant for even P, and a ground state of the Glimm–Jaffe
-dynamics in the spectral sense.
+with error bounded by D exp(−m₁d). Here d is the distance from O to the edge of the plateau and m₁ is the uniform gap lower bound in working coordinates. The limit is locally normal, translation invariant, invariant under the field-sign symmetry for even P, and a pure ground state of the Glimm–Jaffe dynamics. In its own representation the ground vector is unique up to scalar multiples and the excitation gap is at least m₁. Uniqueness among all locally normal ground states and the optimal decay exponent remain open. [Constants and units](notation.md)
 
 ## Where to go
 
@@ -53,17 +47,10 @@ dynamics in the spectral sense.
 | [Provenance](provenance.md) | gates, corrections history, the citation dossiers |
 | [Figures](interactive/index.html) | eight interactive illustrations of the main results |
 
-The manuscript itself is [`part_i/main.pdf`](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_i/main.pdf) (127 pp, document of
-record).
+The manuscript itself is [`part_i/main.pdf`](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_i/main.pdf).
 
 ## The shape of the proof
 
-The route is Hamiltonian rather than Euclidean. Two uniform inputs are established over
-the cutoff class — a local interaction moment (M₂, Theorem 5.1, from Theorem D.4) and a gap
-(G, Theorem 7.8, from Theorem D.3) — and then a *local perturbations perturb locally* estimate is run along an affine
-path of cutoffs. The LPPL step rests on two exact ingredients rather than approximate
-ones: an exact inverse-energy filter (Lemma 9.1) that converts the gap into a
-super-polynomially decaying time kernel, and the exact light cone of the cutoff dynamics
-(Proposition 2.7), which confines a time-evolved local observable. Their combination is
-the two-regime bound (Lemma 10.3), and summing it over cells gives the rate function
-Ψ_γ (Lemma 10.5), which decays faster than every polynomial.
+At fixed spatial cutoff the Feynman–Kac–Nelson slab formula and free hypercontractivity give enough integrability to pass the temporal clustering estimate to the ground state. Its decay exponent gives a common lower bound on excitation energies. One can then enlarge a cutoff by one shell and estimate the effect on a distant bounded observable. The bound decays exponentially with distance, while the initial moment bounds grow only polynomially with the size of the interval. Summing the changes and truncating the local interaction gives a uniform sharp-time moment for every spatial cutoff.
+
+Along an affine path between two cutoffs, the gap, this moment bound, and finite propagation give an exponential bound on the change of any bounded local measurement. Completeness of each local dual space produces the limiting state. The spectral measures of centered local observables retain the gap in the limit, which gives a simple vacuum and purity in its representation. The fixed-filter argument illustrated in the figures gives a second, super-polynomial bound. [Imports](imports.md) · [Status](status.md)

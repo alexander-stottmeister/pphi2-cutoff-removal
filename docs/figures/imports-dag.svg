@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" role="img" aria-labelledby="figtitle figdesc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 538" width="720" height="538" role="img" aria-labelledby="figtitle figdesc">
 <title id="figtitle">The import graph</title>
-<desc id="figdesc">A1-A8 and the spine of Part I. Everything whose proof chain reaches A8, the GJS package, rests on its printed statements. Since 7 November 2026 one GJS theorem is used by a proof, Theorem 1.1.7; item (vi), U_GJS, is retired.</desc>
+<desc id="figdesc">Parallel clustering provides a cutoff-independent excitation gap. The gap, finite-volume estimates and locality yield a uniform interaction moment, an exponential cutoff comparison, and a pure gapped limiting vacuum.</desc>
 <style>
   text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
        fill:#1f2328}
@@ -8,102 +8,87 @@
   .ax{stroke:#d0d7de;stroke-width:1;fill:none}
   .gr{stroke:#d0d7de;stroke-width:.5;fill:none;opacity:.6}
 </style>
-<rect width="720" height="470" fill="#ffffff"/>
+<rect width="720" height="538" fill="#ffffff"/>
 <text x="28.00" y="26.00" class="b">What Theorem 12.2 rests on</text>
 <text x="696.00" y="26.00" class="mut xs" text-anchor="end">generated from part_i/main.tex</text>
 <rect x="28.00" y="38.00" width="10.00" height="10.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.2" rx="2"/>
-<text x="43.00" y="47.00" class="xs" fill="#8250df">proof chain reaches A8 — rests on the GJS imports</text>
+<text x="43.00" y="47.00" class="xs" fill="#8250df">references reach the GJS input</text>
 <rect x="268.00" y="38.00" width="10.00" height="10.00" fill="#ffffff" stroke="#1a7f37" stroke-width="1.2" rx="2"/>
-<text x="283.00" y="47.00" class="xs" fill="#1a7f37">independent of A8</text>
+<text x="283.00" y="47.00" class="xs" fill="#1a7f37">no reference path to A8</text>
 <rect x="400.00" y="38.00" width="10.00" height="10.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2" rx="2"/>
 <text x="415.00" y="47.00" class="xs mut">imported statement</text>
-<path d="M386.0 83.0 C 386.0 74.0, 58.0 74.0, 58.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M632.0 83.0 C 632.0 74.0, 58.0 74.0, 58.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M58.0 83.0 C 58.0 74.0, 222.0 74.0, 222.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M140.0 83.0 C 140.0 74.0, 222.0 74.0, 222.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M632.0 83.0 C 632.0 74.0, 222.0 74.0, 222.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M304.0 83.0 C 304.0 74.0, 222.0 74.0, 222.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M222.0 83.0 C 222.0 74.0, 304.0 74.0, 304.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M58.0 83.0 C 58.0 74.0, 386.0 74.0, 386.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M58.0 83.0 C 58.0 74.0, 468.0 74.0, 468.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M550.0 83.0 C 550.0 74.0, 632.0 74.0, 632.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M58.0 83.0 C 58.0 74.0, 632.0 74.0, 632.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M140.0 83.0 C 140.0 74.0, 632.0 74.0, 632.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M304.0 83.0 C 304.0 74.0, 632.0 74.0, 632.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M222.0 83.0 C 222.0 74.0, 632.0 74.0, 632.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M100.0 159.0 C 100.0 112.0, 632.0 112.0, 632.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M100.0 217.0 C 100.0 141.0, 632.0 141.0, 632.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M400.0 188.0 C 400.0 126.5, 632.0 126.5, 632.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M400.0 420.0 C 400.0 242.5, 632.0 242.5, 632.0 65.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M632.0 83.0 C 632.0 112.0, 100.0 112.0, 100.0 141.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M140.0 83.0 C 140.0 126.5, 400.0 126.5, 400.0 170.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M632.0 83.0 C 632.0 126.5, 400.0 126.5, 400.0 170.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M58.0 83.0 C 58.0 141.0, 100.0 141.0, 100.0 199.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M100.0 275.0 C 100.0 280.5, 400.0 280.5, 400.0 286.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M400.0 246.0 C 400.0 280.5, 100.0 280.5, 100.0 315.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M400.0 304.0 C 400.0 309.5, 100.0 309.5, 100.0 315.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M100.0 333.0 C 100.0 338.5, 400.0 338.5, 400.0 344.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M400.0 304.0 C 400.0 324.0, 400.0 324.0, 400.0 344.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M550.0 83.0 C 550.0 242.5, 400.0 242.5, 400.0 402.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M58.0 83.0 C 58.0 242.5, 400.0 242.5, 400.0 402.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M632.0 83.0 C 632.0 242.5, 400.0 242.5, 400.0 402.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M222.0 83.0 C 222.0 242.5, 400.0 242.5, 400.0 402.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M100.0 159.0 C 100.0 280.5, 400.0 280.5, 400.0 402.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M100.0 391.0 C 100.0 396.5, 400.0 396.5, 400.0 402.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M100.0 217.0 C 100.0 309.5, 400.0 309.5, 400.0 402.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M400.0 188.0 C 400.0 295.0, 400.0 295.0, 400.0 402.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M400.0 362.0 C 400.0 382.0, 400.0 382.0, 400.0 402.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M468.0 83.0 C 468.0 257.0, 100.0 257.0, 100.0 431.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M100.0 217.0 C 100.0 324.0, 100.0 324.0, 100.0 431.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<path d="M400.0 420.0 C 400.0 425.5, 100.0 425.5, 100.0 431.0" fill="none" stroke="#d0d7de" stroke-width="1"/>
-<rect x="21.00" y="63.00" width="74.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
-<text x="58.00" y="78.00" class="sm b" text-anchor="middle" fill="#1f2328">A1</text>
-<rect x="103.00" y="63.00" width="74.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
-<text x="140.00" y="78.00" class="sm b" text-anchor="middle" fill="#1f2328">A2</text>
-<rect x="185.00" y="63.00" width="74.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
-<text x="222.00" y="78.00" class="sm b" text-anchor="middle" fill="#1f2328">A3</text>
-<rect x="267.00" y="63.00" width="74.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
-<text x="304.00" y="78.00" class="sm b" text-anchor="middle" fill="#1f2328">A4</text>
-<rect x="349.00" y="63.00" width="74.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
-<text x="386.00" y="78.00" class="sm b" text-anchor="middle" fill="#1f2328">A5</text>
-<rect x="431.00" y="63.00" width="74.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
-<text x="468.00" y="78.00" class="sm b" text-anchor="middle" fill="#1f2328">A6</text>
-<rect x="513.00" y="63.00" width="74.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
-<text x="550.00" y="78.00" class="sm b" text-anchor="middle" fill="#1f2328">A7</text>
-<rect x="595.00" y="63.00" width="74.00" height="22.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
-<text x="632.00" y="78.00" class="sm b" text-anchor="middle" fill="#8250df">A8</text>
-<rect x="16.00" y="139.00" width="168.00" height="22.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
-<text x="100.00" y="154.00" class="sm b" text-anchor="middle" fill="#8250df">Prop 3.2</text>
-<text x="192.00" y="154.00" class="xs mut">dimensionless weak-coupling reduction</text>
-<rect x="316.00" y="168.00" width="168.00" height="22.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
-<text x="400.00" y="183.00" class="sm b" text-anchor="middle" fill="#8250df">Thm 5.1</text>
-<text x="492.00" y="183.00" class="xs mut">uniform local interaction moment (M$_2$)</text>
-<rect x="16.00" y="197.00" width="168.00" height="22.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
-<text x="100.00" y="212.00" class="sm b" text-anchor="middle" fill="#8250df">Thm 7.8</text>
-<text x="192.00" y="212.00" class="xs mut">uniform gap (G)</text>
-<rect x="316.00" y="226.00" width="168.00" height="22.00" fill="#ffffff" stroke="#1a7f37" stroke-width="1.4" rx="4"/>
-<text x="400.00" y="241.00" class="sm b" text-anchor="middle" fill="#1a7f37">Lemm 9.1</text>
-<text x="492.00" y="241.00" class="xs mut">exact inverse-energy filter</text>
-<rect x="16.00" y="255.00" width="168.00" height="22.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
-<text x="100.00" y="270.00" class="sm b" text-anchor="middle" fill="#8250df">Lemm 10.3</text>
-<text x="192.00" y="270.00" class="xs mut">two-regime bound</text>
-<rect x="316.00" y="284.00" width="168.00" height="22.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
-<text x="400.00" y="299.00" class="sm b" text-anchor="middle" fill="#8250df">Prop 10.4</text>
-<text x="492.00" y="299.00" class="xs mut">one-path estimate</text>
-<rect x="16.00" y="313.00" width="168.00" height="22.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
-<text x="100.00" y="328.00" class="sm b" text-anchor="middle" fill="#8250df">Lemm 10.5</text>
-<text x="192.00" y="328.00" class="xs mut">the rate function is super-polynomial</text>
-<rect x="316.00" y="342.00" width="168.00" height="22.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
-<text x="400.00" y="357.00" class="sm b" text-anchor="middle" fill="#8250df">Thm 11.1</text>
-<text x="492.00" y="357.00" class="xs mut">full-net convergence with rate</text>
-<rect x="16.00" y="371.00" width="168.00" height="22.00" fill="#ffffff" stroke="#1a7f37" stroke-width="1.4" rx="4"/>
-<text x="100.00" y="386.00" class="sm b" text-anchor="middle" fill="#1a7f37">Prop 12.1</text>
-<text x="192.00" y="386.00" class="xs mut">exact spectral passage</text>
-<rect x="316.00" y="400.00" width="168.00" height="22.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
-<text x="400.00" y="415.00" class="sm b" text-anchor="middle" fill="#8250df">Thm 12.2</text>
-<text x="492.00" y="415.00" class="xs mut">Main Theorem</text>
-<rect x="16.00" y="429.00" width="168.00" height="22.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
-<text x="100.00" y="444.00" class="sm b" text-anchor="middle" fill="#8250df">Thm 13.2</text>
-<text x="192.00" y="444.00" class="xs mut">conditional exclusion of a two-phase…</text>
-<text x="632.00" y="56.00" class="xs b" text-anchor="middle" fill="#8250df">one GJS theorem: 1.1.7</text>
+<line x1="28.00" y1="62.00" x2="47.00" y2="62.00" class="" stroke="#8250df" stroke-dasharray="4 3"/>
+<text x="52.00" y="65.00" class="xs mut">cutoff gap supplied by Theorem 7.8 in this model</text>
+<path d="M576 96 C 576 115.5, 216.0 115.5, 216.0 128" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M54 96 C 54 115.5, 216.0 115.5, 216.0 128" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M402 96 C 402 115.5, 216.0 115.5, 216.0 128" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M663 96 C 663 115.5, 216.0 115.5, 216.0 128" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M489 96 C 489 115.5, 216.0 115.5, 216.0 128" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M315 96 C 315 115.5, 503.99999999999994 115.5, 503.99999999999994 128" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M228 96 C 228 115.5, 503.99999999999994 115.5, 503.99999999999994 128" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M141 96 C 141 141.5, 360.0 141.5, 360.0 180" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M663 96 Q 690 96, 690 122 L 690 171 Q 690 197, 454.0 197" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M503.99999999999994 162 C 503.99999999999994 171.0, 360.0 171.0, 360.0 180" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M216.0 162 C 216.0 171.0, 360.0 171.0, 360.0 180" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M360.0 214 C 360.0 223.0, 216.0 223.0, 216.0 232" fill="none" stroke-width="1" stroke="#8250df" stroke-dasharray="4 3"/>
+<path d="M360.0 214 C 360.0 223.0, 503.99999999999994 223.0, 503.99999999999994 232" fill="none" stroke-width="1" stroke="#8250df" stroke-dasharray="4 3"/>
+<path d="M503.99999999999994 266 C 503.99999999999994 275.0, 360.0 275.0, 360.0 284" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M598.0 145 Q 633 145, 633 171 L 633 275 Q 633 301, 454.0 301" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M216.0 266 C 216.0 275.0, 360.0 275.0, 360.0 284" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M360.0 318 C 360.0 327.0, 360.0 327.0, 360.0 336" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M360.0 370 C 360.0 379.0, 360.0 379.0, 360.0 388" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M360.0 422 C 360.0 431.0, 216.0 431.0, 216.0 440" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M503.99999999999994 474 C 503.99999999999994 483.0, 360.0 483.0, 360.0 492" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M266.0 197 Q 72 197, 72 223 L 72 483 Q 72 509, 266.0 509" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<path d="M216.0 474 C 216.0 483.0, 360.0 483.0, 360.0 492" fill="none" stroke-width="1" stroke="#d0d7de"/>
+<rect x="18.00" y="75.00" width="72.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
+<text x="54.00" y="90.00" class="sm b" text-anchor="middle" fill="#1f2328">A1</text>
+<rect x="105.00" y="75.00" width="72.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
+<text x="141.00" y="90.00" class="sm b" text-anchor="middle" fill="#1f2328">A2</text>
+<rect x="192.00" y="75.00" width="72.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
+<text x="228.00" y="90.00" class="sm b" text-anchor="middle" fill="#1f2328">A3</text>
+<rect x="279.00" y="75.00" width="72.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
+<text x="315.00" y="90.00" class="sm b" text-anchor="middle" fill="#1f2328">A4</text>
+<rect x="366.00" y="75.00" width="72.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
+<text x="402.00" y="90.00" class="sm b" text-anchor="middle" fill="#1f2328">A5</text>
+<rect x="453.00" y="75.00" width="72.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
+<text x="489.00" y="90.00" class="sm b" text-anchor="middle" fill="#1f2328">A6</text>
+<rect x="540.00" y="75.00" width="72.00" height="22.00" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4" rx="4"/>
+<text x="576.00" y="90.00" class="sm b" text-anchor="middle" fill="#1f2328">A7</text>
+<rect x="627.00" y="75.00" width="72.00" height="22.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
+<text x="663.00" y="90.00" class="sm b" text-anchor="middle" fill="#8250df">A8</text>
+<rect x="122.00" y="128.00" width="188.00" height="34.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
+<text x="216.00" y="143.00" class="sm b" text-anchor="middle" fill="#8250df">Proposition 3.2</text>
+<text x="216.00" y="155.00" class="xs mut" text-anchor="middle">Weak-coupling reduction</text>
+<rect x="410.00" y="128.00" width="188.00" height="34.00" fill="#ffffff" stroke="#1a7f37" stroke-width="1.4" rx="4"/>
+<text x="504.00" y="143.00" class="sm b" text-anchor="middle" fill="#1a7f37">Lemma 4.5</text>
+<text x="504.00" y="155.00" class="xs mut" text-anchor="middle">Finite-volume moment bounds</text>
+<rect x="266.00" y="180.00" width="188.00" height="34.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
+<text x="360.00" y="195.00" class="sm b" text-anchor="middle" fill="#8250df">Theorem 7.8</text>
+<text x="360.00" y="207.00" class="xs mut" text-anchor="middle">Common cutoff gap</text>
+<rect x="122.00" y="232.00" width="188.00" height="34.00" fill="#ffffff" stroke="#1a7f37" stroke-width="1.4" rx="4"/>
+<text x="216.00" y="247.00" class="sm b" text-anchor="middle" fill="#1a7f37">Proposition 8.2</text>
+<text x="216.00" y="259.00" class="xs mut" text-anchor="middle">Ground-state derivative</text>
+<rect x="410.00" y="232.00" width="188.00" height="34.00" fill="#ffffff" stroke="#1a7f37" stroke-width="1.4" rx="4"/>
+<text x="504.00" y="247.00" class="sm b" text-anchor="middle" fill="#1a7f37">Lemma 10.6</text>
+<text x="504.00" y="259.00" class="xs mut" text-anchor="middle">Local reduced-inverse estimate</text>
+<rect x="266.00" y="284.00" width="188.00" height="34.00" fill="#ffffff" stroke="#1a7f37" stroke-width="1.4" rx="4"/>
+<text x="360.00" y="299.00" class="sm b" text-anchor="middle" fill="#1a7f37">Theorem 10.7</text>
+<text x="360.00" y="311.00" class="xs mut" text-anchor="middle">Uniform sharp-time moment</text>
+<rect x="266.00" y="336.00" width="188.00" height="34.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
+<text x="360.00" y="351.00" class="sm b" text-anchor="middle" fill="#8250df">Proposition 10.8</text>
+<text x="360.00" y="363.00" class="xs mut" text-anchor="middle">Complex-time cutoff comparison</text>
+<rect x="266.00" y="388.00" width="188.00" height="34.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
+<text x="360.00" y="403.00" class="sm b" text-anchor="middle" fill="#8250df">Proposition 10.10</text>
+<text x="360.00" y="415.00" class="xs mut" text-anchor="middle">Comparison at the gap exponent</text>
+<rect x="122.00" y="440.00" width="188.00" height="34.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
+<text x="216.00" y="455.00" class="sm b" text-anchor="middle" fill="#8250df">Theorem 11.1</text>
+<text x="216.00" y="467.00" class="xs mut" text-anchor="middle">Local norm limit</text>
+<rect x="410.00" y="440.00" width="188.00" height="34.00" fill="#ffffff" stroke="#1a7f37" stroke-width="1.4" rx="4"/>
+<text x="504.00" y="455.00" class="sm b" text-anchor="middle" fill="#1a7f37">Proposition 12.1</text>
+<text x="504.00" y="467.00" class="xs mut" text-anchor="middle">Ground-state criterion</text>
+<rect x="266.00" y="492.00" width="188.00" height="34.00" fill="#f3eefc" stroke="#8250df" stroke-width="1.4" rx="4"/>
+<text x="360.00" y="507.00" class="sm b" text-anchor="middle" fill="#8250df">Theorem 12.2</text>
+<text x="360.00" y="519.00" class="xs mut" text-anchor="middle">Pure gapped limiting vacuum</text>
+<text x="663.00" y="69.00" class="xs b" text-anchor="middle" fill="#8250df">parallel clustering</text>
 </svg>

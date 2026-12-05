@@ -30,7 +30,21 @@ The two structured reconstructions follow Lamport's hierarchical proof format.
 
 ## Corrections history
 
-The point of publishing this is that the errors are part of the record.
+- **5 December 2026.** The revised main proof derives a common energy gap from
+  parallel clustering. Comparing cutoffs on successively larger intervals gives the
+  uniform sharp-time interaction moment. Appendix D retains the earlier proof using
+  a transverse sharp-time estimate. Its additional time-smoothing argument gives a
+  uniform moment for general spacetime cutoffs under fully integrated clustering.
+  Theorem D.7 gives an independent proof of this moment by clearing and restoring
+  the interaction in a disk. It uses single-time clustering for general compact
+  spacetime cutoffs, including at a nearby weak coupling.
+  A compact-time filter proves exponential convergence at the common gap exponent.
+  Passing the centered spectral
+  measures to the limit gives a simple gapped vacuum in its own representation and
+  proves purity. The revision also repairs the vector integral in Lemma 9.1, the
+  extension of the Feynman–Kac–Nelson formula to measurable insertions, and the strip
+  and scaling formulas in Appendix D. The human reading record for the GJS pages
+  remains open. [Result inventory](results.md) · [Source checks](imports.md)
 
 - **v0 → v1 merge** (9 Aug 2026): filter-transform sign corrected to +1/E; a spurious
   factor ½ removed from the one-path bound; an unnecessary g″ detour eliminated; the
@@ -91,9 +105,10 @@ decomposition, which moved to the Part II documents.
 
 ## The citation dossiers
 
-Every load-bearing citation is matched to an image of the page it is taken from, at the
-theorem actually used, except GJ3 p. 205, GJ71 p. 255 and Rosen70 p. 158, cited since
-23 November 2026 (`part_i/README.md`, gate GA, G4). The dossier sources are in the repository; the page images are
+The November dossier matched the citations supporting its proof to images of the pages
+used, except GJ3 p. 205, GJ71 p. 255 and Rosen70 p. 158 (`part_i/README.md`, gate GA,
+G4). The December extension of the Feynman–Kac–Nelson formula also cites GRS p. 132
+for the Sobolev norm. The dossier sources are in the repository; the page images are
 not — they are third-party copyrighted material, and the JSTOR scans additionally carry
 a watermark naming the downloading institution. Building a dossier without the corpus
 gives a framed placeholder naming each missing file, with every claim, page reference

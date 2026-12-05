@@ -45,17 +45,14 @@ export function toggle(host, { label, checked = true }) {
   };
 }
 
-/** The standing honesty banner.  Every figure page carries it; none may omit it. */
+/** Shared link from each illustration to the proof and its source status. */
 export function banner(host) {
   const d = document.createElement("div");
   d.className = "banner";
-  d.innerHTML = "<b>This is an illustration, not evidence.</b> Theorem 12.2 is " +
-    "an implication from the printed imports A1\u2013A8, with one GJS theorem imported since " +
-    "7 November 2026 (Theorem 1.1.7; the former moment input U_GJS is retired); the human " +
-    "page readings of audit item C5 are open, the work is " +
-    "AI-assisted and human verification of it is ongoing. Figures show bounds and " +
-    "structure, never a measured property of any state. " +
-    '<a href="../status.html">Status</a>.';
+  d.innerHTML = "These figures illustrate the estimates of Part I. Parallel clustering " +
+    "gives the common energy gap. Local cutoff comparison proves convergence at the gap exponent. " +
+    "The human check of the Glimm–Jaffe–Spencer quotations remains open. " +
+    '<a href="../status.html">Proof and source status</a>.';
   host.prepend(d);
 }
 

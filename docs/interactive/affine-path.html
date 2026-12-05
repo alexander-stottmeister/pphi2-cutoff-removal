@@ -23,15 +23,12 @@
   <p>The path has to stay in the class for this to mean anything, and it does:
   0 ≤ g<sub>s</sub> ≤ 1 pointwise because the constraint is convex, and the support is
   contained in the union of the two supports, so it stays compact. That is Lemma 3.1.</p>
-  <p><b>This is also where the source's own affine path lives.</b> The source proves its
-  Theorem 1.1.1 along exactly this construction — the affine path h₁ + α(h₂ − h₁) between
-  two arbitrary cutoffs of its class — and applies its Theorem 1.1.7 at <em>every</em>
-  cutoff of that path with one h-independent constant. The scope amendment of 5 September
-  2026 read the cutoff-uniform quantifier of the former moment input A8(vi), U_GJS, off
-  these pages; from 31 October 2026 A8(vi) was read off the printed Theorem 1.1.11
-  (p. 596). On 7 November 2026 A8(vi) was retired: Appendix D derives the moment bounds
-  from Theorem 1.1.7. The passages are kept as corroboration (A8(vii′)) and are used in no
-  proof.</p>
+  <p>The historical Euclidean comparison also interpolates between cutoffs. The
+  5 December Hamiltonian proof compares cutoffs that agree near a local observable.
+  Adding the distant interaction shell by shell first bounds the local moments.
+  Along the path between the two whole cutoffs, a time average supported before
+  the signal from each shell arrives cancels in the real state derivative. The
+  error then decays at the common gap exponent. <a href="../imports.html">Source assumptions</a></p>
   <p class="cite">The passages are quoted verbatim in A8(vii′); see
   <a href="../imports.html">imports</a>.</p>
 </main>
@@ -93,8 +90,7 @@ function draw() {
     `— convexity of the constraint, so the path never leaves the class\n` +
     `supp g_s ⊆ supp g ∪ supp g′ :  |x| ≤ ${supp.toFixed(2)} ` +
     `≤ ${(Math.max(A, B) + rm).toFixed(2)}  — still compact\n` +
-    `the source applies its Theorem 1.1.7 at every s along this path, with one constant ` +
-    `independent of the cutoff`;
+    `the common gap controls the real state derivative at every interior path parameter`;
 }
 guard(draw, out);
 </script>

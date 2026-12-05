@@ -1,4 +1,39 @@
-# Part I — unified manuscript (`part_i/main.tex`)
+# Part I — removal of the spatial cutoff
+
+## Council revision of 5 December 2026
+
+Theorem 12.2 proves that the full net of weakly coupled spatial cutoffs converges in norm on each local observable algebra. When the cutoff is one throughout a distance `d` around the observation interval, the error is at most `D exp(−m₁d)` in working units. The constant `D` is independent of the cutoff, the interval and the distance. The limiting vacuum is pure. Its time-translation generator has a simple eigenvalue at zero and no positive spectrum below `m₁`. [Manuscript](main.pdf) · [LaTeX source](main.tex)
+
+| Question | What the revised proofs establish |
+| --- | --- |
+| Which Euclidean input does the main theorem use? | At each fixed spatial cutoff, two groups of fields are separated in time, and all fields within a group are observed at a single time. The common exponential decay rate gives a uniform lower bound on the cutoff energy gaps. Finite-slab smoothing supplies the prefactor needed at each fixed cutoff. See Lemma 4.5, Theorem 7.8 and Remark 7.9. |
+| How can the sharp-time interaction be bounded uniformly? | A preliminary estimate grows polynomially with the size of the box. Adding a distant shell of interaction changes bounded local measurements by exponentially little. Applying that comparison to bounded truncations, and using a fourth moment for the discarded part, yields a convergent series for the uniform second moment. The same proof gives all finite moments at compact spatial cutoffs, including measurable ones. See Lemma 10.6 and Theorem 10.7. |
+| Why does the cutoff error decay at the full gap exponent? | The derivative of a local expectation involves the real part of an inverse-energy matrix element. A compact time average cancels exactly within the spacelike interval. On the excited spectrum its remaining multiplier has modulus at most `1/cosh(m₁r)` at distance `r`. Summing the cells gives `D = 24M/[m₁(1−exp(−m₁))]`. The argument also covers the energy-weighted moment used by Route T. See Proposition 10.10. |
+| What happens for cutoffs that also vary in time? | Under clustering for fully time-integrated fields, Theorem D.5 gives a uniform sharp-time second moment. Corollary D.6 gives exponential decay at rate `m₁/64` for the particular transverse covariance used in D.4. Theorem D.7 gives all finite moments by conditioning in a disk. Its source input uses single-time groups at all compact spacetime cutoffs, including a nearby coupling in the open region. The original explicit box constant in D.4 retains its transverse hypothesis. |
+| What does this imply for other phases? | If the stated Hamiltonian phase classification (B3) and (B4) holds at an even coupling with the specified finite-cutoff inputs, no tail of the smooth plateau net has a common positive gap. There is an increasing cofinal sequence along which the gaps tend to zero. See Corollary 13.4. |
+
+**Repairs.** The filter represents the inverse on each Hilbert-space vector. Slab insertions use bounded approximation, positivity, and an extended pairing when the insertion is unbounded. The manuscript also corrects the side-strip assignments, degree convention, change of units, fixed-support stability condition and the source of the spatial translation convention. It derives cutoff independence of the local dynamics from the Trotter product and finite propagation. The free constant in the interaction second moment is attained by an interval indicator. [Assumptions and source readings](../docs/imports.md)
+
+**Review scope.** Six council members worked on mathematical repairs and adversarial checks. Independent checks covered the finite-slab transfer, shell summation, spectral multiplier, GNS gap and purity, finite-box smoothing, and the conditional Gaussian argument. The classical weak-coupling estimate and the source identifications remain inputs. The general transverse GJS theorem with its original constants, the best possible decay rate, and uniqueness among ground states in other representations remain open here. The thirteen source transcription verdicts in C5 are reserved for a human second reader. [C5 reading record](C5_reading_record.md)
+
+## Build and verification
+
+Run in `part_i` with pdfLaTeX and the scalable Computer Modern Super Type 1 fonts installed.
+
+```sh
+export SOURCE_DATE_EPOCH=1796428800 FORCE_SOURCE_DATE=1
+for pass in 1 2 3; do
+  pdflatex -halt-on-error -no-shell-escape -interaction=batchmode main.tex || exit 1
+done
+```
+
+The December PDF was built with pdfTeX 1.40.26 (TeX Live 2025/dev/Debian). It has 144 pages. Two three-pass builds in separate output directories produced identical bytes, with SHA-256 `e84e13eeba45cfe35a89d8fcc4f2885362eae89531000e2cf53e38862a3fc52d`. The final log has zero unresolved references, undefined citations, missing characters, duplicate destinations or overfull boxes. All 269 manuscript labels point to the recorded PDF page.
+
+The repository's six numerical and algebraic checks cover the affine identity, Wick products, strip geometry, stability estimates, free-field changes of units and Route T. Separate checks of the new compact time average evaluated its Volterra equation on 90 parameter triples and checked the shell count on 5,700 configurations. These computations corroborate particular identities. The analytic proofs are in the manuscript. The result inventory and its page references are generated from the final manuscript and auxiliary file. [Result inventory](../docs/results.md)
+
+## Earlier editions
+
+The dated entries below preserve the claims and audit decisions of the editions they describe.
 
 **Repair addendum (16 August 2026; supersedes earlier unconditional closure
 wording below; itself superseded on 31 October 2026, see "Re-sourcing of A8(vi)" below; that state was superseded on 7 November 2026, see "Integration of Appendix D (2026-11-07)"; for the audit finding of 9 November 2026 see "Status review (2026-11-09 to 2026-11-11)", and for its repair "Free-field appendix (2026-11-11)"; for the audits and corrections of 23 November 2026 (Corollary 12.3 restricted), see "Audit and corrections (2026-11-23)").**  The canonical Main Theorem is an implication from the explicitly
@@ -14,14 +49,6 @@ sources, and citation screenshots are in `../fresh_audit_2026_08_16/`.
 Canonical Part I document of record, assembled per the plan in `../strategy.md`
 ("Part I unification — plan (recorded 2026-08-10)"). All sources stay frozen; this
 folder only adds.
-
-## Build
-
-```sh
-pdflatex main.tex && pdflatex main.tex && pdflatex main.tex
-```
-
-Acceptance: zero unresolved references/citations in the final `.log`.
 
 ## Phase / gate log
 

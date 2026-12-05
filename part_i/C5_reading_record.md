@@ -1,5 +1,7 @@
 # C5 reading record — second human reader, GJS 1974 page images
 
+**5 December 2026.** The revised Theorem 12.2 uses temporal clustering for two single-time groups at fixed spatial cutoff. The box-constant calculation in D.4, the integrated comparisons in D.5–D.6 and the single-time comparisons at general spacetime cutoffs in D.7 have separate source scopes. Remarks on (1.1.16) now explain how to bound the one-point prefactor on the required slabs or finite boxes. This revision leaves all thirteen human verdict fields available for comparison with the source pages. [Current proof and verification record](README.md)
+
 **Purpose.** Audit closure item C5 (Part I, Appendix B "External residue"; `strategy.md` §5)
 is the one residue of the Part I manuscript that is not closable by the machine record:
 a second human reader confirms, on the page images in `audit_2026/evidence/`, that the

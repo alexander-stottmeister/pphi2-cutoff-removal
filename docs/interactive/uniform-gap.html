@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../assets/figure.css">
 <main>
   <h1>One gap for the whole class</h1>
-  <p class="sub">Theorem 7.8 · <span class="mono">thm:G</span> · page <span data-page="thm:G">34</span></p>
+  <p class="sub">Theorem 7.8 · <span class="mono">thm:G</span> · page <span data-page="thm:G">35</span></p>
   <figure>
     <svg id="stage" viewBox="0 0 760 340" role="img"
          aria-label="Spectra of the cutoff Hamiltonian for growing cutoffs, with the
@@ -14,15 +14,13 @@
     <div class="readout" id="out"></div>
   </figure>
   <h2>What is happening</h2>
-  <p>For each cutoff g, spec H(g) ⊆ {0} ∪ [γ, ∞): the ground state is simple and the
-  rest of the spectrum starts at γ. The content of Theorem 7.8 is the word
-  <b>uniform</b> — one γ that works for every g in the class, not a γ(g) that may shrink
-  as the cutoff grows.</p>
-  <p>Everything downstream needs exactly that. The inverse-energy filter of Lemma 9.1
-  is built from a function that vanishes on [−γ/2, γ/2], so it inverts H only on the
-  complement of the kernel, and its time kernel decays at a rate set by γ. If γ were
-  allowed to shrink with the cutoff, the kernel would spread, the two-regime bound would
-  weaken, and the rate would degrade to nothing in the limit.</p>
+  <p>For each cutoff g, spec H(g) ⊆ {0} ∪ [γ, ∞). The same positive γ
+  separates the simple ground eigenvalue from every excitation for every cutoff.
+  In the limiting vacuum representation the zero eigenvalue is again simple and
+  the same γ bounds the excitation energies from below.</p>
+  <p>The gap controls the decay of correlations in imaginary time. In the local
+  comparison proof it sets the exponent γ in the error bound D<sub>γ</sub>(M)
+  exp(−γd), where d is the distance to a change in the interaction.</p>
   <p>Switch on the counterfactual to see it: a gap closing like 1/n is still positive
   for every single cutoff, and still useless, because no fixed γ serves the whole net.</p>
   <p class="cite">In §11 the abstract parameter γ is instantiated as the GJS mass
@@ -76,17 +74,14 @@ function draw() {
   txt(X(0), y0 - 24, "0", { "text-anchor": "middle", "font-weight": 600, fill: "var(--acc)" });
   txt(L, H - 30, "spec H(g) ⊆ {0} ∪ [γ, ∞)", { "font-weight": 600 });
   txt(L, H - 14, closing
-      ? "each cutoff has a gap, but no single γ serves them all — the filter spreads and the rate dies"
-      : "one γ for the whole class — the filter kernel has a fixed decay scale",
+      ? "in this illustration the lower bounds shrink as the cutoff grows"
+      : "the same lower bound sets the exponential cutoff-error estimate",
       { fill: "var(--mut)", "font-size": 10.5 });
   out.textContent = closing
-    ? `γ(gₙ) = γ₀/n:  ${rows.map((r) => r.toFixed(2)).join(", ")}\n` +
-      `inf over the class = ${gmin.toFixed(3)} and falls to 0 — Theorem 7.8 is exactly ` +
-      `the statement that this does NOT happen.\nWithout it, d₀ = 4 + 2/γ ` +
-      `blows up and Ψ_γ degrades: the limit would not be reached in norm.`
-    : `γ(g) = ${g0.toFixed(2)} for every cutoff shown; inf over the class = ` +
-      `${g0.toFixed(2)} > 0.\nd₀ = 4 + 2/γ = ${(4 + 2 / g0).toFixed(2)};  ` +
-      `the filter's exponential factor is e^(−γ n/4).`;
+    ? `γ(gₙ) = γ₀/n   ${rows.map((r) => r.toFixed(2)).join(", ")}\n` +
+      `Smallest displayed value = ${gmin.toFixed(3)}. Extending these illustrative values to all n gives infimum zero.`
+    : `γ = ${g0.toFixed(2)} for every cutoff shown and for the limiting vacuum representation.\n` +
+      `The local state error is bounded by Dγ(M) exp(−${g0.toFixed(2)}d).`;
 }
 guard(draw, out);
 </script>

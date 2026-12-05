@@ -7,6 +7,18 @@ title: Status
 What is proved, what is conditional, and what is open. Nothing on this page is a
 summary of intent: each line names the statement or the gate it comes from.
 
+## Part I revision of 5 December 2026
+
+**Theorem 12.2.** At weak coupling, the error on a fixed local algebra is bounded by a constant times exp(−m₁d), where m₁ is the common lower bound on excitation energies and d is the distance to the cutoff. The associated vacuum is pure. Its time-translation generator has a simple eigenvalue at zero and the same lower bound on its excitation energies. The optimal error exponent and the classification of other locally normal ground states remain open. [Rate formula](notation.md)
+
+The proof of the gap uses GJS clustering between sharp-time observables separated in time. Finite-volume smoothing supplies the moment and density arguments for each cutoff. The gap then bounds the influence of a distant shell of interaction. Summation over shells gives uniform local moments of every finite order for cutoff ground states. This resolves the transverse-dependence issue for every conclusion of the main theorem.
+
+For general spacetime cutoffs, Theorem D.5 and Corollary D.6 use time-integrated clustering to obtain a uniform sharp-time second moment and a weaker exponential estimate for its covariance with a distant interaction square. Theorem D.7 proves the moment independently by clearing and restoring the interaction in a disk. Its temporal clustering input ranges over all compact spacetime cutoffs and includes a nearby weak coupling. The original D.4 constant M_B still uses A8(iv)-T. The historical proof for general transverse sharp-time monomials and the second human reading of its quotations remain open. [Imports and remaining source questions](imports.md)
+
+The revision also specifies how to extend Feynman–Kac–Nelson slab formulas to the needed unbounded observables, proves the spectral-filter integral on individual vectors, and corrects the strip assignments and physical-coordinate moment bound in Appendix D.
+
+At any coupling with the stated finite-cutoff construction for an even interaction, Corollary 13.4 also proves a conditional implication. If B3 and B4 hold, the cutoff gaps approach zero along an increasing cofinal sequence. Those hypotheses require a bounded local observable distinguishing two states and identify every symmetric ground state as their midpoint. Establishing them at a particular strong coupling is a separate problem.
+
 ## The free-field layer: found on 9 November 2026, repaired on 11 November, published on 21 November
 
 A fresh audit on 9 November 2026 (round V4f; report
@@ -98,9 +110,9 @@ Propositions 12.1 and E.5, Lemmas 9.1 and 9.3, Assumptions A1, A5 and A8, Remark
 and the attribution sentences inside Theorems 12.2 and D.4). Gate record: `part_i/README.md`,
 "Audit and corrections (2026-11-23)".
 
-## Part I — an implication from printed imports; one GJS theorem imported since 7 November 2026
+## Earlier Part I revisions
 
-**Theorem 12.2 (Main Theorem).** Theorem 12.2 is proved from printed statements only, with one GJS theorem imported: Theorem 1.1.7, which is also used for sharp-time observables across strips transverse to the time-zero line, a case its printed statement covers and its printed proof does not reach (listed separately as A8(iv)-T). The uniform local moment is a theorem of the record (Appendix D). The human page readings of audit item C5 (items 1–4 and 10–12, with item 9(c)) are open. It is an *implication* from the imports A1–A8 enumerated in §2.4; the record is not a proof of those imports, and it does not re-derive the cluster expansion.
+The following entries describe the proofs and audits at their respective dates. In the 7–23 November versions the uniform local moment used Theorem D.4 and its transverse instance of GJS Theorem 1.1.7. The December revision gives an independent proof for the main theorem.
 
 How the record got here:
 
@@ -110,16 +122,11 @@ How the record got here:
 - **11 November 2026 (free-field appendix; published 21 November).** Appendix E defines the momentum field π₀, the free Hamiltonian H₀ and the unitaries of translation, parity and dilation on Q-space and proves how they act; until then the record had used them without stating them (section above). Theorem 12.2 and its proof are unchanged apart from the references to that appendix; Remark 3.3, which reduces a general pair (m₀, λ) to the source's mass, is rewritten and transports each conclusion of Theorem 12.2 explicitly.
 - **23 November 2026 (audit and corrections; published 24 November).** A third audit of Appendix E and an audit of the passages on the path to Theorems 12.2 and 13.2 that one agent or none had checked since their last change found every proof they read to hold for what it covers, and one statement that claimed more than its proof: Corollary 12.3, now restricted to cutoffs 0 ≤ g ≤ 1 and to P(ξ) = ξ⁴. Theorem 12.2 is unchanged in substance. Hypothesis 13.1 and Propositions 12.1 and E.5(T) were made precise, the description of the rate's constants and the Scope paragraphs of A1 and A8 were corrected, and A5(ii) is quoted from its source (section above). The record has 127 pages.
 
-In the pass of 7 November three defects of the record were repaired (Appendix B, corrections history): Appendix C's analytic lemmas rested on three inputs that were neither proved nor imported (found by the independent audit V3 of 2 November 2026; now derived or imported, every constant explicit); §6 counted spatial cells shifted by half a unit against the source's squares, which made the displayed norm bounds (7)–(8) false as stated (now counted on the source's columns; no theorem was affected); and the record wrote the interaction V(h) and its Euclidean counterpart as formal integrals with no construction of their Wick powers (now constructed in Assumptions A1 and A3, with Lemma N.23′ identifying them with the limits used in Appendix D). The record of that date has 110 pages; from 11 November 2026 it had 125, and since 23 November 2026 it has 127.
+In the pass of 7 November three defects of the record were repaired (Appendix B, corrections history): Appendix C's analytic lemmas rested on three inputs that were neither proved nor imported (found by the independent audit V3 of 2 November 2026; now derived or imported, every constant explicit); §6 counted spatial cells shifted by half a unit against the source's squares, which made the displayed norm bounds (7)–(8) false as stated (now counted on the source's columns; no theorem was affected); and the record wrote the interaction V(h) and its Euclidean counterpart as formal integrals with no construction of their Wick powers (now constructed in Assumptions A1 and A3, with Lemma N.23′ identifying them with the limits used in Appendix D). The record of that date has 110 pages; from 11 November 2026 it had 125, and the 23 November version has 127.
 
 The plan, the council that wrote Appendix D and its four audit rounds are in [`ugjs/`](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/ugjs/PLAN.md). See [imports](imports.md).
 
 Of the numbered statements, the [result inventory](results.md) marks which reach A8 through their own `\ref` chain. Since 31 October 2026 that index records dependence on the GJS package, every item of which is a printed statement, and not a conditional status. The index is mechanical: it counts forward references and misses a dependence stated in prose only (the standing hypothesis (G_γ) of §§8–10, which Theorem 7.8 supplies), so it is not a verdict on any single proof.
-
-### Negative scope, stated by the manuscript itself
-
-No uniqueness of ω_∞ among all locally normal ground states. No sharp exponential rate.
-No claim outside the weak-coupling region.
 
 ### Gate record (Part I)
 
@@ -156,15 +163,11 @@ and Appendix E (Simon's book and the Glimm–Jaffe papers among them) have no hu
 and on record only agents have compared them with the page images
 ([`part_i/README.md`](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_i/README.md)).
 
-C5 is a check of transcription fidelity, not of the mathematics. Since 7 November 2026, items 1–4 carry the imports of A8 (Theorem 1.1.7 is the one GJS theorem imported; item 1(e) the reading of GJS's definition (1.8) of V(h)); items 10–11, with items 9(c) and 12(a),(c), carry the readings behind A8(iv)-T and the identification of the source's monomials with the objects Appendix D constructs; the rest of items 5–9 and 12, and item 13 (Theorems 1.1.8 and 1.1.11, the pages behind the retired A8(vi)), are corroboration.
+C5 records transcription fidelity. Items 1–4 cover the cutoff class, observable norms and clustering statement. Items 10–11, 9(c) and 12(a),(c) include source-object identifications and material on the transverse rotation. The mathematical distinction between the temporal and transverse cases, and the role of the older time-integrated proof, are described in [imports](imports.md).
 
-**Open beyond C5.** The transverse case A8(iv)-T is used at the printed statement's scope and is not proved in the record; closing it is Phase C of the plan (optional, not scheduled). A note for step C3 of that plan, "Route T" ([`ugjs/route_t/route_t.pdf`](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/ugjs/route_t/route_t.pdf), 33 pp, written and audited by agents on 23–24 November 2026, not integrated into the record and not yet read by a human), shows how items (1)–(4) of Theorem 12.2 and Corollary 12.3 (in its restricted form) can be obtained, with a different super-polynomial rate, without Theorem 5.1, Theorem D.4 and A8(iv)-T: every application of Theorem 1.1.7 it adds pairs two time-integrated monomials. The printed proof of Theorem 1.1.7 reaches those pairs only if p. 596 is read as allowing the monomial A of Theorem 1.1.11 to have factors at different times, the reading that GJS's own proofs on pp. 595, 600 and 629 need and that no printed sentence states; for the transverse ones it also presupposes that rotating the setting is covariant. As for every application in the record, the printed proof takes its constant from Theorem 1.1.8 at the same h (p. 597). The moment clause of item (5), Theorem 5.1 and Corollary 5.2 would still rest on A8(iv)-T. S₂ (Definition N.14) is finite by Theorem C.5 and not evaluated, and neither are the constants of GJS Theorem 1.1.7 (Appendix A).
+## Part II and the fixed-coarse torus limit
 
-## Part II — open at gate (II.11)
-
-Nothing in Part I depends on Part II. The preparatory scoping pass is
-[`part_ii/gate_II11_scoping.pdf`](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_ii/gate_II11_scoping.pdf); phases V0–V4 are
-recorded in `strategy.md`.
+Part II studies a separate limit in lattice resolution on a fixed torus. Its original scoping pass identified convergence on each coarse Weyl observable as gate (II.11). The V4 assembly subsequently records an identified full-sequence limit at fixed coarse resolution under its stated imports and parameter hypotheses. [Original scoping note](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_ii/gate_II11_scoping.pdf) · [V4 assembly](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_ii/v4_assembly.tex)
 
 | claim | status |
 |---|---|
@@ -174,7 +177,7 @@ recorded in `strategy.md`.
 | MMST free fixed-coarse / projective convergence | proved in the source, **strengthened here** to an explicit D4 power rate |
 | exact free gap, group-velocity bound, Wick logarithm | **proved** in the Lamport note |
 | Battle–Federbush as a source for OAR-uniform CE1/CE2 | **not available** — the cited note treats different phase-cell variables |
-| full-sequence interacting convergence and identification with the continuum P(φ)₂ state | **open**, exactly at the coarse Weyl characteristic-functional limit |
+| full-sequence interacting convergence and identification at fixed coarse resolution | V4 identifies the limit with the pullback of the continuum torus ground state at its stated parameters |
 | interacting scale-uniform gap, local second moment, Lieb–Robinson | **open** |
 | the cited Nachtergaele–Raz–Schlein–Sims theorem | **inapplicable** to the Wick quartic: it assumes V′ ∈ L¹(ℝ) |
 | the former path (1−s)H_N + sH | **undefined** without a common Hilbert-space/form realization; removed from the corrected program |

@@ -9,7 +9,7 @@
   .gr{stroke:#d0d7de;stroke-width:.5;fill:none;opacity:.6}
 </style>
 <rect width="720" height="430" fill="#ffffff"/>
-<text x="28.00" y="24.00" class="b">Exact light cone, exact filter: the two regimes</text>
+<text x="28.00" y="24.00" class="b">The two regimes of the exact-filter bound</text>
 <text x="696.00" y="24.00" class="mut sm" text-anchor="end">Lemma 10.3</text>
 <rect x="38.00" y="58.00" width="424.00" height="228.00" fill="#d0d7de" opacity="0.16"/>
 <rect x="38.00" y="286.00" width="424.00" height="70.00" fill="#1a7f37" opacity="0.07"/>
@@ -37,6 +37,6 @@
 <text x="694.00" y="252.00" class="sm b" text-anchor="end" fill="#6e7781">|C_j(t)|  ≤  2M</text>
 <text x="694.00" y="266.00" class="xs mut" text-anchor="end">the trivial bound, used by choice</text>
 <text x="694.00" y="279.00" class="xs mut" text-anchor="end">(the cone reaches B_j only at |t| = r_j)</text>
-<text x="28.00" y="404.00" class="mut sm">The gap enters through the filter, the geometry through the cone; the lemma is where they meet.</text>
-<text x="28.00" y="420.00" class="mut sm">Summing the two regimes over the cells B_j gives the rate function Ψ_γ of Lemma 10.5.</text>
+<text x="28.00" y="404.00" class="mut sm">Summing the two regimes over the cells gives the fixed-filter bound Ψ_γ of Lemma 10.5.</text>
+<text x="28.00" y="420.00" class="mut sm">The exponential estimate uses locality throughout |t| &lt; r_j in the reduced-inverse matrix element.</text>
 </svg>

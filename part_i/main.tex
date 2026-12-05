@@ -1,3 +1,5 @@
+% pdfTeX's default trailer identifier includes the local output path.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=2.9cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathrsfs}
@@ -73,18 +75,26 @@ norm convergence of the ground-state net on the quasi-local algebra\\[4pt]
 \author{Alexander Stottmeister\\[3pt]
   \normalsize Institut f\"ur Theoretische Physik, Leibniz Universit\"at Hannover,\\
   \normalsize Appelstra\ss e 2, 30167 Hannover, Germany}
-% Fixed date on purpose: it tracks the last change of the mathematics or of an
-% import's status (the restriction of Corollary 12.3 and the corrections of 23 November 2026),
-% not the build date, so the title page does not drift on every rebuild.  Update it only for
-% such a change.
-% The PDF bytes still carry pdftex's build timestamp; for byte-identical output
-% build with SOURCE_DATE_EPOCH=1795392000 FORCE_SOURCE_DATE=1 (23 November 2026, 00:00 UTC).
-\date{23 November 2026}
+% The date tracks the council revision. Reproducible build epoch: 1796428800.
+\date{5 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{quote}\small
+\textbf{Council revision, 5 December 2026.}
+Theorem~\ref{thm:MAIN} now gives exponential convergence and a pure vacuum
+with a gap in its own representation. The sharp-time interaction moment follows
+from the cutoff gap, a polynomial volume bound and locality
+(Theorem~\ref{thm:bootstrap-moment}). Only pairs of single-time observables
+separated in time enter the primary clustering argument. Appendix~\ref{app:comparison}
+also proves a bound for the particular transverse correlation of the interaction by
+time smoothing, under an integrated clustering hypothesis
+(Corollary~\ref{cor:specific-transverse}). The original box constant retains its
+separate hypothesis. The following dated notices describe earlier revisions. Source checklist C5 remains
+open for a human second reader.
+
+\smallskip
 \textbf{Repair status (16 August 2026; superseded on 31 October 2026, see below).} This is the canonical Part I manuscript.
 The proof below is an implication from the imports in \S\ref{subsec:imports}; it is
 not a proof of those imports.  In particular, the exact slab-uniform moment estimate
@@ -192,28 +202,25 @@ averaging --- converges in norm on every local algebra,
 \[
   \lim_{g\in\G}\bigl\|(\omega_g-\omega_\infty)|_{\A(O)}\bigr\|=0 ,
 \]
-with a super-polynomial rate in $\dist(O,\{g<1\})$, explicit in the imported theorem's
-unevaluated constants and one stability constant; the limit is locally normal,
-translation invariant, $\Z_2$-invariant for even $\mathscr P$, and is a ground state of the
-Glimm--Jaffe dynamics $(\A,\alpha)$ in the spectral sense. The proof is Hamiltonian: a
-local-perturbations-perturb-locally estimate built on an exact spectral filter and the exact
-light cone makes the net Cauchy; its two hypotheses --- a cutoff-uniform gap
-$\spec H(g)\subseteq\{0\}\cup[m_1,\infty)$ and a uniform local interaction moment --- are derived
-from one printed theorem of Glimm--Jaffe--Spencer (Ann.\ of Math.\ 100 (1974)), the
-exponential-clustering Theorem~1.1.7, imported as printed and not re-proved; the uniform
-local moment is derived from it by comparing a cutoff with its restriction to a box of the
-source's lattice squares (Appendix~\ref{app:comparison}), which uses the printed statement
-also for sharp-time observables across strips transverse to the time-zero line, a case its
-printed proof does not reach.
-The proof also imports, and explicitly identifies in \S\ref{sec:setting}, the standard
-cutoff-construction results on self-adjointness and the simple positive ground state, Wick
-powers and the free field, Feynman--Kac--Nelson transfer, finite-volume stability and
-hypercontractivity, domain smoothing
-and a common core, finite propagation and patching, and covariance. No Euclidean uniqueness
-theorem, global Markov property for the infinite-volume measure, or reverse
-Osterwalder--Schrader reconstruction is used. We do not claim uniqueness of $\omega_\infty$
-among all locally normal ground states, a sharp exponential rate, or anything outside the
-weak-coupling region.
+with local error bounded by $D_{m_1}(M)e^{-m_1 d}$, where $d$ is the distance to the edge of the plateau and $m_1$ is a common
+lower bound on the cutoff energy gap in working coordinates. In its vacuum
+representation the limit is pure, its zero-energy space is one dimensional,
+and the positive spectrum lies above $m_1$. The state is locally normal,
+invariant under translations and, for even $\mathscr P$, under the field-sign symmetry.
+
+The weak-coupling input is the temporal case of the Glimm--Jaffe--Spencer
+clustering theorem for two groups of fields, each observed at one time. At each
+fixed spatial cutoff, Feynman--Kac--Nelson transfer gives an energy gap with
+the common decay exponent. On a bounded spatial interval the sharp-time interaction
+moments initially grow at most polynomially in its length. Adding successively
+more distant parts of the cutoff changes local expectations by exponentially
+small amounts. Applied to bounded truncations, this proves a cutoff-uniform
+sharp-time moment. Exact finite propagation and a compactly supported time
+average give the full gap exponent for the error of the cutoff net. The classical cutoff
+construction, Wick identifications, finite-volume stability, hypercontractivity
+and free-field inputs are recorded in \S\ref{sec:setting}. The scope is weak
+coupling. Optimality of the decay rate and classification of ground states in
+other representations remain open.
 \end{abstract}
 
 \tableofcontents
@@ -251,85 +258,43 @@ Rodriguez Zarate--Thiemann cited here is explicitly restricted to finite volume 
 \subsection{The result}
 
 \begin{quote}
-\emph{In the GJS weak-coupling region the full net
-$(\omega_g)_{g\in\G}$ converges in norm on
-every local algebra; the limit is locally normal, translation and (for even $\mathscr P$)
-$\Z_2$ invariant, and is a ground state of the Glimm--Jaffe dynamics. A rate holds,
-explicit in unevaluated constants (Appendix~\ref{app:constants}):
-$\|(\omega_g-\omega_\infty)|_{\A(O)}\|\le\Psi_{m_1}(d)$ for $g\equiv1$ on $O_d$, with
-$\Psi_{m_1}$ decaying faster than every inverse power.}
+In the GJS weak-coupling region all smooth plateau cutoffs yield the same
+local vacuum in norm. When the cutoff is one throughout $O_d$, the local
+error is at most $D_{m_1}(M)e^{-m_1d}$ in working coordinates, with the
+constant in \eqref{eq:endpoint-prefactor}. In the GNS representation of
+the limiting state the vacuum is simple and the positive spectrum is bounded
+below by $m_1$. The state is pure.
 \end{quote}
 
-See Theorem~\ref{thm:MAIN}. The rate function $\Psi_{m_1}$ and the gap $m_1$ are stated in the
-working coordinates of \S\ref{subsec:weak}; Remark~\ref{rem:wlog} gives their form for a
-general pair $(m_0,\lambda)$. The logical structure is deliberately Hamiltonian and
-compactness-free:
-
-\begin{center}
-\begin{tabular}{ccc}
+Theorem~\ref{thm:MAIN} gives the statements and
+Remark~\ref{rem:wlog} transports the rate and energy to physical units.
+The proof has the following dependencies.
+\begin{center}\small
+\begin{tabular}{@{}p{0.56\linewidth}p{0.33\linewidth}@{}}
 \toprule
-step & content & where proved\\
+Estimate & Argument\\
 \midrule
-(i) & GJS CE2 (Thm 1.1.7), printed, incl.\ A8(iv)-T
-    & Assumption~\ref{A:gjs} (\S\ref{sec:setting})\\
-(i$'$) & CE2 $\Rightarrow$ cutoff-uniform moment bounds
-    & Appendices~\ref{app:huniform}, \ref{app:comparison}\\
-(ii) & uniform local moment (M$_2$) & \S\ref{sec:M2}\\
-(iii) & uniform gap (G): $\spec H(g)\subseteq\{0\}\cup[m_1,\infty)$ & \S\ref{sec:G}\\
-(iv) & LPPL/Cauchy: (G)+(M$_2$) $\Rightarrow$ full-net convergence + rate & \S\S\ref{sec:path}--\ref{sec:limit}\\
-(v) & the limit is an $\alpha$-ground state; invariances & \S\ref{sec:ground}\\
+Gap uniform in the spatial cutoff & Fixed-cutoff slab smoothing and temporal
+clustering, Theorem~\ref{thm:G}\\
+Local moments growing at most polynomially with cutoff length &
+Finite-volume stability and free hypercontractivity, Lemma~\ref{lem:volume-moments}\\
+Effect of one distant change of interaction & Gap, finite propagation and
+complex time, Lemma~\ref{lem:cell-resolvent}\\
+Uniform sharp-time interaction moment & Summation over expanding spatial
+intervals, Theorem~\ref{thm:bootstrap-moment}\\
+Exponential comparison and local convergence & Proposition~\ref{prop:endpoint-path}
+and Theorem~\ref{thm:cauchy}\\
+Vacuum gap, purity and symmetries & Theorem~\ref{thm:MAIN}\\
 \bottomrule
 \end{tabular}
 \end{center}
-
-Steps (ii)--(iii) convert Euclidean input to Hamiltonian statements through slab
-Feynman--Kac--Nelson transfers in which every limit is taken at fixed $g$; no uniform gap is
-presupposed anywhere in their proofs (the gap of step (iii) is an output). Step (iv) replaces
-the compactness of \cite{GJ3} by a Cauchy argument: the same gap that yields clustering also
-yields a local-perturbations-perturb-locally estimate, which bounds
-$\|(\omega_g-\omega_{g'})|_{\A(O)}\|$ whenever both cutoffs equal $1$ on $O_d$. Step (v) is an
-exact spectral identity: the ground-state property of the limit costs an identity, not an
-estimate.
-
-The dependency graph, as established by the independent audit of the predecessor
-manuscript (Appendix~\ref{app:provenance}) and updated on 7 November 2026 for
-Appendices~\ref{app:huniform} and~\ref{app:comparison}, is:
-% src: audit_2026/critical_proof_audit.tex \S3, transcribed.
-\begingroup\footnotesize
-\[
-\begin{array}{c}
-\text{cutoff self-adjointness, simple positive ground state, FKN, domains}\\
-\quad+\quad\text{GJS CE2 (Thm 1.1.7, incl.\ A8(iv)-T), scaling}\\
-\quad+\quad\text{stability (App.~\ref{app:huniform}), box comparison (App.~\ref{app:comparison})}
-\end{array}
-\Longrightarrow
-\begin{array}{c}
-(\mathrm M_2)\ \text{uniform local moment}\\
-(\mathrm G)\ \text{uniform cutoff gap}
-\end{array}
-\]
-\[
-\begin{array}{c}
-(\mathrm M_2)+(\mathrm G)+\text{finite propagation}+\text{patching}\\
-+\text{affiliation}+\text{path regularity}
-\end{array}
-\Longrightarrow
-\text{LPPL estimate}
-\Longrightarrow
-\begin{array}{c}
-\text{full-net local-norm convergence}\\
-\text{local normality}
-\end{array}
-\]
-\[
-\text{local-norm convergence}+\text{patching}+\text{covariance}
-\Longrightarrow
-\begin{array}{c}
-\text{spectral ground state}\\
-\text{translation and parity invariance.}
-\end{array}
-\]
-\endgroup
+Appendix~\ref{app:comparison} gives a second, more explicit moment constant
+using transverse sharp-time clustering. Theorem~\ref{thm:euclidean-smoothed-moment}
+and Corollary~\ref{cor:specific-transverse} give a uniform Euclidean moment and
+transverse decay for the interaction pair from fully time-integrated clustering.
+The proof in the table applies to all
+five conclusions of Theorem~\ref{thm:MAIN} independently of that appendix's
+comparison theorems.
 
 \subsection{What is not claimed}
 
@@ -338,13 +303,16 @@ Appendices~\ref{app:huniform} and~\ref{app:comparison}, is:
 it does not show that every locally normal ground state of $(\A,\alpha)$ equals $\omega_\infty$.
 (b) \emph{Sharp rate}: for the exactly solvable quadratic model the companion note \texttt{m2/}
 gives, with a proof sketch and numerics, the rate $\mathrm{poly}(d)\,e^{-2md}$, $m$ the mass of
-that model; $\Psi_{m_1}$ is super-polynomial and, for $\lambda>0$, not exponential, and this is
-intrinsic to the filter method used (\S\ref{subsec:strategy}). (c) \emph{Beyond weak coupling}:
+that model. The present proof gives $D_{m_1}(M)e^{-m_1d}$ with a
+constant independent of $d$. Whether $m_1$ is the fastest possible decay
+exponent for this family is open. (c) \emph{Beyond weak coupling}:
 under the explicit phase-classification hypotheses stated in Hypothesis~\ref{hyp:broken}, a
-cutoff-uniform gap together with the uniform local moment (through Theorem~\ref{thm:MAIN}) is
-incompatible with that two-phase structure (Theorem~\ref{thm:dichotomy}). Thus an extension to
-such a broken phase would have to abandon the uniform gap or the uniform local moment; no claim
-is made outside $0\le\lambda/m_0^2<\varepsilon_{\mathscr P}$.
+cutoff-uniform gap together with the local convergence it gives here yields a pure
+limit. An even pure limit cannot be the midpoint required by (B3) and (B4)
+(Theorem~\ref{thm:dichotomy}). The existence of such a two-phase regime for the
+Hamiltonian state space is a separate question. Under that classification,
+Corollary~\ref{cor:phase-gap-collapse} forces the cutoff gaps to approach
+zero along a cofinal sequence.
 (d) \emph{Wavelet uniformity}: uniformity in a lattice/wavelet resolution is a separate
 problem (Part II of this programme) and is not addressed here.
 
@@ -365,93 +333,44 @@ Corollary~\ref{cor:canonical} then makes the historical construction, with a cut
 g\le1$, subsequence- and averaging-independent. Norm convergence on local duals also transports normality: the
 limit lies in the local Fock folia (Proposition~\ref{prop:normal}).
 
-\emph{Why standard tools fail.} The difference $V(g')-V(g)$ has infinite norm, so the
-quasi-adiabatic/automorphic-equivalence machinery for gapped lattice systems
-\cite{Hastings,BMNS} does not start; ergodicity-type arguments give extremality of limit
-points, not uniqueness; and Euclidean convergence of Schwinger functions lives in the
-wrong topology --- there is no soft passage from moments to norms on local von Neumann
-algebras. The architecture here is instead a \emph{Cauchy} argument built from a
-local-perturbations-perturb-locally estimate: if $g\equiv g'\equiv1$ on $O_d$, then
-$\|(\omega_g-\omega_{g'})|_{\A(O)}\|\le\Psi_{m_1}(d)$ with $\Psi_{m_1}$ super-polynomial
-(Proposition~\ref{prop:onepath}, Lemma~\ref{lem:rate}). Plateaus are cofinal and local
-duals are complete, so the net converges (Theorem~\ref{thm:cauchy}) --- no compactness
-anywhere.
+\emph{From Euclidean clustering to the cutoff gap.}
+For a fixed $g$, the slab vector $e^{-TH(g)}\Om_0$ converges to a positive
+multiple of $\Om_g$ by simplicity. FKN and free hypercontractivity upgrade this
+convergence to $L^4$. Thus insertion of any Gaussian cylinder polynomial passes
+to the limit in $L^2$. The exponential decay for two such polynomials at distinct
+times gives a lower spectral bound on the centered polynomial vectors. They
+are dense in the orthogonal complement of the ground vector. Only the decay
+exponent must be uniform in $g$. Remark~\ref{rem:parallel-source} also explains
+the one-point term in the historical proof at fixed $g$.
 
-\emph{Pillar 1: two cutoff-uniform Hamiltonian estimates from Euclidean input.} The
-Cauchy estimate consumes exactly two nonstandard inputs, both uniform over the whole
-Hamiltonian cutoff class $\CH$: the gap \eqref{eq:G} of Theorem~\ref{thm:G}, and the
-local moment \eqref{eq:M2} of Theorem~\ref{thm:M2}. Both are transferred from one
-cluster-expansion estimate of \cite{GJS} for the interacting Euclidean measures
-$dq_h$, the exponential clustering of Source Fact~\ref{sf:CE2}: the moment bounds that the
-transfer needs are derived from it in Appendix~\ref{app:comparison}, by comparing the
-cutoff with its restriction to a box of the source's lattice squares and bounding the
-box term with the normalization and stability results of Appendix~\ref{app:huniform}
-(Theorem~\ref{thm:D3} at fixed cutoff, across strips parallel to the time-zero line, for
-the gap; Theorem~\ref{thm:D4} uniformly in the cutoff, across transverse strips as well,
-for the moment).  Appendix~\ref{app:huniform} also records the source mechanism; neither
-appendix replaces the source's polymer expansion. The transfer device is the
-Feynman--Kac--Nelson slab formula: $\psi_T=e^{-TH(g)}\Om_0$, with $\Om_0\equiv1$ the constant
-function of $Q$-space (\S\ref{subsec:model}), normalizes to the ground
-state, and sharp-time Euclidean moments become matrix elements of $e^{-tH(g)}$. One
-structural point deserves emphasis: $\hat\psi_T\to\Om_g$ uses \emph{simplicity only}
-(Lemma~\ref{lem:slabvac}) --- no gap is presupposed, and the gap of
-Theorem~\ref{thm:G} is an output, so there is no circularity. Converting semigroup decay
-on centered polynomial vectors into a spectral gap requires that these vectors be total;
-this is the density theorem (Theorem~\ref{thm:dense}), proved from the factorial moments
-supplied by Theorem~\ref{thm:D3} (Lemma~\ref{lem:transfer}) via exponential integrability, strip analyticity of
-characteristic functionals, Fourier uniqueness, and martingale convergence.
+\emph{From the gap to the local moment.}
+First restrict the cutoff to a box of length $L$. Splitting a finite-time
+slab into unit squares bounds the logarithm of the ground vector's $L^4$
+norm by $C(1+L)^2$. Interpolation and the free Gaussian moments turn this
+into a polynomial bound on $\|V(h)^k\Om_g\|$ for each fixed $k$.
+Add the interaction back in successive pairs of unit intervals around the
+observation region. The change in a bounded measurement at distance $n$
+costs at most a polynomial in $n$ times $e^{-m_1n/2}$. Apply the comparison
+to increasingly high truncations of $V(h)^2$. The fourth moment controls the
+discarded tail in each box, and the sum over $n$ is finite. Thus every compact
+spatial cutoff has the same local moment bound.
 
-\emph{Pillar 2: the derivative estimate.} Along the affine interpolation
-$g_s=(1-s)g+sg'$, first-order perturbation theory for the simple ground state gives
-$\dot\Om_s=-H_s^{-1}Q_sV(v)\Om_s$ (Proposition~\ref{prop:projreg}). Three moves control
-this, each with an operator-algebraic flavor. \emph{(i) An exact inverse-energy filter}
-(Lemma~\ref{lem:filter}) writes $H^{-1}(1-P_0)=\int W_\gamma(t)\,e^{itH}(1-P_0)\,dt$,
-converting the reduced resolvent into dynamics. The kernel $W_\gamma$ decays faster than
-every inverse power but \emph{cannot} decay exponentially: a kernel with exponential
-tails has a transform analytic in a strip, which cannot vanish on a real neighbourhood of
-$0$ --- as $\widehat W_\gamma$ must --- without vanishing identically. This is why the
-final rate is super-polynomial rather than exponential; it is intrinsic to the method
-(cf.\ \S\ref{sec:discussion}). \emph{(ii) The exact light cone}: $e^{itH_s}$ turns
-$A\in\A(O)$ into $\beta^{g_s}_t(A)\in\A(O_{|t|})$ with speed $\le1$ exactly
-(Proposition~\ref{prop:propagation}); no Lieb--Robinson theory is needed. \emph{(iii)
-Clustering with one unbounded local argument} (Lemma~\ref{lem:cluster}): the correlation
-between a far perturbation cell $V_j$ and the localized $\beta_t(A)$ is bounded by
-$2\|V_j\Om_s\|\|A\|e^{-\gamma R/2}$. The mechanism is a quantitative substitute for the
-strip-analyticity arguments familiar from positive-energy representations: the two
-boundary functions have spectral supports in $[\gamma,\infty)$ and $(-\infty,-\gamma]$,
-locality makes them agree on the interval $|t|<R$, and an optimized Gaussian separator
-(Lemma~\ref{lem:separation}) bounds the value at $t=0$. Note what the moment
-\eqref{eq:M2} is doing: the perturbation is unbounded, but only $V_j$ \emph{evaluated in
-the ground state} enters --- the uniform moment is the operator-algebraic softening of
-the unboundedness. A unit-scale partition of the perturbation, the two-regime split of
-each time integral, and the count of at most eight cells per distance shell assemble the
-estimate (Lemma~\ref{lem:statederiv} through Proposition~\ref{prop:onepath}).
-
-\emph{Assembly and identification.} Cauchy-ness in each $\A(O)^*$ gives compatible limit
-functionals and the state $\omega_\infty$; local normality follows by a monotone-net
-argument (Proposition~\ref{prop:normal}). The ground-state property costs an identity,
-not an estimate: for each cutoff and $|t|<d(g,O)$, patching \eqref{eq:P} makes
-$\omega_g(A\alpha_t(B))$ literally the Fourier--Stieltjes transform of a measure
-supported in $[0,\infty)$, and the positive-energy condition passes to the limit by
-locally uniform convergence (Proposition~\ref{prop:spectral}). Translation invariance
-needs no averaging: $g\mapsto\tau_ag$ is an order isomorphism of the cutoff net with
-cofinal range, so covariance \eqref{eq:T} plus net convergence suffices; parity likewise.
-
-\emph{Boundaries.} All of this sits in the weak-coupling region through the explicit
-import ledger of \S\ref{subsec:imports} and the coordinate convention of
-Remark~\ref{rem:wlog}. The theorem does not identify $\omega_\infty$ among \emph{all}
-locally normal ground states of $(\A,\alpha)$, does not reach a sharp exponential rate
-(the filter obstruction above; for the solvable quadratic model the note \texttt{m2/} gives
-$\mathrm{poly}(d)\,e^{-2md}$, $m$ that model's mass, with a proof sketch), and claims nothing
-beyond weak coupling; there, Theorem~\ref{thm:dichotomy} records the expected mechanism --- for
-even $\mathscr P$, a cutoff-uniform gap together with the uniform local moment is incompatible
-with the fully classified two-phase structure of Hypothesis~\ref{hyp:broken}. In one sentence: \emph{the same uniform gap that gives
-exponential clustering also gives a local-perturbation stability estimate through an
-exact inverse-energy filter and the exact light cone; the printed clustering theorem of
-\cite{GJS}, through the box comparison of Appendix~\ref{app:comparison}, supplies the gap
-and one local moment uniformly in the cutoff; and
-Cauchy-ness in the local duals replaces every compactness step of the classical
-construction.}
+\emph{Exponential comparison and assembly.}
+Along the affine cutoff path the derivative of a vacuum expectation is a
+matrix element of the reduced inverse energy. At distance $r$ the real-time
+correlation for a self-adjoint local measurement is real on $(-r,r)$ by
+locality. Reflection across that interval and the gap bound give decay
+$e^{-m_1\sqrt{r^2+u^2}}$ at imaginary time $u$. Its integral bounds the
+effect of a single change of interaction. The state derivative uses only the
+real part of this matrix element. Proposition~\ref{prop:endpoint-path} exploits
+that fact with a time average supported on $[-r,r]$ whose Fourier multiplier
+is bounded by $1/\cosh(m_1r)$ on the positive spectrum. Summation over the
+cells then gives the full gap exponent. Local duals are complete, so
+the entire net converges. Exact agreement of the cutoff and limiting
+dynamics on bounded time intervals carries the centered spectral gap to
+the limit. Simplicity there implies purity by the commutant argument in
+Theorem~\ref{thm:MAIN}. The exact real-time filter in \S\ref{sec:filter}
+also gives the estimate $\Psi_{m_1}$ in Lemma~\ref{lem:rate}.
 
 \subsection*{Provenance and relation to the frozen sources}
 
@@ -635,7 +554,7 @@ $\Theta$, $\theta$ & parity unitary $\Theta=\Gamma(-1)=(-1)^N$; parity automorph
 $K_1,K_2,C_7,m_1$ & GJS constants (Assumption~\ref{A:gjs}); normalization $K_2\ge1$\\
 $\|\cdot\|_{\rm GJS}$ & printed observable norm (1.1.7)--(1.1.9) of \cite{GJS}\\
 $N_I$ & number of columns $[k-\frac12,k+\frac12)$, $k\in\Z$, of the squares of \cite[p.~593]{GJS} meeting the interval $I$ in positive measure (Appendix~\ref{app:comparison}, Definition~\ref{aux:notation-squares})\\
-$M$ & uniform local moment constant of (M$_2$) (\S\ref{sec:M2}); $M=M_B$ of Theorem~\ref{thm:D4}\\
+$M$ & sharp-time moment bound in (M$_2$), with $M=M_{\rm loc}$ from Theorem~\ref{thm:bootstrap-moment} or $M=M_B$ under the hypotheses of Theorem~\ref{thm:D4}\\
 $S_2(B)$, $c_U$, $A$, $B'$ & constants of Appendix~\ref{app:comparison} ($S_2$ finite, not evaluated)\\
 $\gamma$ vs.\ $m_1$ & $\gamma$ = abstract gap parameter in \S\S\ref{sec:path}--\ref{sec:lppl}; instantiated $\gamma=m_1$ in \S\ref{sec:limit}\\
 $\mathfrak m$ & total-variation bound in the spectral-separation lemma (\S\ref{sec:filter})\\
@@ -703,11 +622,11 @@ source's (V.1), ``$\frac12\langle f,g\rangle_{\mathcal H}=S(f\otimes g)$'' \cite
 which for the inner product $2\ip f{Cg}$ of $\HH_C$ is $S(x,y)=C(x-y)$, the kernel of
 $\ip\cdot{C\,\cdot}$ (Lemma~\ref{aux:notation-kernel}); that is, for real
 $f_1,\dots,f_n\in\mathcal S(\R)$,
-\begin{equation}
+\begin{equation*}
  \bigl\langle{:}\varphi_0(f_1)\cdots\varphi_0(f_n){:},\,{:}\varphi_0^n(g){:}_C\bigr\rangle
  =n!\int\Bigl[\prod_{j=1}^n\int f_j(x_j)\,C(x_j-y)\,dx_j\Bigr]g(y)\,dy .
  \tag{W.1}\label{eq:wickpairing}
-\end{equation}
+\end{equation*}
 It exists for this class: ``${:}\phi_F^n{:}$ exists for any $n$ as a random process for
 $L^{1+\varepsilon}(R)$ for each $\varepsilon\,\epsilon\,(0,1]$.  Moreover, for any such
 $\varepsilon$ and any $p\ge2$, $\|{:}\phi_F^n(g){:}\|_p\le c(p-1)^{n/2}\|g\|_{1+\varepsilon}$
@@ -864,14 +783,16 @@ functions $f,h'$, $T>0$, and $g\in\CH$,
  \ip{f}{e^{-TK(g)}h'}
  =\int\overline{(J_Tf)}\,(J_0h')\,e^{-\mathcal U_{\mathbf 1_{[0,T]}\otimes g}}\,d\mu_0 ,
 \]
-with the interaction over exactly the slab $[0,T]$ carrying the two embeddings, together
-with the analogous multi-time formulas on finite slabs (used in \S\ref{sec:slab} in the
-two- and one-time forms, where the symmetric slab cutoffs
-$h_{T,g}:=\mathbf 1_{[-T,T]}\otimes g\in\CE$ enter through the \emph{normalized}
-measures $dq_{h_{T,g}}$).
+with the interaction over exactly the slab $[0,T]$ carrying the two embeddings. We also
+use the finite-slab multi-time formula with bounded continuous interior insertions depending
+on finitely many time-zero fields smeared with real Schwartz functions. These smearing
+functions belong to the one-particle space $F$ in \cite[Thm.~V.15]{SimonBook} by its
+Sobolev norm (see \cite[p.~132]{GRS75}). Lemma~\ref{lem:slabFKN} extends the one- and
+two-time identities of \S\ref{sec:slab} to bounded nonnegative measurable insertions for
+the normalized measures $dq_{h_{T,g}}$, $h_{T,g}:=\mathbf 1_{[-T,T]}\otimes g\in\CE$.
 
 \emph{Sources.} Free-field FKN: \cite[Thm.~III.6]{SimonBook}; interacting form:
-\cite[Cor.~V.14, Thm.~V.15]{SimonBook}; equivalently \cite[Thms.~II.14, II.16]{GRS75}.
+\cite[Cor.~V.14, Thm.~V.15]{SimonBook}; see also \cite[Thms.~II.14, II.16]{GRS75}.
 
 \emph{Scope.} \cite[Thm.~III.12]{SimonBook} is a projection-product estimate, % negative-scope mention (whitelisted): III.12
 \emph{not} an FKN theorem, and is nowhere used (audit finding S1).
@@ -906,20 +827,20 @@ Wick products, the pairing facts and the chaoses $\Gamma_n(\HH_G)\subseteq L^2(d
 those of Assumption~\ref{A:cutoff}, items (a)--(c), for $\HH=\HH_G$; for $n\ge1$ and $g\in
 L^{1+\varepsilon}(\R^2)$, $0<\varepsilon\le1$, the Wick power ${:}\Phi^n(g){:}$ is the
 unique element of $\Gamma_n(\HH_G)$ with
-\begin{equation}
+\begin{equation*}
  \bigl\langle{:}\Phi(f_1)\cdots\Phi(f_n){:},\,{:}\Phi^n(g){:}\bigr\rangle
  =n!\int\Bigl[\prod_{j=1}^n\int f_j(z_j)\,G(z_j-z)\,dz_j\Bigr]g(z)\,dz
  \qquad(f_j\in\mathcal S(\R^2)),
  \tag{W.2}\label{eq:wickpairingE}
-\end{equation}
+\end{equation*}
 \cite[(V.3), p.~136]{SimonBook} (for $g\notin\mathcal S$ the continuous extension, as in
 Assumption~\ref{A:cutoff}(d)); it exists for this class, ``${:}\phi^n{:}$ exists for any
 $n$ as a random process for $L^{1+\varepsilon}(R^2)$ for each $\varepsilon\,\epsilon\,(0,1]$''
 \cite[Thm.~V.2(a), p.~137]{SimonBook}, with
-\begin{equation}
+\begin{equation*}
  \|{:}\Phi^n(g){:}\|_{L^2(d\mu_0)}^2=n!\iint g(z)\,g(z')\,G(z-z')^n\,dz\,dz'
  \tag{W.3}\label{eq:wickisometry}
-\end{equation}
+\end{equation*}
 \cite[p.~137]{SimonBook}, and, for every $p\ge2$, $\|{:}\Phi^n(g){:}\|_p\le
 c\,(p-1)^{n/2}\|g\|_{1+\varepsilon}$ with $c$ depending on $\varepsilon$ and $n$ only
 \cite[(V.6a), p.~137; Remark~1, p.~138]{SimonBook}.  For $n=0$ and $g\in L^1(\R^2)$,
@@ -950,9 +871,9 @@ images on 7 November 2026 (until then the assumption cited Theorem V.7 for both 
 stated no construction; V3 audit, findings M-3 and m-9).
 
 \emph{Scope.} Only finite slabs and compactly supported $h$ occur below; no infinite-volume
-stability is imported. A self-contained quantitative lower bound on $Z(h)$ and the
-$h$-uniform $L^p$ bound on $e^{-\mathcal U_h}$ are proved in Appendix~\ref{app:huniform}
-from the construction above and Assumption~\ref{A:hyper}.  That the source's
+stability is imported. A self-contained quantitative lower bound on $Z(h)$ and an $L^p$
+bound on $e^{-\mathcal U_h}$, uniform for $h$ supported in one fixed compact set, are proved
+in Appendix~\ref{app:huniform} from the construction above and Assumption~\ref{A:hyper}.  That the source's
 $\int g\,{:}P(\phi){:}$ in Theorem V.7 is the $\mathcal U_h$ constructed from its own (V.3)
 is read off the chapter (both are built on the same Wick powers); that it is the $V(h)$ of
 \cite[(1.8), p.~589]{GJS}, which prints ``Wick order with respect to the measure $d\Phi$''
@@ -992,13 +913,15 @@ the page image on 7 November 2026).
 application and an essential-self-adjointness theorem; neither is the hypercontractivity input
 and neither is cited for it (audit finding S2).  The abstract form is printed for
 $p,q\in(1,\infty)$, $p\le q$ \cite[Thm.~I.17, p.~34]{SimonBook}; every use below has
-$1<p\le q<\infty$ (\S\ref{sec:path}, Step~1: $p=1+e^{-m_0T}$; Appendices~\ref{app:huniform}
-and~\ref{app:comparison}: $p=2$).  How $\Gamma(c)$ acts on the chaoses, (I.32), is recorded in
+$1<p\le q<\infty$. Lemma~\ref{lem:volume-moments} uses $(p,q)=(8/5,16)$.
+Section~\ref{sec:path} uses $p=1+e^{-m_0T}$ and the comparisons on finite
+Gaussian chaoses start from $p=2$.  How $\Gamma(c)$ acts on the chaoses, (I.32), is recorded in
 Assumption~\ref{A:stability}.
 
-\emph{Used in.} \S\ref{sec:path} (the pairing bound), Appendix~\ref{app:huniform} (tail
+\emph{Used in.} Lemma~\ref{lem:volume-moments} and the fixed-cutoff proof
+of Theorem~\ref{thm:G}, \S\ref{sec:path} (the pairing bound), Appendix~\ref{app:huniform} (tail
 estimate; the comparison $\|Y\|_q\le(q-1)^{p'}\|Y\|_2$), Appendix~\ref{app:comparison}
-(the same comparison at $q=4$).
+(including the finite-chaos comparisons in Theorem~\ref{thm:euclidean-smoothed-moment}).
 
 {\raggedright\emph{Dossier.} \texttt{simon-hyper-056}, \texttt{simon-timeslice-125/126};
 Theorem I.22 (added 7 November 2026): \texttt{simon-thm122-060}.\par}
@@ -1012,7 +935,7 @@ Theorem I.22 (added 7 November 2026): \texttt{simon-thm122-060}.\par}
 for every polynomial multiplication operator $V'$ of the time-zero field with coefficients in
 $L^1\cap L^2$ of compact support (in particular for every $V(h)$ as in
 \S\ref{subsec:model}).
-\emph{(ii)} For every affine path $g_s=(1-s)g+sg'$, $g,g'\in\G$, there is a common core
+\emph{(ii)} For every affine path $g_s=(1-s)g+sg'$, $g,g'\in\CH$, there is a common core
 $\mathscr C$ for all $K(g_s)$, $s\in[0,1]$, on which
 $K(g_s)\xi=K(g_{s_0})\xi+(s-s_0)V(g'-g)\xi$.
 
@@ -1025,7 +948,7 @@ Then (a) $H(g)$ is essentially self-adjoint on $C^\infty(H_0)$'' \cite[Thm.~V.12
 \emph{Scope.} \cite[Thm.~7.3]{GJExp} alone assumes a potential bounded below % negative-scope mention (whitelisted): Thm. 7.3
 and is therefore \emph{not} sufficient here; the citation is to Theorem~7.4
 (audit finding S3).  For (ii), Theorem V.12(a) at each $g_s$ % whitelisted: V.12 in its audited positive role (esa), not the S2 misuse
-($0\le g_s\in C_c^\infty\subset L^1\cap L^{1+\varepsilon}$, $P:=\lambda\mathscr P$
+($0\le g_s\le1$ measurable of compact support, hence $g_s\in L^1\cap L^{1+\varepsilon}$, $P:=\lambda\mathscr P$
 semibounded, $\phi_F$ as in the Scope of~\ref{A:cutoff}, so $H(g_s)=H_0+V(g_s)$) puts
 $\mathscr C:=C^\infty(H_0)=\bigcap_nD(H_0^n)$ in $D(H_0)\cap D(V(g_s))$ as a core of the
 self-adjoint $K(g_s)$; the identity on $\mathscr C$ is the linearity of $h\mapsto V(h)$.
@@ -1044,11 +967,11 @@ bounded open interval $O$ and $t\in\R$ (stated as this inclusion since 11 Novemb
 the Trotter product formula for $e^{itK(g)}$ converges strongly.
 \emph{(ii)} There is a one-parameter automorphism group $\alpha$ of $\A$, independent of $g$,
 with
-\begin{equation}
+\begin{equation*}
  \alpha_t(\A(O))\subseteq\A(O_{|t|}),\qquad
  \alpha_t(A)=\beta^g_t(A)\ \ \text{if } g\equiv1 \text{ on } O_{|t|}\ (A\in\A(O)).
  \tag{P}\label{eq:P}
-\end{equation}
+\end{equation*}
 \emph{(iii)} The net is local: $\A(O)\subseteq\A(O')'$ for disjoint bounded open intervals
 $O$, $O'$ (listed on 7 November 2026; used before without being listed).
 
@@ -1056,9 +979,10 @@ $O$, $O'$ (listed on 7 November 2026; used before without being listed).
 \cite[\S4.1 and Ch.~4]{GJExp};
 (iii): \cite[p.~397, proof of Thm.~3.5.1]{GJ2}, read on the page image on 7 November 2026.
 
-\emph{Scope.} \eqref{eq:P} is the Glimm--Jaffe patching construction verbatim; the
-$g$-uniform propagation bound for the \emph{cutoff} dynamics is not imported but derived
-(Proposition~\ref{prop:propagation}).  Item (iii) is printed for the algebra the source
+\emph{Scope.} Proposition~\ref{prop:propagation} and its construction below
+derive \eqref{eq:P} from (i), (iii) and the local Wick multiplications.
+The historical source identifies the resulting group with the Glimm--Jaffe
+dynamics under the field and interaction identifications recorded here.  Item (iii) is printed for the algebra the source
 defines, for an open set in space, ``as the weak closure of the bounded functions of the
 $t=0$ fields'' $\int\varphi(x,0)f(x)\,dx$ and $\int\pi(x,0)f(x)\,dx$ ``as $f$ runs over the
 $C^\infty$ functions with support in'' that set: for two ``disjoint open sets'', ``elements
@@ -1155,7 +1079,8 @@ Lemma~\ref{lem:cells}) are proved on them.  (Until 7 November 2026 these section
 in the cells $[j,j+1)$, a lattice shifted by one half unit, on which the displayed norm bounds
 of Proposition~\ref{prop:gjsnorms} can fail for the norm of p.~594; Appendix~\ref{app:provenance},
 corrections history.) GJS bound the degree of each \emph{individual} Wick factor: $n_i<\bar n$ for a fixed
-finite $\bar n$, any choice $\bar n\ge\deg\mathscr P$ being sufficient; the printed text
+finite $\bar n$. Including a factor of degree $\deg\mathscr P$ requires
+$\bar n>\deg\mathscr P$. The printed text
 adds ``Since there is no restriction on $r$, $Q$ still may have an arbitrarily large
 degree'' (p.~593). Footnote~9 permits $\bar n=\infty$ at the price
 $N(\Delta)!\to(N(\Delta)!)^3$ in (1.1.7), (1.1.8), (2.4.5). Every observable used below
@@ -1204,9 +1129,9 @@ listed for transparency, not as a different import standard: it is the printed s
 at its printed scope, exactly as items (i)--(iv).  It is not a narrower form of the retired
 item (vi): that was a moment bound on the slab class and stated no clustering, and neither
 statement is known to imply the other.  Used in Theorem~\ref{thm:D4} (through
-Lemma~\ref{lem:D2}), hence in Theorem~\ref{thm:M2} and in every statement that consumes its
-constant $M$ (Lemma~\ref{lem:localize} onward); not in \S\ref{sec:G}, whose
-Theorem~\ref{thm:D3} uses parallel strips only.
+Lemma~\ref{lem:D2}), hence in the optional value $M_B$ of Theorem~\ref{thm:M2}.
+The constant $M_{\rm loc}$ of Theorem~\ref{thm:bootstrap-moment} and the
+proof of Theorem~\ref{thm:MAIN} use only temporal clustering.
 
 \emph{(v) CE1 (provenance; not used since 7 November 2026).}
 % src: m6/main.tex sf:CE1 (v2), transcribed.
@@ -1219,34 +1144,33 @@ stated uniformly as the source cutoff tends to one.  This item records the liter
 one-sentence statement of Theorem 1.1.8.  The cutoff-uniform form that \S\S\ref{sec:M2}
 and~\ref{sec:G} consumed until 7 November 2026 was item~(vi), read off the printed Theorem
 1.1.11 (p.~596) in the specialization the source itself prints as its proof of Theorem 1.1.8
-(p.~600); since that date the moment bounds are Theorems~\ref{thm:D3} and~\ref{thm:D4} of
-Appendix~\ref{app:comparison}, proved from item (iv) with items (i)--(iii),
-Assumptions~\ref{A:fkn}--\ref{A:hyper} and Appendix~\ref{app:huniform}, and neither this item
-nor (vi) is consumed by any proof.
+(p.~600). The alternative Euclidean bounds of Theorems~\ref{thm:D3} and~\ref{thm:D4}
+use item (iv) with items (i)--(iii), Assumptions~\ref{A:fkn}--\ref{A:hyper}
+and Appendix~\ref{app:huniform}. The primary proof uses the temporal case of item (iv). Remark~\ref{rem:parallel-source}
+can also start from the source's approximation estimate without using \eqref{eq:UGJS}.
 \end{srcfact}
 
 \emph{(vi) The cutoff-uniform moment estimate $U_{\rm GJS}$ (GJS Theorem 1.1.11 at
 $B=I$, $n=0$; imported as printed from 31 October 2026; \textbf{retired on 7 November
-2026}: no proof of this manuscript uses it; the item, its tag and its label are kept for
-provenance).}
+2026}: the estimate \eqref{eq:UGJS} remains retired. The quotation of
+(1.1.16) below also supports Remark~\ref{rem:parallel-source}.}
 For
 \[
  \CE^{\rm slab}:=
  \{h_{T,g}=\mathbf1_{[-T,T]}\otimes g:T>0,\ g\in\CH\}\subset\CE,
 \]
 one and the same constant $C_8$ satisfies
-\begin{equation}
+\begin{equation*}
  \left|\int Q(x^0)\,dq_{h_{T,g}}\right|
  \le C_8\|Q(x^0)\|_{\rm GJS}
  \quad(T>0,\ g\in\CH) .
  \tag{$U_{\rm GJS}$}\label{eq:UGJS}
-\end{equation}
+\end{equation*}
 The quantifiers include every affine cutoff
 $g_s=(1-s)g+sg'$ used later, because $g_s\in\CH$.  Equation
 \eqref{eq:UGJS} was the CE1 uniformity needed in \S\S\ref{sec:M2} and \ref{sec:G} until
-7 November 2026 (Theorems~\ref{thm:D3} and~\ref{thm:D4} now supply what those sections
-need, from item (iv) and the inputs listed in Appendix~\ref{app:comparison}); from 31 October 2026 it was read off one printed theorem of the
-source, as follows.
+7 November 2026, when Theorems~\ref{thm:D3} and~\ref{thm:D4} supplied those
+estimates. From 31 October 2026 it was read off the following printed theorem.
 % src: GJS p. 596 (PDF page 13) and p. 600 (PDF page 17), transcribed from page images rendered
 % from the copy in refs/ on 28 October 2026 and read on 30-31 October (evidence images
 % gjs-thm1111-13.png, gjs-proof118-17.png, added 31 October); p. 629 as in Source Fact
@@ -1386,9 +1310,11 @@ the scope at which it is printed; this is the standard under which
 Assumptions~\ref{A:cutoff}--\ref{A:covar} are imported.  The printed proof of Theorem 1.1.7
 takes its $h$-independent constant from Theorem 1.1.8 at the same $h$ (p.~597), whose
 estimate is printed ``uniformly as $h\to1$'' (p.~595) and ``uniform in the space cutoff $h$''
-(p.~629, Source Fact~\ref{sf:printed}).  A stricter standard, admitting only cases that a
-printed proof reaches, is not adopted: it would exclude A8(iv)-T (point (b)), and
-Theorems~\ref{thm:D3}, \ref{thm:D4} would need the slicing of Remark~\ref{aux:d3-orient}.
+(p.~629, Source Fact~\ref{sf:printed}).  For the primary proof Theorem~\ref{thm:G} needs only
+two equal-time groups on distinct time slices. Remark~\ref{rem:parallel-source}
+recovers its required prefactor from fixed-cutoff FKN in the historical
+argument. The transverse case enters the separate estimates of
+Appendix~\ref{app:comparison}.
 Four points of scope are recorded.
 \emph{(a) Item (vi), retired.}  From 16 August to 30 October 2026 the slab-uniform estimate
 \eqref{eq:UGJS} was carried as a named hypothesis of Theorem~\ref{thm:MAIN}, documented
@@ -1400,11 +1326,12 @@ specialization the source itself prints as its proof of Theorem 1.1.8; the readi
 5 September 2026 used the same pages as evidence for Theorem 1.1.8 and is the same
 mathematics with different bookkeeping.  Accordingly, from 31 October 2026, item (vi) was
 imported as printed and Theorem~\ref{thm:MAIN} no longer carried it as a separate
-hypothesis; that was a re-sourcing, not a proof.  Since 7 November 2026 item (vi) is no
-longer used: Appendix~\ref{app:comparison} derives the moment bounds of
-\S\S\ref{sec:M2} and~\ref{sec:G} from item (iv) with Lemma~\ref{lem:Z},
-Lemma~\ref{lem:uv} and Theorem~\ref{thm:stability}, so that Theorem 1.1.7 is the one
-theorem of the source imported.  The manuscript still does not re-derive the cluster
+hypothesis. On 7 November 2026 the Euclidean comparisons in
+Appendix~\ref{app:comparison} replaced \eqref{eq:UGJS}. They derive their
+bounds from item (iv) with Lemma~\ref{lem:Z}, Lemma~\ref{lem:uv} and
+Theorem~\ref{thm:stability}. Today the primary proof uses the temporal case
+of Theorem 1.1.7. Remark~\ref{rem:parallel-source} gives its alternative
+source input at fixed spatial cutoff.  The manuscript still does not re-derive the cluster
 expansion; Appendix~\ref{app:huniform} audits the source mechanism and proves the analytic
 prerequisites that Appendix~\ref{app:comparison} consumes.  Items (v)--(vii$'$) are kept
 as provenance.
@@ -1412,14 +1339,17 @@ as provenance.
 strip of any orientation (p.~594).  Its printed proof rotates the strip into the time
 direction (p.~597) and so reaches sharp-time monomials only across strips parallel to the
 time-zero line.  Lemma~\ref{lem:ce2strip} uses only that case; Appendix~\ref{app:comparison}
-also uses the transverse case, listed separately as A8(iv)-T.  The price of retiring
-item (vi) is therefore that the printed statement of Theorem 1.1.7 is used in that case
-(Theorem~\ref{thm:D4}, hence Theorem~\ref{thm:M2} and all that consumes $M$); the uniform gap
-of Theorem~\ref{thm:G} rests on the parallel case alone (Lemma~\ref{lem:ce2strip},
-Theorem~\ref{thm:D3}).
-\emph{(c)} The source's own proof of Theorem 1.1.7 obtains its constant from Theorem 1.1.8
-at the same $h$ (p.~597); this manuscript does not re-verify that proof, exactly as it
-re-verifies no proof behind Assumptions~\ref{A:cutoff}--\ref{A:covar}.
+also uses the transverse case, listed separately as A8(iv)-T.  Theorem~\ref{thm:D4} uses this orientation for its
+explicit spatial-box constant $M_B$. Theorem~\ref{thm:bootstrap-moment}
+proves the Hamiltonian moment with $M_{\rm loc}$ from temporal clustering,
+and Theorem~\ref{thm:MAIN} can use this latter constant throughout.
+\emph{(c)} In the source proof of Theorem 1.1.7 the one-point estimate is
+applied at the same cutoff (p.~597). For the two-time application in
+Theorem~\ref{thm:G}, fixed-$g$ smoothing bounds this term directly on its
+slabs. Remark~\ref{rem:parallel-source} gives the argument using the
+$n=0$ remainder estimate (1.1.16) of the source as an alternative starting
+point. The underlying weak-coupling clustering or approximation estimate
+remains classical input.
 \emph{(d) Readings made explicit.}  Theorem 1.1.7's ``independent of $h$'' is read over
 the class of p.~589 (compact support, $0\le h\le1$), the only class of space-time cutoffs
 $h$ of the measures $dq_h$ that the source defines; the quantifier ``uniformly in $h$'' of
@@ -1428,8 +1358,9 @@ uniformity of Theorems 1.1.8 and 1.1.11 ``in the space cutoff $h$''
 (Source Fact~\ref{sf:printed}).  The constants $O(1)$ of (1.1.10) and (1.1.16) are read as
 depending on the standing thresholds (and, for (1.1.16), on $n$ and $\varepsilon$) only,
 not on $Q_1$, $Q_2$, $A$, $B$, $T$ or $h$, as the source's $O(1)$ is read throughout this
-manuscript (Source Facts~\ref{sf:CE2}--\ref{sf:CE1}); \S\ref{sec:G} needs this for
-observables of unbounded total degree.  The stability input (2.4.34) of the source's proof
+manuscript (Source Facts~\ref{sf:CE2}--\ref{sf:CE1}). For the fixed-cutoff gap
+argument, each polynomial may have its own finite prefactor depending on $g$,
+uniform in slab length and time separation. Only the decay exponent must be common.  The stability input (2.4.34) of the source's proof
 (Appendix~\ref{app:huniform}, M6) enters Theorem 1.1.7; under the import standard it
 belongs to the proof this manuscript does not re-verify.  The monomials (1.1.5)--(1.1.6),
 which GJS print as formal integrals with ``${:}\ {:}$'' denoting ``Wick order with respect
@@ -1446,7 +1377,9 @@ constants in this manuscript use the exact reading \eqref{eq:printednorm}.
 \emph{Used in.} \S\ref{sec:reduction} (scaling), \S\ref{sec:slab}, \S\ref{sec:M2}
 (items (ii)--(iii): Steps~1--4), \S\ref{sec:norms} (norms), \S\ref{sec:G} (CE2, parallel case), Appendix~\ref{app:huniform},
 Appendix~\ref{app:comparison} (CE2 in both orientations; items (i)--(iii)); items (v),
-(vi), (vii) and (vii$'$) are used in no proof.
+(vi), (vii) and (vii$'$) also document the alternative source argument
+in Remark~\ref{rem:parallel-source}. The retired estimate \eqref{eq:UGJS}
+is not needed there.
 
 {\raggedright\emph{Dossier.} \texttt{gjs-source-05/06}, \texttt{gjs-p589-06}, \texttt{gjs-scaling-07},
 \texttt{gjs-theorems-10/11/12}, \texttt{gjs-core-11/12}, \texttt{gjs-uniform-46},
@@ -1505,12 +1438,46 @@ in $\A(O_{|t|})$, which is strongly closed, and the Trotter formula converges st
 (Assumption~\ref{A:patch}(i)).
 \end{proof}
 
+\paragraph{Cutoff independence and construction of the dynamics.}
+The free propagation, Trotter formula and locality in
+Assumption~\ref{A:patch}\textup{(i),(iii)} imply \eqref{eq:P} for the local algebras
+of \S\ref{subsec:model}. In fact, if $g,g'\in\CH$ agree almost everywhere on
+$O_{|t|}$, then $\beta_t^g(A)=\beta_t^{g'}(A)$ for $A\in\A(O)$.
+Choose representatives with $g-g'=0$ there. For $t\ne0$, set
+$\delta=|t|/n$, $s=t/n$, and conjugate by the Trotter approximants
+$(e^{isH_0}e^{isV(g)})^n$. The energy subtraction in $H(g)$ has no effect
+on conjugation. After $k$ factors the observable lies in $\A(O_{k\delta})$
+by the speed-zero result for the potential in the preceding proof and free
+propagation. For $0\le k<n$ its interval is at distance at least
+$(n-k)\delta>0$ from $\supp(g-g')$ when this support is nonempty.
+Thus $e^{isV(g-g')}$ commutes with the observable by \emph{Locality} in
+\S\ref{subsec:model}. All three potentials are multiplication operators, with
+$e^{isV(g)}=e^{isV(g')}e^{isV(g-g')}$. Their conjugations at the next
+step therefore agree for $g,g'$. Induction gives equality at the $n$th step.
+The strong Trotter limit gives the claimed equality, since strongly
+convergent unitaries with unitary limit also have strongly convergent adjoints.
+The case $t=0$ is immediate.
+
+For $A\in\A(O)$ define $\alpha_t(A)=\beta^g_t(A)$ with any $g$ equal
+to one on $O_{|t|}$. This is independent of $g$. If $A$ belongs to two
+interval algebras, take one cutoff on the enlarged interval containing both.
+Taking a common cutoff for two local observables also gives linearity,
+multiplicativity and preservation of adjoints. Proposition~\ref{prop:propagation}
+gives $\alpha_t(A)\in\A(O_{|t|})$. For $s,t\in\R$ choose one cutoff equal
+to one on $O_{|s|+|t|}$. It implements $\alpha_t$ on $\A(O)$, $\alpha_s$ on
+$\A(O_{|t|})$, and $\alpha_{s+t}$ on $\A(O)$, so
+$\alpha_s\alpha_t(A)=\alpha_{s+t}(A)$. These isometric maps extend by norm
+density to $\A$, and $\alpha_{-t}$ is the inverse of $\alpha_t$. The group is
+uniquely determined by its agreement with the cutoff dynamics on expanding
+intervals. In particular it agrees with the historical patching construction
+once the cutoff Hamiltonians and local algebras are identified.
+
 \begin{lemma}[covariance and parity of the cutoff states]\label{lem:covparity}
 For every $g\in\CH$ and $a\in\R$:
-\begin{equation}
+\begin{equation*}
  \omega_{\tau_ag}=\omega_g\circ\tau_{-a} .
  \tag{T}\label{eq:T}
-\end{equation}
+\end{equation*}
 For even $\mathscr P$: $\omega_g\circ\theta=\omega_g$.
 \end{lemma}
 
@@ -1696,19 +1663,18 @@ being norm dense in $\A^{(m_0)}$ and all maps isometric,
 \]
 Theorem~\ref{thm:MAIN} is proved below in the working (scaled) coordinates, that is, for the
 model at $(M_*,\lambda')$; write $\omega^{(M_*)}_\infty$, $m_{1,*}$, $M$ and $\Psi_{m_{1,*}}$
-for its limit state, its gap, its moment constant and its rate function.  With
+for its limit state, its gap lower bound, its moment constant and its rate function.  With
 $\omega^{(m_0)}_\infty:=\omega^{(M_*)}_\infty\circ\mathrm{Ad}\,U_s$ on $\A^{(m_0)}$, every
 conclusion of the theorem holds for the original model, in the following form.
 \emph{(1)}~If $g\in\G$ and $g\equiv1$ on $O_d$, then $g(\cdot/s)\equiv1$ on $(sO)_{sd}$ and
-\[
+\begin{align*}
  \bigl\|(\omega^{(m_0)}_g-\omega^{(m_0)}_\infty)|_{\A^{(m_0)}(O)}\bigr\|
- =\bigl\|(\omega^{(M_*)}_{g(\cdot/s)}-\omega^{(M_*)}_\infty)|_{\A^{(M_*)}(sO)}\bigr\|
- \le\Psi_{m_{1,*}}(s\,d) ;
-\]
-the function $d\mapsto\Psi_{m_{1,*}}(s\,d)$ again decays faster than every inverse power, and
-the net converges because $g\mapsto g(\cdot/s)$ is an order isomorphism of $\G$.  In the
-original coordinates the rate is this function; it is not the function $\Psi_\gamma$ formed
-with the gap $\gamma=s\,m_{1,*}$ of item (5).
+ &=\bigl\|(\omega^{(M_*)}_{g(\cdot/s)}-\omega^{(M_*)}_\infty)|_{\A^{(M_*)}(sO)}\bigr\|\\
+ &\le D_{m_{1,*}}(M)e^{-m_{1,*}s d}.
+\end{align*}
+The net converges since $g\mapsto g(\cdot/s)$ is an order isomorphism of
+$\G$. In the additional bounds from the complex-time and fixed-filter estimates
+use the working-coordinate constants and replace $d$ by $sd$.
 \emph{(2)}~$\mathrm{Ad}\,U_s$ is a spatial isomorphism of $\A^{(m_0)}(O)$ onto
 $\A^{(M_*)}(sO)$, hence normal, so $\omega^{(m_0)}_\infty|_{\A^{(m_0)}(O)}$ is normal.
 \emph{(3)}~By the intertwining relation for $\alpha$,
@@ -1721,13 +1687,17 @@ vanishes on $[0,\infty)$, because $s>0$; hence
 $\int f(t)\,\omega^{(m_0)}_\infty(A\alpha^{(m_0)}_t(B))\,dt
 =\int f_s(t)\,\omega^{(M_*)}_\infty(A'\alpha^{(M_*)}_t(B'))\,dt=0$.  So $\omega^{(m_0)}_\infty$
 is a ground state of $(\A^{(m_0)},\alpha^{(m_0)})$ in the sense of
-Proposition~\ref{prop:spectral}.
+Proposition~\ref{prop:spectral}. The GNS unitary sending
+$\pi_{m_0}(A)\Om_{m_0}$ to $\pi_{M_*}(U_sAU_s^*)\Om_{M_*}$
+intertwines the time implementations with $t\mapsto st$. It preserves
+purity and the simple vacuum and multiplies the generator by $s$.
+Thus its positive spectrum begins at or above $s\,m_{1,*}$.
 \emph{(4)}~$U_sU^{(m_0)}_aU_s^*=U^{(M_*)}_{sa}$ and $U_s\Theta^{(m_0)}U_s^*=\Theta^{(M_*)}$
 (Proposition~\ref{prop:ff-symmetries}(D)), so $\tau^{(m_0)}_a$ corresponds to
 $\tau^{(M_*)}_{sa}$ and $\theta^{(m_0)}$ to $\theta^{(M_*)}$, and the two invariances
 transport.
 \emph{(5)}~$\spec H^{(m_0)}(g)=s\,\spec H^{(M_*)}(g(\cdot/s))\subseteq\{0\}\cup[s\,m_{1,*},
-\infty)$ and $\dim\ker H^{(m_0)}(g)=1$; so the gap of the original model is $s\,m_{1,*}$,
+\infty)$ and $\dim\ker H^{(m_0)}(g)=1$. A lower bound for the original gap is $s\,m_{1,*}$,
 the number called $m_1$ at the end of the proof of Proposition~\ref{prop:scaling}.
 For real $h$ with $\|h\|_\infty\le1$ supported in an interval of length $2/s$,
 $\|V_{m_0,\lambda}(h)\Om^{(m_0)}_g\|=s\,\|V_{M_*,\lambda'}(h(\cdot/s))\Om^{(M_*)}_{g(\cdot/s)}\|
@@ -1737,10 +1707,9 @@ support length $\le2/s$ (one piece if $s\le1$); $\Om^{(m_0)}_g$ lies in the doma
 each piece (Proposition~\ref{prop:smoothing}) and $V$ is finitely additive, so
 $\|V_{m_0,\lambda}(h)\Om^{(m_0)}_g\|\le(\lceil s\rceil+1)\,s\,M$.
 
-The introduction and Theorem~\ref{thm:MAIN} state the rate $\Psi_{m_1}(d)$ and the gap $m_1$
-in the working coordinates, where $s=1$ and $m_1=m_{1,*}$.  For a general pair
-$(m_0,\lambda)$ they are to be read through items (1) and (5) above: the rate is
-$d\mapsto\Psi_{m_{1,*}}(s\,d)$ and the gap is $s\,m_{1,*}$.
+Thus in physical coordinates the exponential is $e^{-s m_{1,*} d}$,
+the gap lower bound is $s m_{1,*}$, and the optional fixed-filter estimate is
+$\Psi_{m_{1,*}}(sd)$.
 
 All displayed constants of
 \S\S\ref{sec:slab}--\ref{sec:lppl} and of
@@ -1752,8 +1721,9 @@ of the working coordinates, in which the unit-lattice geometry of Assumption~\re
 \section{Slab transfer}\label{sec:slab}
 
 Throughout this section and \S\S\ref{sec:M2}, \ref{sec:G}, a cutoff $g\in\CH$ is fixed
-where limits $T\to\infty$ are taken; \emph{no uniformity in $g$ beyond the printed
-constants is used, and no gap is assumed}. Set
+when taking slab limits $T\to\infty$. These transfers and the first proof of
+Theorem~\ref{thm:G} start from fixed-cutoff bounds. After the gap has been
+derived, Theorem~\ref{thm:bootstrap-moment} uses it to obtain $M_{\rm loc}$. Set
 % src: m6/main.tex \S3 (v2), transcribed.
 \[
 \begin{gathered}
@@ -1779,14 +1749,27 @@ all energy shifts cancel in the ratios.
 
 \begin{proof}
 % src: m6/main.tex lem:FKN-main proof, first paragraph (v2), transcribed.
-This is the Feynman--Kac--Nelson formula for $Z(h_{T,g})^{-1}e^{-\mathcal U_{h_{T,g}}}d\mu_0$
-(Markov property of $d\mu_0$ along constant-time lines; Assumption~\ref{A:fkn}; the measure
-is well-defined by Assumption~\ref{A:stability} and Lemma~\ref{lem:classes}(ii); the
-identification of sharp-time Wick functionals with $Q$-space multiplications is
-Remark~\ref{rem:conv}). The unshifted formula contains $K(g)$ and the same factor
-$e^{-2TE(g)}$ in numerator and partition function; multiplying every semigroup by the
-corresponding $e^{aE(g)}$ replaces $K(g)$ by $H(g)$ and cancels that factor exactly. For
-bounded nonnegative $F_i$ both sides are finite.
+First take bounded nonnegative continuous functions of finitely many smeared fields.
+Apply Assumption~\ref{A:fkn} on $[-T,T]$, with endpoint vectors $\Om_0$ and the indicated
+insertions. In the later-time-on-the-left convention of Assumption~\ref{A:fkn}, the
+two-insertion numerator after shifting the energy is $\ip{F_2\psi_b}{e^{-tH(g)}F_1\psi_b}$,
+$b=T-t/2$. Reversing the order of the real insertions conjugates this scalar by
+self-adjointness. Its Euclidean value is real, so either order gives \eqref{eq:fkn2}.
+A single insertion at $s$ gives the order in \eqref{eq:fkn1}. At coincident times combine
+the insertions, and at slab endpoints absorb them into the endpoint vectors. The partition
+function is the same formula with no insertions. The factors $e^{-2TE(g)}$ cancel in the
+ratios.
+
+For bounded measurable $0\le F_i\le C$, approximate each $F_i$ in $L^2(d\phi_0)$ by
+real polynomials in finitely many Schwartz-smeared fields (Assumption~\ref{A:cutoff}(c))
+and clip them to $[0,C]$. The resulting bounded continuous cylinder functions still converge
+in $L^2(d\phi_0)$. Along a common almost-everywhere convergent subsequence their multiplication
+operators converge strongly by dominated convergence. On path space $J_s$ is pullback to
+the sharp-time field, whose law is $d\phi_0$ (proof of Lemma~\ref{aux:notation-sharpid}).
+The inserted functions therefore converge in $L^2(d\mu_0)$, as do their products by the
+common bound. Since $e^{-\mathcal U_{h_{T,g}}}\in L^2(d\mu_0)$ by Assumption~\ref{A:stability},
+Cauchy--Schwarz passes the Euclidean integral to the limit. The bounded semigroups and the
+strong convergence give the corresponding limit on the Hilbert-space side.
 \end{proof}
 
 \begin{lemma}[signed bounded extension]\label{lem:slabsigned}
@@ -1803,7 +1786,10 @@ the identities.
 \begin{lemma}[unbounded extension]\label{lem:slabunbdd}
 % src: m6/main.tex lem:FKN-main proof (v2) = lamport_euclidean_to_gap.tex <1>2<2>3; audit repairs L3, L4.
 \emph{(i)} For nonnegative measurable $F_1$ and $F_2$, the identities
-\eqref{eq:fkn2}--\eqref{eq:fkn1} hold in $[0,\infty]$.
+\eqref{eq:fkn2}--\eqref{eq:fkn1} hold in $[0,\infty]$. The right side in \eqref{eq:fkn2}
+is defined as the supremum of the bounded expressions for $F_1\wedge m,F_2\wedge n$ over
+$m,n\in\mathbb N$, and in \eqref{eq:fkn1} as the supremum for $F_1\wedge m$ over $m$.
+These definitions agree with the Hilbert-space pairings when the displayed vectors lie in $\HH$.
 \emph{(ii)} For real measurable $F$, define the clipped truncation
 $F^{[\ell]}:=(-\ell)\vee(F\wedge\ell)$, $\ell>0$. Whenever $F\psi_a\in\HH$,
 \[
@@ -1822,14 +1808,20 @@ Lemma~\ref{lem:slabsigned}, with no formal manipulation of products of unbounded
 \end{lemma}
 
 \begin{proof}
-(i) Apply Lemma~\ref{lem:slabFKN} to $F_i\wedge\ell$ and let $\ell\uparrow\infty$;
-monotone convergence on both sides gives the identities in $[0,\infty]$.
+(i) The endpoint formula of Assumption~\ref{A:fkn} gives
+$\ip{u}{e^{-aH(g)}v}\ge0$ for bounded nonnegative $u,v$ and $a>0$. By truncation and
+continuity this holds for all nonnegative $u,v\in\HH$, hence $e^{-aH(g)}$ preserves
+positivity and $\psi_a\ge0$ (also at $a=0$). The bounded pairings are therefore increasing
+in each truncation level. Lemma~\ref{lem:slabFKN} and monotone convergence on path space
+identify the supremum with the stated integral. When the displayed vectors lie in $\HH$,
+dominated convergence of their truncations in $\HH$ gives the ordinary pairing.
 % (ii) replaced 7 November 2026 (ugjs/parts/consequences.tex, block lemma-4.3-ii; plan finding F7):
 % finiteness at each T from A3 and Hoelder; no cutoff-uniform estimate is used here.
 (ii) The Hilbert-space limit is dominated convergence as displayed.  Membership
 $\psi_a\in D(F)$ is supplied at each application.  For the interaction-type multiplications
-it follows from Assumption~\ref{A:domain}(i).  For the cylinder monomials of \S\ref{sec:G},
-part (i) at $t=0$ over the $a$-slab gives
+it follows from Assumption~\ref{A:domain}(i).  When $a=0$, $\psi_0=1$, and the Gaussian
+moments supply membership for both the finite Wick sum and the cylinder
+polynomials. For cylinder monomials and $a>0$, part (i) at $t=0$ over the $a$-slab gives
 $\|F\psi_a\|^2/\|\psi_a\|^2=\int F(\Phi(0,\cdot))^2\,dq_{h_{a,g}}$ in $[0,\infty]$; at every
 sharp time $s$ a cylinder monomial has under $d\mu_0$ the law of the same polynomial in the
 Gaussian variables $\varphi_0(f_i)$ under $d\phi_0$ (Lemma~\ref{aux:d3-sharp}), so
@@ -1880,6 +1872,71 @@ tends to $1$.
 \end{proof}
 
 % ==================================================================
+\begin{lemma}[Polynomial dependence on the length of the spatial cutoff]
+\label{lem:volume-moments}
+Write $q=\deg\mathscr P/2=p'$. For $b\in\CH$ supported in an interval of length $L$ put
+$X=V(h)$, with $|h|\le1$ real and supported in any interval of length two.
+There are constants $C,C_k$ depending only on the working parameters, the
+fixed mollifier and, for $C_k$, the integer $k\ge1$, such that
+\[
+  \log\|\Om_b\|_4\le C(1+L)^2,\qquad
+  \|X^k\Om_b\|_2\le C_k(1+L)^{2kq}.
+\]
+All function norms are for the free time-zero measure. At $\tau=(\log5)/m_0$
+one also has $\|e^{-\tau H(b)}\|_{2\to4}\le e^{\tau E(b)}\|w_b\|_5$,
+where $w_b$ is the Boltzmann weight on $[0,\tau]\times\operatorname{supp}b$.
+\end{lemma}
+
+\begin{proof}
+Fix $\tau=(\log5)/m_0$. On one unit Euclidean square the constants $c_1,c_2$ in
+the proof of Theorem~\ref{thm:stability} can be chosen independent of the square
+and of the cutoff on it. For $p\geq1$ its thresholds $b_0',b_1$ are independent
+of $p$. Use $B(1+p)$ as a trial upper bound for
+the three thresholds of that proof. A fixed sufficiently large $B$ gives
+\[
+ (B(1+p)/(2c_1))^{1/q}/(4q)\ \ge\ \log(2p B(1+p))
+ \quad (p\ge1).
+\]
+Indeed $\log(1+p)/(1+p)^{1/q}$ is bounded on $[1,\infty)$ and
+$B^{1/q}/\log B$ tends to infinity. Enlarge $B$ to cover the fixed lower
+thresholds. Thus the logarithm of the $L^p$ norm of the Boltzmann weight
+on any such square is at most $C(1+p)$. At vanishing
+coupling the weights are one and the same conclusions hold directly.
+
+The slab $[0,\tau]\times\operatorname{supp} b$ meets no more than
+$N\leq C_\tau(1+L)$ unit squares in positive area. Write $w_b$ for its
+Boltzmann weight. The action is linear in its cutoff, so $w_b$ is the product
+of the $N$ weights obtained by restricting this cutoff to those squares.
+H\"older with equal exponents $N$ gives $\log\|w_b\|_5\leq
+CN(1+5N)$. If $N=0$ the product is one. The free vacuum as a trial vector gives
+$E(b)\leq\lambda a_0\int b\leq\lambda|a_0|L$ since the nonconstant Wick chaoses
+have mean zero and the free vacuum is in the common core. For bounded $f,u$,
+FKN, H\"older on path space, and the free Markov property give
+\[
+ |\langle f,e^{-\tau K(b)}u\rangle|
+ \leq \|w_b\|_5\,
+ \langle |f|^{5/4},\mathsf P_\tau|u|^{5/4}\rangle^{4/5}
+ \leq\|w_b\|_5\|f\|_{4/3}\|u\|_2.
+\]
+In the last inequality $\mathsf P_\tau:L^{8/5}\to L^{16}$ contractively by
+A4, since $(16-1)/(8/5-1)=25=e^{2m_0\tau}$. The conjugate exponent of
+$16$ is $16/15$. The pairing extends by density and duality. Applying it
+to the normalized ground vector and multiplying by $e^{\tau E(b)}$ gives
+the first inequality.
+
+By the free Wick isometry (Lemma~\ref{aux:notation-wick}(iv)) there is a
+constant $D<\infty$ with $\|X\|_2\leq D$ for all such $h$. Because $X$ is in
+the sum of Gaussian chaoses of orders at most $2q$, hypercontractivity and
+orthogonality give $\|X\|_s\leq D(s-1)^q$ for all $s\geq2$, including
+nonhomogeneous $\mathscr P$. Put $A=C(1+L)^2$ and $\theta=(1+A)^{-1}$.
+With $1/r=1/2-\theta/4$, interpolation with $\|\Om_b\|_2=1$ gives
+$\|\Om_b\|_r\le e^{\theta A}\le e$. H\"older and the free moment bound give
+\[
+ \|X^k\Om_b\|_2\le \|X\|_{4k/\theta}^k\|\Om_b\|_r
+ \le e D^k(4k/\theta)^{kq}\le C_k(1+L)^{2kq}.
+\]
+\end{proof}
+
 \section{The uniform local interaction moment}\label{sec:M2}
 
 \begin{theorem}[uniform local interaction moment (M$_2$)]\label{thm:M2}
@@ -1889,24 +1946,30 @@ tends to $1$.
 Let $0\le\lambda/m_0^2<\varepsilon_{\mathscr P}$. For every $g\in\CH$ and every real
 measurable $h$ with $\|h\|_\infty\le1$ and $\supp h$ contained in an interval of length
 $2$,
-\begin{equation}
+\begin{equation*}
  \|V(h)\Om_g\|\le M,
  \tag{M$_2$}\label{eq:M2}
-\end{equation}
-where
+\end{equation*}
+where $M=M_{\rm loc}$ from Theorem~\ref{thm:bootstrap-moment} is sufficient.
+If the transverse comparison of Theorem~\ref{thm:D4} is used, one may instead
+take the explicit box constant $M=M_B$ with
 \begin{gather*}
- M^2:=M_B^2=e^{15\lambda|a_0|}\,S_2(B_{3\times5})\,9^{p'}\,V_*
+ M_B^2=e^{15\lambda|a_0|}\,S_2(B_{3\times5})\,9^{p'}\,V_*
  +9\,C_7\,c_U\,\overline\Sigma_{3\times5}\,\mathfrak K(p')\,\lambda^2\Bigl(\sum_{n=0}^{2p'}|a_n|\Bigr)^2,\\
  \mathfrak K(p'):=K_1K_2^{8p'}(4p')! ,
 \end{gather*}
 the constants $S_2(B_{3\times5})$ (finite, not evaluated), $V_*$, $c_U$ and
 $\overline\Sigma_{3\times5}$ being those of Theorem~\ref{thm:D4}
-(Appendix~\ref{app:comparison}); $M$ depends on $(\lambda,\mathscr P,m_0)$ through $C_7$,
+(Appendix~\ref{app:comparison}); $M_B$ depends on $(\lambda,\mathscr P,m_0)$ through $C_7$,
 $m_1$, $K_1$, $K_2$, $S_2(B_{3\times5})$ and $V_*$, in working coordinates
 (Remark~\ref{rem:wlog}), and on nothing else.
 \end{theorem}
 
 \begin{proof}
+Theorem~\ref{thm:bootstrap-moment} gives the first assertion independently
+of this proof. The following calculation obtains $M_B$ under the extra
+transverse input to Theorem~\ref{thm:D4}; take $M=M_B$ in this calculation.
+
 \emph{Step 1: the squared interaction as a GJS observable.}
 % src: lamport_euclidean_to_gap.tex <1>4 (4.1), <2>1; made an explicit calculation 7 November 2026.
 Let $J_0:L^2(d\phi_0)\to L^2(d\mu_0)$ be the sharp-time embedding at time $0$,
@@ -1999,8 +2062,9 @@ norm gives
 % src: m4/r2-check.tex Cor. 2.2, transcribed; restated with M_B 7 November 2026
 % (ugjs/parts/consequences.tex, block corollary-5.2; Remark aux:constants-phi4). The former
 % value 362880 C_8 K_1 K_2^16 lambda^2 retired with A8(vi).
-For $\mathscr P(\xi)=\xi^4$ ($p'=2$, $a_4=1$, $a_0=\dots=a_3=0$, $\sum_n|a_n|=1$;
-degrees exactly $4+4=8$),
+Using Theorem~\ref{thm:D4}, the choice $M=M_B$ for
+$\mathscr P(\xi)=\xi^4$ ($p'=2$, $a_4=1$, $a_0=\dots=a_3=0$, $\sum_n|a_n|=1$;
+degrees exactly $4+4=8$) gives
 \[
  M^2=81\,S_2(B_{3\times5})\,V_*+8\,709\,120\;C_7K_1^2K_2^{24}\,\overline\Sigma_{3\times5}\,\lambda^3,
  \qquad
@@ -2334,7 +2398,7 @@ convergence
 \]
 where the maximum covers the $n=0$ term $\E_{\mu_g}[1]=1$. The series converges for
 $sK_f<1$.  (The radius $1/K_f$ comes from the route through Theorem~\ref{thm:D3}; whether
-$\E_{\mu_g}e^{s|X_f|}<\infty$ for larger $s$ is not decided here.)
+$\E_{\mu_g}e^{s|X_f|}<\infty$ for larger $s$ follows from the fixed-cutoff $L^4$ proof of Theorem~\ref{thm:G}.)
 \end{proof}
 
 \begin{theorem}[density of polynomial vectors]\label{thm:dense}
@@ -2392,12 +2456,81 @@ sigma-algebra, which is $\zeta$ itself. Hence $\zeta=0$, proving density.
 \begin{theorem}[uniform gap (G)]\label{thm:G}
 % src: lamport_euclidean_to_gap.tex <1>8; audit repair L6.
 Let $0\le\lambda/m_0^2<\varepsilon_{\mathscr P}$. For every $g\in\CH$,
-\begin{equation}
+\begin{equation*}
  \spec H(g)\subseteq\{0\}\cup[m_1,\infty),
  \tag{G}\label{eq:G}
-\end{equation}
+\end{equation*}
 and $0$ is a simple eigenvalue.
 \end{theorem}
+
+\begin{proof}[Fixed-cutoff proof of Theorem~\ref{thm:G} from horizontal clustering]
+Fix $g\in\CH$. We use the finite-cutoff construction, the slab formulas, and
+Lemma~\ref{lem:ce2strip} only for $h=h_{T,g}$.
+All auxiliary norms in this proof may depend on $g$.
+
+Put $\tau=(\log5)/m_0$. Lemma~\ref{lem:volume-moments}
+gives the fixed-$g$ bound $e^{-\tau H(g)}:L^2(d\phi_0)\to L^4(d\phi_0)$
+and $\Om_g\in L^4(d\phi_0)$. For $T>\tau$ apply this same bound to
+$\psi_{T-\tau}-c_g\Om_g$. Lemma~\ref{lem:slabvac} gives convergence of
+this difference to zero in $L^2$. Thus $\psi_T\to c_g\Om_g$ in $L^4$.
+Since $\|\psi_T\|_2\to c_g>0$, also $\hat\psi_T\to\Om_g$ in $L^4$.
+Every real Gaussian cylinder monomial $Q$ is in $L^4(d\phi_0)$, so
+$Q\hat\psi_T\to Q\Om_g$ in $L^2(d\phi_0)$.
+
+For any fixed $s\in\R$ and $t\ge0$, let $T\to\infty$ in the two identities
+of Lemma~\ref{lem:slabFKN}, extended to $Q$ by Lemma~\ref{lem:slabunbdd}.
+At every finite slab the required path-space square moments exist by
+H\"older against the $L^2(d\mu_0)$ slab weight, since each single-time
+Gaussian cylinder monomial belongs to $L^4(d\mu_0)$.
+For fixed $v$ the ratios $\|\psi_{T+v}\|_2/\|\psi_T\|_2$ tend to one.
+The convergence just proved gives the equalities
+\[
+ \lim_{T\to\infty}\int Q(s)\,dq_{h_{T,g}}=\ip{\Om_g}{Q\Om_g},
+ \qquad
+ \lim_{T\to\infty}\int Q(-t/2)Q(t/2)\,dq_{h_{T,g}}
+ =\ip{Q\Om_g}{e^{-tH(g)}Q\Om_g}.
+\]
+In particular the centered correlation for
+$\xi_Q=Q\Om_g-\ip{\Om_g}{Q\Om_g}\Om_g$ is the limit of the slab
+covariance. For $t>2$, Lemma~\ref{lem:ce2strip} bounds it by
+$C_7 e^{2m_1}\|Q\|_{\rm GJS}^2 e^{-m_1t}$. In that lemma every
+constituent of the first monomial is at $-t/2$ and every constituent of
+the second is at $t/2$. Each spatial localization still has this property.
+All strips are parallel to the time-zero line. The proof here needs a
+prefactor bounded as $T\to\infty$ and independent of $t$ for fixed $g,Q$;
+only the exponent $m_1$ has to be common to all $g$.
+
+For completeness let $d\mu_g=|\Om_g|^2d\phi_0$. For every real smearing
+$f\in C_c^\infty(\R)$ and $a\ge0$, Gaussian integrability and H\"older give
+\[
+ \int e^{a|\varphi_0(f)|}\,d\mu_g
+ \le \|\Om_g\|_4^2\Bigl(\int e^{2a|\varphi_0(f)|}\,d\phi_0\Bigr)^{1/2}<\infty.
+\]
+The same bound for any finite sum of absolute Gaussian coordinates follows
+by H\"older. To check polynomial density, let $\zeta\in L^2(d\mu_g)$
+be orthogonal to the cylinder polynomials. For every finite list of
+compactly supported real smearings $f_j$, the function
+$z\mapsto\int\overline\zeta\exp(\sum_j z_j\varphi_0(f_j))\,d\mu_g$ is
+entire by these bounds and Cauchy--Schwarz. All its derivatives at zero
+vanish. Restriction to imaginary arguments and Fourier uniqueness show
+that the finite-dimensional marginals of $\overline\zeta\,d\mu_g$ vanish.
+A countable dense family of real test functions generates the
+completed time-zero field sigma-algebra, as in Step~2 of the proof of
+Theorem~\ref{thm:dense}. Hence $\zeta=0$ by martingale convergence.
+Because $\Om_g>0$ almost everywhere, multiplication by $\Om_g$ carries
+$L^2(d\mu_g)$ unitarily onto $\HH$. The centered monomial vectors
+therefore span a dense subspace of $\Om_g^\perp$.
+
+For $0\le b<m_1$ the spectral theorem now gives, for every such $Q$ and $t>2$,
+\[
+ e^{-bt}\|P_{H(g)}([0,b])\xi_Q\|^2
+ \le \ip{\xi_Q}{e^{-tH(g)}\xi_Q}
+ \le C_7 e^{2m_1}\|Q\|_{\rm GJS}^2 e^{-m_1t}.
+\]
+Letting $t\to\infty$ and using density shows that $P_{H(g)}([0,b])$ vanishes
+on $\Om_g^\perp$. By Assumption~\ref{A:cutoff}, $H(g)$ is nonnegative with
+a simple vacuum eigenvalue. Letting $b\uparrow m_1$ proves \eqref{eq:G}.
+\end{proof}
 
 \begin{proof}
 Fix $0\le\beta<m_1$ and let $P_\beta:=\mathbf 1_{[0,\beta]}(H(g))$.
@@ -2428,17 +2561,110 @@ $\mathbf 1_J(H(g))\le P_\beta-|\Om_g\rangle\langle\Om_g|=0$, a contradiction. He
 \end{proof}
 
 % ==================================================================
+% Optional alternative source-proof remark for the uniform gap.
+\begin{remark}[The fixed-cutoff one-point estimate in the parallel source proof]
+\label{rem:parallel-source}
+Here is a direct check of the only one-point estimate used in the proof of
+\cite[Thm.~1.1.7, p.~597]{GJS} for the correlations needed for the gap.
+It also describes an alternative derivation from \cite[(1.1.16), p.~596]{GJS}.
+Fix $g\in\CH$ and $H=K(g)-E(g)$. With $\psi_a=e^{-aH}1$,
+$c_g=\langle \Om_g,1\rangle>0$, set $D_g=\sup_{a\geq0}\|\psi_a\|_4$.
+This constant is finite before a gap is known. Indeed for $a\geq\tau=(\log5)/m_0$
+apply the fixed-$\tau$ bound $e^{-\tau H}:L^2\to L^4$ to $\psi_{a-\tau}$,
+whose $L^2$ norm is at most one. For $0<a\leq\tau$, the endpoint FKN formula
+identifies $e^{-aK(g)}1$ with the conditional expectation of the Boltzmann
+weight on $[0,a]\times\operatorname{supp}g$ given its terminal time slice.
+Its $L^4$ norm is bounded by the $L^4$ norm of the weight, uniformly in $a$
+by Theorem~\ref{thm:stability} on a fixed compact set. The energy shift costs
+at most $e^{\tau|E(g)|}$. At $a=0$, $\psi_0=1$.
+Writing $\langle\cdot\rangle_S$ for expectation in $dq_{h_{S,g}}$, the one-time
+FKN formula, H\"older with exponents $4,2,4$, and
+$\|\psi_S\|_2^2\geq c_g^2$ give for a one-time polynomial $B$ and $|s|\leq S$
+\[
+ |\langle B(s)\rangle_S|\leq c_g^{-2}D_g^2\|B\|_{L^2(d\phi_0)}.
+\]
+Clipping gives this formula for the polynomial; both the Gaussian polynomial
+moments and the path weight at each finite $S$ have all finite moments.
+
+For clarity, the following is the precise source estimate used by the
+alternative. In (1.1.16) take $n=0$, choose $0<\varepsilon<1$ in the
+source's convergence regime and write $\eta=m_0(1-\varepsilon)$. Use $A$ at
+time $-1$ and $B$ at time $+1$, both localized sharp-time pieces. Let $j$
+be a positive integer and $B_j$ the translate of $B$ to time $1+j$. The
+integer shifts preserve the source's lattice; all squares for $A$ lie before
+time zero and all those for $B$ after it. The degree-zero approximant is a
+scalar $a$. The source uses its same choice for $B$ and for $I$ in the
+proof on p.~597; it need only be common at the specified $A,j,h$.
+Equation (1.1.16), first for $B$ and then for $I$, gives
+\begin{align*}
+ |\langle A B_j\rangle_S-a\langle B_j\rangle_S|
+ &\leq C\|A\|_{\rm GJS}\|B\|_{\rm GJS}e^{-\eta j},\\
+ |\langle A\rangle_S-a|
+ &\leq C\|A\|_{\rm GJS}\|I\|_{\rm GJS}e^{-\eta j}.
+\end{align*}
+Subtract and use the one-point estimate above. The resulting connected
+correlation is bounded by
+\[
+ C\|A\|_{\rm GJS}\bigl(\|B\|_{\rm GJS}
+       +\|I\|_{\rm GJS}\,c_g^{-2}D_g^2\|B\|_2\bigr)e^{-\eta j}.
+\]
+Here $S>j+1$. The argument uses (1.1.16) for $h_{S,g}$ with its bound
+uniform in $S,j$ at fixed $g,A,B$; its statement is transcribed in
+Assumption~\ref{A:gjs}(vi). It derives the needed one-point bound without
+using Theorem~1.1.8 on all compact cutoffs.
+
+Pass $S\to\infty$ at fixed $j$. Spectral dominated convergence gives
+$\psi_a\to c_g\Om_g$ in $L^2$, and the fixed-$\tau$ smoothing of
+$\psi_a=e^{-\tau H}\psi_{a-\tau}$ gives convergence also in $L^4$.
+Thus $A\psi_{S-1}\to c_g A\Om_g$ and
+$B\psi_{S-j-1}\to c_g B\Om_g$ in $L^2$ for the cylinder polynomials of
+\S\ref{sec:G}. In the symmetric slab $[-S,S]$ the chronological FKN
+numerator is precisely
+$\langle B\psi_{S-j-1},e^{-(j+2)H}A\psi_{S-1}\rangle$; dividing by
+$\|\psi_S\|_2^2\to c_g^2$ passes the displayed bound to the centered
+Hamiltonian matrix element at time $j+2$. This instance of the finite-slab
+formula has endpoint functions $1$ and the two real insertions at $-1,j+1$.
+Bounded clipped cylinder functions first give it directly, and then their
+$L^2$ and $L^4$ approximations and the finite-slab weight pass it to the
+polynomials. Alternatively take even $j$ and translate the whole slab and
+both insertions by $-j/2$; this is an integer translation to times
+$\pm(j+2)/2$, preserves all lattice weights, and merely translates the slab
+cutoff. Summing over the finite spatial column decompositions and choosing
+the same real polynomial at both times bounds
+$\langle \zeta,e^{-(j+2)H}\zeta\rangle$ by $C_{g,Q}e^{-\eta j}$
+for $\zeta=(Q-\omega_g(Q))\Om_g$. One sequence $j\to\infty$ suffices for
+the spectral-projection argument in Theorem~\ref{thm:G}: an energy
+$\beta<\eta$ would contribute at least
+$e^{-\beta(j+2)}\|{\bf1}_{[0,\beta]}(H)\zeta\|^2$. The centered polynomial
+vectors are dense in $\Om_g^\perp$ by the fixed-cutoff Gaussian exponential
+moment argument in the first proof of Theorem~\ref{thm:G}.
+
+If the external estimate is instead available for the time-stationary
+measure at each purely spatial cutoff $g$, the same argument applies to
+its correlations directly. They are the fixed-$j$ limits just computed by
+FKN. Its one-point bound is $\|\Om_g\|_4^2\|B\|_2$, independent of $j$.
+This alternative is conditional on (1.1.16) for those stationary measures;
+it does not identify this as the meaning of the source's phrase on p.~629.
+The preceding finite-slab argument uses the statement of (1.1.16) at the
+specified slabs, in the notation of p.~589. Both variants require only
+single-time insertions and the classical approximation estimate. Neither
+reconstructs that estimate's underlying cluster expansion. The resulting
+exponent $\eta$ is the exponent in that estimate. When a common name with
+the exponent in Theorem~1.1.7 is required, use the smaller of the two
+admissible witnesses and the intersection of their weak-coupling thresholds.
+\end{remark}
+
 \section{Affine-path regularity}\label{sec:path}
 
 Throughout \S\S\ref{sec:path}--\ref{sec:lppl}, $0\le\lambda/m_0^2<\varepsilon_{\mathscr P}$,
 and $\gamma>0$ denotes a constant for which
-\begin{equation}
+\begin{equation*}
  \spec H(g)\subseteq\{0\}\cup[\gamma,\infty),\qquad \dim\ker H(g)=1,
  \qquad\text{for every }g\in\CH ;
  \tag{G$_\gamma$}\label{eq:Ggamma}
-\end{equation}
+\end{equation*}
 by Theorem~\ref{thm:G} this holds with $\gamma=m_1$, and $\gamma$ is instantiated there in
-\S\ref{sec:limit}. Fix $g,g'\in\G$ equal to $1$ on a common nonempty open interval, and put
+\S\ref{sec:limit}. Fix any two $g,g'\in\CH$ and put
 % src: lamport_gap_to_main.tex <1>1, setting.
 \[
  g_s:=(1-s)g+sg',\quad v:=g'-g,\quad K_s:=K(g_s),\quad E_s:=E(g_s),\quad H_s:=K_s-E_s,
@@ -2446,8 +2672,9 @@ by Theorem~\ref{thm:G} this holds with $\gamma=m_1$, and $\gamma$ is instantiate
 \[
  \Om_s:=\Om_{g_s},\qquad P_s:=|\Om_s\rangle\langle\Om_s|,\qquad Q_s:=1-P_s .
 \]
-By Lemma~\ref{lem:classes}(iii), $g_s\in\G\subset\CH$ for every $s\in[0,1]$, so all results
-of \S\S\ref{sec:slab}--\ref{sec:G} apply to every $K_s$.
+Convexity puts $g_s\in\CH$ for every $s\in[0,1]$. Each slab cutoff is
+measurable with compact support and lies in $\CE$. Linearity of the Wick
+interaction gives the affine dependence on $s$.
 
 \begin{proposition}[path regularity of the semigroup]\label{prop:pathreg}
 % src: lamport_gap_to_main.tex <1>1 <2>1.
@@ -2464,8 +2691,7 @@ On free Euclidean path space over the slab $[0,T]$ define
  \qquad w_s:=e^{-\mathcal U_s},\qquad
  \mathcal U_v:=\mathcal U_1-\mathcal U_0 ,
 \]
-so that $s\mapsto\mathcal U_s=(1-s)\mathcal U_0+s\,\mathcal U_1$ is affine
-(Lemma~\ref{lem:classes}(iii)). For bounded time-zero $f,h$, the interacting FKN formula of
+so that $s\mapsto\mathcal U_s=(1-s)\mathcal U_0+s\,\mathcal U_1$ is affine by linearity in the cutoff. For bounded time-zero $f,h$, the interacting FKN formula of
 Assumption~\ref{A:fkn} reads
 \begin{equation}
  \ip{f}{e^{-TK_s}h}=\int\overline{(J_Tf)}\,(J_0h)\,w_s\,d\mu_0 ,
@@ -2613,7 +2839,8 @@ $\spec H\subseteq\{0\}\cup[\gamma,\infty)$, then
  H^{-1}(1-P_{\ker H})=\int_\R W_\gamma(t)\,e^{itH}(1-P_{\ker H})\,dt ,
  \label{eq:filterid}
 \end{equation}
-a norm-convergent Bochner integral.
+where the right-hand side is a Hilbert-space Bochner integral on each vector.
+Truncation to $[-R,R]$ has operator-norm error at most $T_\gamma(R)$.
 \end{lemma}
 
 \begin{proof}
@@ -2642,11 +2869,14 @@ so $k$ integrations by parts in \eqref{eq:filterdef} give
 Choosing $k>q+1$ proves the weighted integrability and, by Markov's inequality applied to
 the weight $(1+|t|)^q$, the tail bound for $T_\gamma$.
 
-\emph{(ii)} By construction $\widehat W_\gamma(E)=E^{-1}$ on $[\gamma,\infty)$ and
-$\widehat W_\gamma(0)=0$. Fourier inversion and the spectral theorem give
-\eqref{eq:filterid} on the spectral subspace of $[\gamma,\infty)$ and on $\ker H$
-separately; the integral converges in norm because $W_\gamma\in L^1$ and
-$\|e^{itH}(1-P_{\ker H})\|\le1$.
+\emph{(ii)} Put $Q=1-P_{\ker H}$. For each vector $\xi$, $t\mapsto e^{itH}Q\xi$ is norm
+continuous, and $|W_\gamma(t)|\,\|\xi\|$ is an integrable majorant for the vector integral.
+Pairing with a second vector and applying Fubini to its finite complex spectral measure gives
+the multiplier $\widehat W_\gamma(E)$ on $Q\HH$. Indeed the Fourier transform of $W_\gamma$
+agrees everywhere with \eqref{eq:filterdef} by $L^2$ inversion and continuity. This multiplier
+equals $E^{-1}$ on $[\gamma,\infty)$, and both sides of \eqref{eq:filterid} vanish on $\ker H$.
+Integrating the majorant over $|t|>R$ and taking the supremum over $\|\xi\|\le1$ gives the
+operator-norm tail bound.
 \end{proof}
 
 \begin{lemma}[spectral separation]\label{lem:separation}
@@ -2761,8 +2991,11 @@ $F(0)=\ip{X\Om}{A\Om}-\ip{X\Om}{\Om}\ip{\Om}{A\Om}$.
 % ==================================================================
 \section{The one-path LPPL estimate}\label{sec:lppl}
 
-The setting of \S\ref{sec:path} remains in force: $g,g'\in\G$ equal to $1$ on a common
-nonempty open interval, $g_s=(1-s)g+sg'$, $v=g'-g$; note $|v|\le1$.
+Take $g,g'\in\CH$, $g_s=(1-s)g+sg'$ and $v=g'-g$ as in
+\S\ref{sec:path}. Then $|v|\le1$. In comparisons on $O_d$ we take
+representatives of cutoffs that agree there whenever they agree almost
+everywhere. Changing a cutoff on a null set preserves all Wick multiplications
+and Hamiltonians. The results on plateau nets specialize to $g,g'\in\G$.
 
 \begin{lemma}[state derivative]\label{lem:statederiv}
 % src: lamport_gap_to_main.tex <1>5 <2>1 (3.15); filter sign +1/E.
@@ -2958,12 +3191,348 @@ trivial bound $\|\omega_g-\omega_{g'}\|\le2$ for $d<d_0$.
 \end{proof}
 
 % ==================================================================
+\subsection{Exponential comparison and uniform moments from the gap}
+\begin{lemma}[a local matrix element of the reduced inverse]\label{lem:cell-resolvent}
+Let $g\in\CH$, $H=H(g)$, $\Om=\Om_g$ and $Q=1-|\Om\rangle\langle\Om|$.
+Assume \eqref{eq:Ggamma}. Take a bounded self-adjoint $A\in\A(O)$, and
+$X=V(b)$ with real bounded compactly supported $b$ and nonempty support
+at distance $r\ge0$ from $O$. Then for every $0<c<1$,
+\begin{equation}
+ \big|\ip{QX\Om}{H^{-1}QA\Om}\big|
+ \le \frac{\|QX\Om\|\,\|A\|}{\gamma\sqrt{1-c^2}}e^{-c\gamma r}.
+ \label{eq:cell-resolvent}
+\end{equation}
+Only individual domain membership $\Om\in D(X)$ is required.
+\end{lemma}
+
+\begin{proof}
+Proposition~\ref{prop:smoothing} gives this domain membership.
+For $\operatorname{Im}z\ge0$ put
+\[
+ F(z)=\ip{QX\Om}{e^{izH}QA\Om}
+     =\int_{[\gamma,\infty)} e^{izE}\,d\rho(E).
+\]
+The spectral measure $\rho$ has total variation at most $\|QX\Om\|\,\|QA\Om\|\le M$,
+by Cauchy--Schwarz on finite partitions, with
+$M=\|QX\Om\|\,\|A\|$.
+Thus $F$ is holomorphic for $\operatorname{Im}z>0$, continuous up to the real axis,
+and $|F(z)|\le M e^{-\gamma\operatorname{Im}z}$ there. Suppose first $r>0$.
+On $(-r,r)$, Step~2 of the proof of Lemma~\ref{lem:cluster} gives
+$F(t)=\ip{QA\Om}{e^{-itH}QX\Om}=\overline{F(t)}$. Indeed $\beta_t^g(A)$
+preserves $D(X)$ and commutes with $X$ on this domain. This locality identity holds
+for every $r>0$.
+
+By Schwarz reflection, $F$ extends holomorphically to
+$\mathcal D=\C\setminus(({-}\infty,-r]\cup[r,\infty))$, with
+$|F(z)|\le M e^{-\gamma|\operatorname{Im}z|}$ off the real axis.
+Take $p(z)=\sqrt{r^2-z^2}$ with $p(0)=r$ and positive real part on $\mathcal D$.
+Its real part tends to zero on both banks of the slits, including their tips.
+On $|z|=L>r$ take $q=-iz$ above the real axis and $q=iz$ below. Then
+$\operatorname{Re}q=|\operatorname{Im}z|$. The imaginary parts of $p$ and $q$
+have the same sign, by $p^2=r^2-z^2$, and their real parts are nonnegative.
+It follows that $|p+q|\ge|q|=L$. Since $(p-q)(p+q)=r^2$,
+$\operatorname{Re}p\le|\operatorname{Im}z|+r^2/L$ on this circle.
+For $e^{\gamma p}F$ the boundary upper limits on the slits are at most $M$, and
+on the outer circle they are at most $Me^{\gamma r^2/L}$. Apply the maximum
+modulus principle on $\mathcal D\cap\{|z|<L\}$, then let $L$ tend to infinity.
+In particular
+\begin{equation}
+ |F(iu)|\le M e^{-\gamma\sqrt{r^2+u^2}}\qquad (u\ge0).
+ \label{eq:spacelike-laplace}
+\end{equation}
+At $r=0$ the spectral gap gives this same inequality directly.
+
+The integral of $F(iu)$ over $u\ge0$ is $\ip{QX\Om}{H^{-1}QA\Om}$ by the
+spectral theorem and Fubini, since $\int E^{-1}\,d|\rho|(E)\le M/\gamma$.
+For $0<c<1$, Cauchy--Schwarz gives
+$\sqrt{r^2+u^2}\ge cr+\sqrt{1-c^2}\,u$. Integration of
+\eqref{eq:spacelike-laplace} gives \eqref{eq:cell-resolvent}.
+\end{proof}
+
+\begin{theorem}[uniform sharp-time interaction moment from the cutoff gap]
+\label{thm:bootstrap-moment}
+In working coordinates assume the cutoff gap \eqref{eq:Ggamma}, local propagation
+of Proposition~\ref{prop:propagation}, the affine variation formula
+\eqref{eq:derivform} for measurable compact cutoffs in $\CH$, and
+Lemma~\ref{lem:volume-moments}.
+There is a finite $M_{\rm loc}$ depending only on the working model parameters and
+$\gamma$ such that
+\[
+  \sup_{g\in\CH}\|V(h)\Om_g\|\le M_{\rm loc}
+\]
+for every real measurable $|h|\le1$ supported in an interval of length two.
+\end{theorem}
+
+\begin{proof}
+For $\lambda=0$ take $M_{\rm loc}=0$. For $\lambda>0$, put $X=V(h)$ and $u=2p'$.
+Taking $k=1,2$ in Lemma~\ref{lem:volume-moments}, choose $D\ge1$
+independent of $h$ such that, if $b\in\CH$ has support in an interval
+of length $L$, then
+\begin{equation}
+ \|X\Om_b\|_2\le D(1+L)^u,\qquad
+ \|X^2\Om_b\|_2\le D(1+L)^{2u}.
+ \label{eq:rough-X-moments}
+\end{equation}
+
+Fix $g\in\CH$ and $\supp h\subset[a,a+2]$. Enlarge this interval to
+$O=(a-1,a+3)$. By the affiliation proved in \S\ref{subsec:model}, every bounded
+Borel function of $X$ belongs to $\A(O)$, also when the support of $h$
+meets an endpoint of $[a,a+2]$. For integers $n\ge1$ put
+$g_n=g\mathbf1_{O_n}$, with $O_n=(a-1-n,a+3+n)$. The difference
+$g_{n+1}-g_n=v_-+v_+$ is supported on two intervals of length one, each at
+distance $n$ from $O$; assign endpoints arbitrarily up to null sets. The real
+functions $v_-,v_+$ are bounded by one. The whole affine interpolation between
+$g_n$ and $g_{n+1}$ belongs to $\CH$ and is supported in an interval of length
+$2n+6$. For either $Y=V(v_-)$ or $Y=V(v_+)$, \eqref{eq:rough-X-moments} gives
+$\|Y\Om_s\|\le D(2n+7)^u$ uniformly in the path parameter $s$.
+
+Let $A=A^*\in\A(O)$, $\|A\|\le1$, and write $H=H(g_s)$, $Q=1-P_s$.
+The contribution of either cell to \eqref{eq:derivform} is
+$-2\operatorname{Re}\ip{QY\Om_s}{H^{-1}QA\Om_s}$. Applying
+Lemma~\ref{lem:cell-resolvent}, \eqref{eq:cell-resolvent}, with $c=1/2$
+bounds its absolute value by
+$4\|Y\Om_s\|e^{-\gamma n/2}/(\sqrt3\,\gamma)$, in particular by
+$4\|Y\Om_s\|e^{-\gamma n/2}/\gamma$. The lemma uses the value of
+$\|Y\Om_s\|$ on this path as bounded above, independently of the assertion
+being proved. Sum the two cells, integrate over $s$, and use the endpoint
+continuity of Proposition~\ref{prop:projreg}. This gives, for such $A$,
+\begin{equation}
+ |\omega_{g_{n+1}}(A)-\omega_{g_n}(A)|
+ \le (8D/\gamma)(2n+7)^u e^{-\gamma n/2}.
+ \label{eq:moment-shell-change}
+\end{equation}
+
+Set $L_n=e^{\gamma n/4}$ and $A_n=\min\{X^2,L_n\}$ by spectral calculus.
+The bound \eqref{eq:moment-shell-change} applies to $A_n/L_n$.
+For either endpoint $b=g_n,g_{n+1}$, the remaining tail obeys
+\[
+ 0\le\omega_b(X^2-A_n)
+ \le L_n^{-1}\omega_b(X^4)
+ =L_n^{-1}\|X^2\Om_b\|_2^2
+ \le D^2(2n+7)^{4u}e^{-\gamma n/4}.
+\]
+Here expectations of nonnegative measurable functions of $X$ mean their
+integrals against the vector spectral measure. It follows that
+\[
+ |\omega_{g_{n+1}}(X^2)-\omega_{g_n}(X^2)|
+ \le [(8D/\gamma)(2n+7)^u+2D^2(2n+7)^{4u}]e^{-\gamma n/4}.
+\]
+The first cutoff has support length at most six, and every compact $g$ equals
+$g_n$ for large $n$. Telescoping therefore gives the asserted bound with
+\begin{equation}
+ M_{\rm loc}^2=D^2 7^{2u}
+ +\sum_{n=1}^\infty
+ \big[(8D/\gamma)(2n+7)^u+2D^2(2n+7)^{4u}\big]e^{-\gamma n/4}<\infty .
+ \label{eq:bootstrap-moment-constant}
+\end{equation}
+
+The same argument gives a uniform bound on $\omega_g(|X|^\ell)$ for each
+integer $\ell\ge1$. Use $A_n=\min\{|X|^\ell,L_n\}$ and
+$\omega_b((|X|^\ell-L_n)_+)\le L_n^{-1}\|X^\ell\Om_b\|_2^2$.
+Lemma~\ref{lem:volume-moments} changes only the polynomial in $n$.
+The bound extends to all real finite orders $\ell>0$ by H\"older.
+\end{proof}
+
+\begin{proposition}[exponential cutoff comparison]\label{prop:exponential-path}
+Assume \eqref{eq:Ggamma} and let $M$ be any uniform sharp-time moment
+bound in \eqref{eq:M2}, for instance $M=M_{\rm loc}$ from
+Theorem~\ref{thm:bootstrap-moment}.
+In working coordinates, for $0<c<1$ put
+\begin{equation}
+ D_{\gamma,c}(M):=\frac{12M}{\gamma\sqrt{1-c^2}\,(1-e^{-c\gamma})}.
+ \label{eq:exponential-prefactor}
+\end{equation}
+For every bounded open interval $O$, every $d\ge0$, and $g,g'\in\CH$ equal almost everywhere on $O_d$,
+\begin{align}
+ \| (\omega_g-\omega_{g'})|_{\A(O)}\|
+ &\le D_{\gamma,c}(M)e^{-c\gamma d}
+       &&(0<c<1),\label{eq:exponential-path}\\
+ \| (\omega_g-\omega_{g'})|_{\A(O)}\|
+ &\le \frac{12eM}{\gamma(1-e^{-\gamma/2})}
+        \sqrt{2+\gamma d}\,e^{-\gamma d}.\label{eq:exponential-envelope}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Along $g_s=(1-s)g+sg'$ use the cell functions $h_j=\eta_j(g'-g)$ of
+Lemma~\ref{lem:localize}. For $A=A^*\in\A(O)$ of norm at most one,
+\eqref{eq:derivform} expresses the derivative as a finite sum. Its term at
+$r_j=\dist(\supp h_j,O)$ is
+$-2\mathrm{Re}\ip{Q_s V(h_j)\Om_s}{H_s^{-1}Q_s A\Om_s}$.
+By Lemma~\ref{lem:cell-resolvent} and $\|V(h_j)\Om_s\|\le M$, its
+absolute value is at most $2Me^{-c\gamma r_j}/(\gamma\sqrt{1-c^2})$.
+Write $O=(a,b)$ and $B_j=\supp h_j$ for each nonzero piece. Each $B_j$ lies in $\R\setminus O_d$, so $r_j:=\dist(B_j,O)\ge d$.
+Choose $x_j\in B_j$ minimizing the distance to $[a,b]$. Then
+$x_j\le a$ or $x_j\ge b$, and $|x_j-j|\le1$. If $r_j\in[t,t+1)$ for $t\ge d$,
+the possible indices lie in
+\[
+ (a-t-2,a-t+1]\ \cup\ [b+t-1,b+t+2).
+\]
+Each half-open interval of length three contains three integers. Taking $t=d+n$,
+$n\in\Z$, $n\ge0$, gives
+$\sum_j e^{-c\gamma r_j}\le6e^{-c\gamma d}/(1-e^{-c\gamma})$.
+Integrating the derivative on $[\varepsilon,1-\varepsilon]$ and using endpoint
+continuity from Proposition~\ref{prop:projreg} proves \eqref{eq:exponential-path}
+on the self-adjoint unit ball. This ball determines the norm of the Hermitian
+functional $\omega_g-\omega_{g'}$. Finally choose $c=1-(2+\gamma d)^{-1}$.
+Then $c\ge1/2$, $(1-c^2)^{-1/2}\le\sqrt{2+\gamma d}$ and
+$e^{-c\gamma d}\le e\,e^{-\gamma d}$. These give \eqref{eq:exponential-envelope}.
+\end{proof}
+
+\begin{remark}[Gaussian approximation and a weighted moment]\label{rem:weighted-exponential}
+A distance-dependent approximate inverse also gives an exponential estimate using a
+weaker moment bound. Keep the path regularity, the uniform gap and the locality
+hypotheses above. For each cell retain $\Om_s\in D(V_j)$, supplied individually by
+Proposition~\ref{prop:smoothing}. Suppose that for a fixed $\lambda_0>0$ one has
+\[
+ \bigl\|(\lambda_0-iH_s)^{-1}Q_sV_j\Om_s\bigr\|\le M'
+\]
+uniformly over cells, cutoffs and path parameters. Then
+\begin{equation}
+ \|(\omega_g-\omega_{g'})|_{\A(O)}\|
+ \le \frac{12M'(3+2\lambda_0/\gamma)}{1-e^{-\gamma/2}}\,e^{-\gamma d/2}
+ \qquad(g=g'\ \text{a.e.\ on }O_d).
+ \label{eq:weighted-exponential}
+\end{equation}
+
+Indeed, for $a>0$ let $k_a(t)=-\tfrac i2\operatorname{sgn}(t)
+\operatorname{erfc}(|t|/\sqrt{2a})$, where
+$\operatorname{erfc}(x)=(2/\sqrt\pi)\int_x^\infty e^{-y^2}\,dy$.
+Integration by parts in its sine transform and the Gaussian cosine transform give
+$\int k_a(t)e^{itE}\,dt=(1-e^{-aE^2/2})/E$, with value $0$ at $E=0$.
+For each cell take $H,\Om,Q,X,r,F$ as in Lemma~\ref{lem:cell-resolvent} and put $w=QA\Om$,
+$u=(\lambda_0-iH)^{-1}QX\Om$ and $\widetilde F(t)=\ip u{e^{itH}w}$.
+Differentiating $\ip{e^{-itH}u}{w}$ uses $u\in D(H)$ and gives
+$F=\lambda_0\widetilde F+\widetilde F'$, while $|\widetilde F|\le M'$.
+The error on substituting this Fourier multiplier for the reduced inverse in the
+matrix element is at most $M'(1+\lambda_0/\gamma)e^{-a\gamma^2/2}$. Indeed the
+error multiplier after moving $\lambda_0-iH$ off the first vector is
+$(\lambda_0+iE)e^{-aE^2/2}/E$ for $E\ge\gamma$.
+
+Suppose $r>0$. The real part of $k_a(t)F(t)$ is zero on $(-r,r)$ by locality.
+On the two complementary half-lines integrate $k_a\widetilde F'$ by parts.
+The endpoint terms together cost at most $M'\operatorname{erfc}(r/\sqrt{2a})$,
+and the integral of $|k_a'|$ on both tails gives the same bound after multiplication
+by $M'$. Also $\operatorname{erfc}(x)\le e^{-x^2}$ for $x\ge0$, by translating
+the defining Gaussian integral, so
+$\int_{|t|\ge r}|k_a(t)|\,dt\le(a/r)e^{-r^2/(2a)}$.
+Taking $a=r/\gamma$, twice the absolute real part of the reduced-inverse matrix
+element is at most $2M'(3+2\lambda_0/\gamma)e^{-\gamma r/2}$.
+For $r=0$, the direct bound $2M'(1+\lambda_0/\gamma)$ follows from the multiplier
+$(\lambda_0+iE)/E$ on the excited subspace. The same six-cell shell sum and path
+integration prove \eqref{eq:weighted-exponential}. The sharp-time bound
+\eqref{eq:M2} supplies $M'=M/\lambda_0$ when it is available. The alternative
+derivation in \texttt{ugjs/route\_t/}, Theorem~T.16, supplies the weighted bound for
+$\lambda_0\ge1$ under the time-integrated clustering assumptions specified there.
+
+The compactly supported time average of Proposition~\ref{prop:endpoint-path}
+strengthens this bound to the full gap exponent under the same hypotheses.
+\end{remark}
+
+\newpage
+\begin{proposition}[cutoff comparison at the gap exponent]\label{prop:endpoint-path}
+Assume the uniform gap \eqref{eq:Ggamma} in working coordinates.
+Let $O$ be a bounded open interval, $d\ge0$, and let $g,g'\in\CH$
+agree almost everywhere on $O_d$. With a uniform sharp-time moment
+$M$ as in \eqref{eq:M2}, put
+\begin{equation}
+ D_\gamma(M):=\frac{24M}{\gamma(1-e^{-\gamma})}.
+ \label{eq:endpoint-prefactor}
+\end{equation}
+Then
+\begin{equation}
+ \|(\omega_g-\omega_{g'})|_{\A(O)}\|
+ \le D_\gamma(M)e^{-\gamma d}.
+ \label{eq:endpoint-path}
+\end{equation}
+Alternatively, it suffices to have the weighted bound
+$\|(\lambda_0-iH_s)^{-1}Q_sV(h_j)\Om_s\|\le M'$
+for the path and cells of \S\ref{sec:path}, with $\lambda_0>0$
+and the individual memberships $\Om_s\in D(V(h_j))$. In this case
+\begin{equation}
+ \|(\omega_g-\omega_{g'})|_{\A(O)}\|
+ \le \frac{24M'\sqrt{1+(\lambda_0/\gamma)^2}}{1-e^{-\gamma}}\,
+ e^{-\gamma d}.
+ \label{eq:endpoint-weighted}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $r\ge0$ we construct a symmetric probability measure $\mu_r$ on $[-r,r]$.
+Set $c_r=(\delta_{-r}+\delta_r)/2$, $s_r(dt)=\tfrac12\mathbf1_{[-r,r]}(t)\,dt$.
+Define positive measures recursively by
+\[
+ \nu_{r,0}=c_r,\qquad
+ \nu_{r,n+1}=\int_0^r s_{r-u}*\nu_{u,n}\,du .
+\]
+The integrals are taken against continuous test functions; each integrand
+is weakly continuous by induction. All the measures are symmetric and
+supported on $[-r,r]$. Their masses are $r^{2n}/(2n)!$, with the
+zeroth mass one, since $s_{r-u}$ has mass $r-u$. Thus
+\[
+ \nu_r=\sum_{n\ge0}\gamma^{2n}\nu_{r,n},\qquad
+ \mu_r=\nu_r/\cosh(\gamma r)
+\]
+are well defined, with the series convergent in total variation
+uniformly for $r$ in bounded intervals. Use the Fourier sign
+$\widehat\mu(E)=\int e^{itE}\,d\mu(t)$. For $E\ge\gamma$, the transform
+$C(r)=\widehat\nu_r(E)$ satisfies
+\[
+ C(r)=\cos(rE)+\gamma^2\int_0^r\frac{\sin((r-u)E)}{E}\,C(u)\,du.
+\]
+It is continuous, and two differentiations give
+$C''=(\gamma^2-E^2)C$, $C(0)=1$, $C'(0)=0$. Consequently
+\begin{equation}
+ J_r(E):=\widehat\mu_r(E)=
+ \frac{\cos(r\sqrt{E^2-\gamma^2})}{\cosh(\gamma r)},\qquad
+ |J_r(E)|\le \frac{1}{\cosh(\gamma r)}\quad (E\ge\gamma).
+ \label{eq:endpoint-multiplier}
+\end{equation}
+
+Fix a self-adjoint contraction $A\in\A(O)$, one cell at distance $r$
+from $O$, and a path parameter $0<s<1$. Write
+$H=H_s$, $x=Q_sV(h_j)\Om_s$ and $w=Q_sA\Om_s$.
+As in Lemma~\ref{lem:cell-resolvent}, $F(t)=\ip{x}{e^{itH}w}$
+is real for $|t|<r$. For $E\ge\gamma$,
+\[
+ \frac{1-J_r(E)}{E}
+ =-i\int_{[-r,r]}\int_0^t e^{iuE}\,du\,d\mu_r(t).
+\]
+The spectral measure for $x,w$ has finite variation and
+$\int |t|\,d\mu_r(t)\le r$, so Fubini applies. In the corresponding
+matrix element the inner integral becomes $\int_0^t F(u)\,du$, a real
+number even when $|t|=r$. At $r=0$ this integral vanishes. We therefore
+have the exact identity
+\[
+ \operatorname{Re}\ip{x}{H^{-1}w}
+ =\operatorname{Re}\ip{x}{J_r(H)H^{-1}w},
+\]
+where the inverse is restricted to the excited subspace. By
+\eqref{eq:endpoint-multiplier}, its absolute value is at most
+$M/(\gamma\cosh(\gamma r))$ under \eqref{eq:M2}. Under the weighted
+hypothesis, set $u=(\lambda_0-iH)^{-1}x$. Moving $\lambda_0-iH$
+off the first vector gives the multiplier
+$(\lambda_0+iE)J_r(E)/E$ on the second. Its modulus on
+$[\gamma,\infty)$ is at most
+$\sqrt{1+(\lambda_0/\gamma)^2}/\cosh(\gamma r)$, and $\|u\|\le M'$.
+
+The cell contributes $-2\operatorname{Re}\ip{x}{H^{-1}w}$ to the
+derivative in \eqref{eq:derivform}. At most six cells have distance
+in $[d+n,d+n+1)$ for each integer $n\ge0$, by the shell count in
+Proposition~\ref{prop:exponential-path}. Since
+$1/\cosh(\gamma r)\le2e^{-\gamma r}$, the sum is bounded by the
+right sides of \eqref{eq:endpoint-path} and \eqref{eq:endpoint-weighted},
+respectively. Integrate along the path and use its endpoint continuity.
+The self-adjoint contractions determine the norm of the difference
+of these states.
+\end{proof}
+
 \section{Convergence of the full net; local normality}\label{sec:limit}
 
-From here on the abstract gap parameter is instantiated: by Theorem~\ref{thm:G},
-\eqref{eq:Ggamma} holds with $\gamma=m_1$, and we write
-$\Psi_{m_1}:=\Psi_\gamma|_{\gamma=m_1}$ with $M$ the constant of Theorem~\ref{thm:M2}.
-
+Take $\gamma=m_1$ from Theorem~\ref{thm:G} and $M=M_{\rm loc}$ from
+Theorem~\ref{thm:bootstrap-moment}. Write $\Psi_{m_1}$ for the additional
+fixed-filter bound of Lemma~\ref{lem:rate}. Under the full hypotheses of
+Theorem~\ref{thm:D4} one can also use $M_B$ throughout.
 \begin{theorem}[full-net convergence with rate]\label{thm:cauchy}
 % src: lamport_gap_to_main.tex <1>8.
 Let $0\le\lambda/m_0^2<\varepsilon_{\mathscr P}$. There is a state $\omega_\infty$ on $\A$
@@ -2973,21 +3542,22 @@ such that, for every bounded open interval $O$,
 \]
 and
 \begin{equation}
- \|(\omega_g-\omega_\infty)|_{\A(O)}\|\le\Psi_{m_1}(d)
- \qquad\text{whenever }g\equiv1\text{ on }O_d .
+ \|(\omega_g-\omega_\infty)|_{\A(O)}\|
+ \le D_{m_1}(M)e^{-m_1d}
+ \qquad (d\ge0,\ g\equiv1\text{ on }O_d).
  \label{eq:rate}
 \end{equation}
+The bounds \eqref{eq:exponential-path}--\eqref{eq:exponential-envelope} and the fixed-filter estimate
+$\Psi_{m_1}(d)$ also hold with $\omega_{g'}$ replaced by $\omega_\infty$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: the net is locally Cauchy.} Fix $O$ and $\varepsilon>0$. By
-Lemma~\ref{lem:rate}, choose $d\ge d_0$ with $\Psi_{m_1}(d)<\varepsilon$, and choose
-$g_0\in\G$ whose plateau interior contains $O_d$. If $g,g'\succcurlyeq g_0$, then
-$\{g=1\}^\circ\supseteq\{g_0=1\}^\circ\supseteq O_d$ and likewise for $g'$; in particular
-$g\equiv g'\equiv1$ on $O_d$ and their common plateau interior is nonempty, so
-Proposition~\ref{prop:onepath} (with $\gamma=m_1$) applies and gives
+\emph{Step 1: the net is locally Cauchy.} Fix $O$ and $\varepsilon>0$.
+Choose $d$ with $D_{m_1}(M)e^{-m_1d}<\varepsilon$ and choose
+$g_0\in\G$ equal to one on $O_d$. All $g,g'\succcurlyeq g_0$ agree
+there. Proposition~\ref{prop:endpoint-path} gives
 \begin{equation}
- \|(\omega_g-\omega_{g'})|_{\A(O)}\|\le\Psi_{m_1}(d)<\varepsilon .
+ \|(\omega_g-\omega_{g'})|_{\A(O)}\|<\varepsilon .
  \label{eq:cauchyeps}
 \end{equation}
 
@@ -3003,10 +3573,10 @@ positive unital functional on a norm-dense subalgebra extends to a state).
 
 \emph{Step 3: the rate.} Fix $g\equiv1$ on $O_d$. The subset
 $\{g'\in\G:g'\equiv1\text{ on }O_d\}$ is cofinal in $\G$ (every plateau can be enlarged to
-contain $O_d$). For every such $g'$, Proposition~\ref{prop:onepath} gives
-$\|(\omega_g-\omega_{g'})|_{\A(O)}\|\le\Psi_{m_1}(d)$ (via Lemma~\ref{lem:rate} for
-$d<d_0$); letting $g'$ run through this cofinal subset, $\omega_{g'}\to\omega_\infty$ in
-the norm of $\A(O)^*$, and the bound passes to the limit, proving \eqref{eq:rate}.
+contain $O_d$). Proposition~\ref{prop:endpoint-path} gives
+\eqref{eq:endpoint-path} uniformly in these $g'$. Passage to the local-norm
+limit proves \eqref{eq:rate}. The estimates of Proposition~\ref{prop:exponential-path}
+and Lemma~\ref{lem:rate} pass to the limit in the same way.
 \end{proof}
 
 \begin{proposition}[local normality]\label{prop:normal}
@@ -3109,11 +3679,15 @@ $\A$ such that:
 \begin{enumerate}
 \item[\rm(1)] \emph{(full-net convergence with rate)} for every bounded open interval $O$,
       $\lim_{g\in\G}\|(\omega_g-\omega_\infty)|_{\A(O)}\|=0$, and
-      $\|(\omega_g-\omega_\infty)|_{\A(O)}\|\le\Psi_{m_1}(d)$ whenever $g\equiv1$ on $O_d$,
-      with $\Psi_{m_1}$ decaying faster than every inverse power;
+      $\|(\omega_g-\omega_\infty)|_{\A(O)}\|\le D_{m_1}(M)e^{-m_1d}$ whenever
+      $d\ge0$ and $g\equiv1$ on $O_d$, with
+      $D_{m_1}(M)=24M/[m_1(1-e^{-m_1})]$ in working coordinates.
 \item[\rm(2)] \emph{(local normality)} $\omega_\infty|_{\A(O)}$ is normal for every $O$;
-\item[\rm(3)] \emph{(ground state)} $\omega_\infty$ is a ground state of $(\A,\alpha)$ in the
-      spectral sense;
+\item[\rm(3)] \emph{(pure gapped ground state)} $\omega_\infty$ is a pure state of
+      $\A$ and a ground state of $(\A,\alpha)$ in the spectral sense. In its GNS
+      representation $(\pi,\HH_\infty,\Om)$ the canonical time translations have
+      a strongly continuous implementation $e^{itH_\infty}$ with
+      $\ker H_\infty=\C\Om$ and $\spec H_\infty\subseteq\{0\}\cup[m_1,\infty)$;
 \item[\rm(4)] \emph{(invariances)} $\omega_\infty\circ\tau_a=\omega_\infty$ for all $a\in\R$;
       and for even $\mathscr P$, $\omega_\infty\circ\theta=\omega_\infty$;
 \item[\rm(5)] \emph{(spectra and local moment)}
@@ -3124,36 +3698,31 @@ $\A$ such that:
       and $\sup_{g\in\CH}\|V(h)\Om_g\|\le M$ for real $h$ with $\|h\|_\infty\le1$ supported
       in an interval of length $2$.
 \end{enumerate}
-% Imports paragraph rewritten 7 November 2026 (integration of Appendix D; ugjs/PLAN.md Part 6).
-The weak-coupling estimate imported is one printed theorem of \cite{GJS}: Theorem 1.1.7
-(Source Fact~\ref{sf:CE2}), used at its printed scope, including the transverse case
-A8(iv)-T of Assumption~\ref{A:gjs} for the sharp-time observable of Theorem~\ref{thm:M2},
-a case the printed statement covers and the printed proof does not reach.  The uniform
-local moment and the moment bounds behind the uniform gap are theorems of this manuscript
-(Theorems~\ref{thm:D3} and~\ref{thm:D4}, Appendix~\ref{app:comparison}), proved from
-Theorem 1.1.7, the normalization Lemma~\ref{lem:Z}, the ultraviolet Lemma~\ref{lem:uv} and
-the stability Theorem~\ref{thm:stability} of Appendix~\ref{app:huniform}, and the
-constructions of the Wick powers recorded in Assumptions~\ref{A:cutoff}
-and~\ref{A:stability}; the former moment input, Theorem 1.1.11 (Assumption~\ref{A:gjs}(vi)),
-is retired.  Appendix~\ref{app:huniform} does not re-derive the cluster expansion.  In
-addition, the proof uses the separately identified standard cutoff-construction inputs of
-Assumptions~\ref{A:cutoff}--\ref{A:covar}.  Proposition~\ref{prop:scaling} verifies that the
-dimensionless weak-coupling hypothesis implies the source smallness condition. The theorem
-is an implication from exactly this list of printed statements; no other external input is
-used.  The constant $M$ of item (5), and through it the rate $\Psi_{m_1}$ of item (1),
-contain the unevaluated constant $S_2(B_{3\times5})$ of Definition~\ref{aux:notation-S2def},
-finite by Theorem~\ref{thm:stability}.
+Here $M=M_{\rm loc}$ suffices. The sole weak-coupling theorem used in the
+primary proof is GJS Theorem 1.1.7 for two groups of spatially smeared fields,
+each at a single time, separated in time at fixed spatial cutoff
+(Source Fact~\ref{sf:CE2}, Lemma~\ref{lem:ce2strip}). The fixed-cutoff
+proof of Theorem~\ref{thm:G} passes that bound to the Hamiltonian.
+Lemma~\ref{lem:volume-moments} and Theorem~\ref{thm:bootstrap-moment}
+give the sharp-time moment, using the fixed-box stability of
+Theorem~\ref{thm:stability}. The remaining inputs are the classical
+construction and field identifications of \S\ref{subsec:imports}.
+Remark~\ref{rem:parallel-source} details the scope when tracing temporal
+clustering through the source approximation theorem. The transverse
+hypothesis A8(iv)-T is needed for the distinct explicit constant $M_B$ in
+Theorem~\ref{thm:D4}.
 \end{theorem}
 
 \begin{proof}
 % src: m6/main.tex thm:MAIN proof (v2), transcribed; refs adapted.
-(5) is Theorem~\ref{thm:G} and Theorem~\ref{thm:M2}. These supply \eqref{eq:Ggamma} with
+For (5) use the fixed-cutoff proof of
+Theorem~\ref{thm:G} and Theorem~\ref{thm:bootstrap-moment}. These supply \eqref{eq:Ggamma} with
 $\gamma=m_1$ and \eqref{eq:M2}, so Theorem~\ref{thm:cauchy} and
 Proposition~\ref{prop:normal} give (1)--(2). For (3): choose $\widetilde g_n\in\G$ with
 $\widetilde g_n\equiv1$ on $(-n,n)$; then $d(\widetilde g_n,O)\to\infty$ for every $O$
 and, by (1), $\omega_{\widetilde g_n}\to\omega_\infty$ in norm on every $\A(O)$;
-Proposition~\ref{prop:spectral} applies and gives (3) together with the
-$\alpha$-invariance. For (4): translation is an order isomorphism of $\G$ with cofinal
+Proposition~\ref{prop:spectral} gives the spectral ground-state assertion
+and $\alpha$-invariance. The remaining assertions of (3) are proved below. For (4): translation is an order isomorphism of $\G$ with cofinal
 range, and for $A\in\A(O)$ the operator $\tau_{-a}A$ lies in $\A(O-a)$
 (Proposition~\ref{prop:ff-symmetries}(T)); so by \eqref{eq:T} and (1), applied on $\A(O)$ and
 on $\A(O-a)$,
@@ -3167,6 +3736,73 @@ Lemma~\ref{lem:covparity}: $\omega_g(\theta(A))=\omega_g(A)$ for $A\in\A(O)$, an
 $\theta(A)\in\A(O)$ ($\theta$ maps $W(f,0)$ to $W(-f,0)$ and $W(0,h)$ to $W(0,-h)$ and hence
 preserves each local algebra: Proposition~\ref{prop:ff-symmetries}(P)), so (1) passes the
 identity to $\omega_\infty$, and density extends it to $\A$.
+\end{proof}
+
+\begin{proof}[Proof of the vacuum gap and purity in Theorem~\ref{thm:MAIN}\textup{(3)}]
+Write $(\pi,\HH_\infty,\Om)$ for the GNS triple of $\omega_\infty$.
+Invariance in Proposition~\ref{prop:spectral} gives a unitary group by
+$U(t)\pi(B)\Om=\pi(\alpha_t(B))\Om$ on the dense cyclic vectors.
+Indeed this formula preserves their inner products and has inverse $U(-t)$.
+The identity
+\[
+ \|(U(t)-1)\pi(B)\Om\|^2
+ =2\omega_\infty(B^*B)-2\mathrm{Re}\,\omega_\infty(B^*\alpha_t(B))
+\]
+and continuity from Proposition~\ref{prop:spectral} give strong continuity at zero,
+first on these vectors and then on $\HH_\infty$ by unitarity.
+Write $U(t)=e^{itH_\infty}$. Since $U(t)\Om=\Om$, $H_\infty\Om=0$.
+
+Fix $B\in\A(O)$, choose $g_n\in\G$ equal to one on $(-n,n)$ and put
+$H_n=H(g_n)$, $\Om_n=\Om_{g_n}$, $Q_n=1-|\Om_n\rangle\langle\Om_n|$.
+The positive measure
+\[
+ \mu_n(S)=\|P_{H_n}(S)Q_nB\Om_n\|^2
+\]
+has mass at most $\|B\|^2$ and is supported on $[m_1,\infty)$ by
+Theorem~\ref{thm:G}, including simplicity at zero. Write $F_n(t)=\int e^{itE}\,d\mu_n(E)$.
+For every $T>0$ the identity~\eqref{eq:P} gives, for all large $n$ and $|t|\le T$,
+\[
+ F_n(t)=\omega_{g_n}(B^*\alpha_t(B))-|\omega_{g_n}(B)|^2 .
+\]
+Here $B^*\alpha_t(B)\in\A(O_T)$ and $\|B^*\alpha_t(B)\|\le\|B\|^2$.
+Theorem~\ref{thm:cauchy} therefore gives locally uniform convergence to
+\[
+ F(t)=\omega_\infty(B^*\alpha_t(B))-|\omega_\infty(B)|^2
+     =\ip{\xi_B}{e^{itH_\infty}\xi_B},
+ \qquad \xi_B=(\pi(B)-\omega_\infty(B)1)\Om .
+\]
+For $\varphi\in C_c^\infty((-\infty,m_1))$, take $f\in\mathcal S(\R)$ with
+$\check f=\varphi$ in the convention of Proposition~\ref{prop:spectral}.
+Then $\int f F_n=\int\varphi\,d\mu_n=0$. Since $|F_n(t)|\le\|B\|^2$
+on the whole line, dominated convergence and spectral Fubini give
+$\ip{\xi_B}{\varphi(H_\infty)\xi_B}=\int f F=0$.
+Taking nonnegative test functions shows that the spectral measure of $\xi_B$
+is supported on $[m_1,\infty)$. Local vectors $\pi(B)\Om$ are dense in
+$\HH_\infty$, so their projections $\xi_B$ are dense in $\Om^\perp$.
+Consequently $\ker H_\infty=\C\Om$ and
+$\spec H_\infty\subseteq\{0\}\cup[m_1,\infty)$.
+
+For purity take $C\in\pi(\A)'$. For each $A\in\A$, commutation with
+$\pi(\alpha_t(A))$ and invariance of $\Om$ give
+\[
+ \ip{C^*\Om}{U(t)\pi(A)\Om}
+ =\ip{\Om}{\pi(\alpha_t(A))C\Om}
+ =\ip{\pi(A)^*\Om}{U(-t)C\Om}.
+\]
+The left and right sides are Fourier transforms of finite complex spectral
+measures supported in $[0,\infty)$ and $(-\infty,0]$, respectively.
+By Fourier uniqueness their common measure is supported at zero, so the common
+function is constant. Density of the vectors $\pi(A)^*\Om$ gives $U(-t)C\Om=C\Om$
+for all $t$. Simplicity at zero now gives $C\Om\in\C\Om$.
+By commutation and cyclicity $C$ is scalar, hence $\pi(\A)'=\C 1$.
+
+To see purity directly, if $\omega_\infty=p\omega_1+(1-p)\omega_2$ with states
+$\omega_i$ and $0<p<1$, the positive form
+$(\pi(A)\Om,\pi(B)\Om)\mapsto p\omega_1(A^*B)$ is bounded by the GNS
+inner product on the diagonal. It therefore defines a positive contraction
+$D$ on $\HH_\infty$. Moving $\pi(X)$ from one argument to the other as
+$\pi(X)^*$ gives $D\in\pi(\A)'$. Thus $D=p1$, by evaluation at the unit,
+and $\omega_1=\omega_2=\omega_\infty$.
 \end{proof}
 
 \begin{corollary}[the Glimm--Jaffe vacuum is canonical at weak coupling, for cutoffs
@@ -3184,9 +3820,9 @@ each $\A(O)$ with $\omega_\infty$; in particular, for such $g$, the construction
 For the unaveraged net this is Theorem~\ref{thm:MAIN}(1). For the averaged states of
 \cite[(2.3)--(2.5)]{GJ3}: fix $g\in\G$ with $g\equiv1$ on $[-3,3]$ and set
 $g_n:=g(\cdot/n)\in\G$; let $\sigma_{a'}$ denote the space-translation automorphisms
-used there (our $\tau_{\epsilon a'}=\mathrm{Ad}\,U_{\epsilon a'}$ of
-Proposition~\ref{prop:ff-symmetries}(T), with $\epsilon\in\{\pm1\}$ the direction
-convention), and let $\bar h\ge0$, $\bar h\in C^\infty$, $\supp\bar h\subseteq[-1,1]$, $\int\bar h=1$, be the
+used there (our $\tau_{\epsilon a'}$ with $\epsilon=+1$: \cite[(2.4), p.~210]{GJ3}
+refers to \cite[\S\S3.6, 4]{GJ2}; at time zero its formula on p.~400
+uses $U(-a')$, carried to $U_{a'}$ by Lemma~\ref{lem:ff-sources}(a)), and let $\bar h\ge0$, $\bar h\in C^\infty$, $\supp\bar h\subseteq[-1,1]$, $\int\bar h=1$, be the
 averaging weight. Then
 \begin{align*}
   \omega_n(A)
@@ -3201,13 +3837,13 @@ the strong continuity of $b\mapsto U_b$ (Proposition~\ref{prop:ff-symmetries}(T)
 $g_n\equiv1$ on $[-3n,3n]$, the shifted cutoff $\tau_{-\epsilon nu}g_n\in\G$ equals $1$
 on an interval containing $[-2n,2n]$ for every $|u|\le1$; hence for $O\subseteq[-R,R]$,
 $d(\tau_{-\epsilon nu}g_n,O)\ge2n-R$ \emph{uniformly in $u$}, and
-Theorem~\ref{thm:MAIN}(1) gives
-\[
-  \|(\omega_n-\omega_\infty)|_{\A(O)}\|
-  \le\int_{-1}^1\bar h(u)\,\bigl\|(\omega_{\tau_{-\epsilon nu}g_n}-\omega_\infty)|_{\A(O)}\bigr\|\,du
-  \le\Psi_{m_1}(2n-R)\longrightarrow0 ;
-\]
-the integrand in $u$ is the supremum, over $A$ in the unit ball of $\A(O)$, of the continuous
+Theorem~\ref{thm:MAIN}(1) gives, for $2n\ge R$,
+\begin{align*}
+ \|(\omega_n-\omega_\infty)|_{\A(O)}\|
+ &\le\int_{-1}^1\bar h(u)\,\bigl\|(\omega_{\tau_{-\epsilon nu}g_n}-\omega_\infty)|_{\A(O)}\bigr\|\,du\\
+ &\le D_{m_1}(M)e^{-m_1(2n-R)}\longrightarrow0 .
+\end{align*}
+The integrand in $u$ is the supremum, over $A$ in the unit ball of $\A(O)$, of the continuous
 functions $u\mapsto|\omega_{g_n}(\tau_{\epsilon nu}A)-\omega_\infty(A)|$, hence lower
 semicontinuous and measurable.  No translation invariance of $\omega_\infty$ is needed for this
 bound.
@@ -3221,13 +3857,10 @@ Assumption~\ref{A:cutoff}, applied to \cite{GJ3}, which is not among the sources
 % ==================================================================
 \section{The two-phase dichotomy}\label{sec:dichotomy}
 
-The uniform gap of Theorem~\ref{thm:G}, together with the uniform local moment of
-Theorem~\ref{thm:M2} through Theorem~\ref{thm:MAIN}, is incompatible with a fully classified
-two-phase structure. The incompatibility is stated as a conditional theorem: its proof uses
-(B1), (B3) and (B4), and (B4) in particular cannot be omitted --- dropping
-it was the one proof-breaking defect (P1) found by the independent audit of the
-predecessor manuscript (Appendix~\ref{app:provenance}); (B2) belongs to the classification
-being excluded and is not used.
+For even $\mathscr P$ the limiting vacuum is pure and invariant under the
+field-sign symmetry. A classification making every such vacuum the midpoint
+of two distinguishable states would contradict this result. The correlation
+argument below also gives a quantitative bound for the order parameter.
 
 \begin{hypothesis}[structure of a broken phase]\label{hyp:broken}
 % src: m6/main.tex cor:nobreak items (B1)-(B4) (v2); m3/m3.tex hyp:broken states (B4)
@@ -3253,11 +3886,19 @@ Proposition~\ref{prop:spectral}.
 \begin{theorem}[conditional exclusion of a two-phase structure]\label{thm:dichotomy}
 % src: m6/main.tex cor:nobreak (v2), statement transcribed.
 Assume that $\mathscr P$ is even and $0\le\lambda/m_0^2<\varepsilon_{\mathscr P}$. Then
-the assertions {\rm(B1)}--{\rm(B4)} of Hypothesis~\ref{hyp:broken} cannot hold
-simultaneously.
+no pair of states on $\A$ can satisfy both {\rm(B3)} and {\rm(B4)}
+of Hypothesis~\ref{hyp:broken}. This excludes the full two-phase structure.
 \end{theorem}
 
 \begin{proof}
+By Theorem~\ref{thm:MAIN}(3)--(4), $\omega_\infty$ is a pure,
+$\theta$-invariant ground state. Under (B4) it equals
+$\tfrac12(\omega_++\omega_-)$. Purity forces
+$\omega_+=\omega_-=\omega_\infty$, whereas (B3) distinguishes the two
+states on $B$.
+\end{proof}
+
+\begin{proof}[Additional correlation argument under {\rm(B1)}]
 % src: m6/main.tex cor:nobreak proof (v2), transcribed; refs adapted.
 Assume that $\mathscr P$ is even and (B1)--(B4) hold. Choose $\widetilde g_n\in\G$ with
 $\widetilde g_n\equiv1$ on $(-n,n)$
@@ -3327,13 +3968,70 @@ The GJS phase-transition and mean-field papers \cite{GJS75,GJS76} prove the exis
 phase transitions and of two pure phases in specified strong-coupling regimes. As cited
 here, they are context: they do not, by themselves, supply the full Hamiltonian
 phase-space classification (B1)--(B4) --- in particular not the midpoint identification
-(B4) --- for the state space of $(\A,\alpha)$. This manuscript therefore makes no
-unconditional assertion that its state space carries the structure of
-Hypothesis~\ref{hyp:broken}; Theorem~\ref{thm:dichotomy} says only that, at weak coupling,
-that structure cannot coexist with the cutoff-uniform gap and the uniform local moment. The two rigorous options
-recorded by the audit --- state (B1)--(B4) explicitly, or delete the corollary --- are
-resolved here by the first.
+(B4) --- for the state space of $(\A,\alpha)$. Whether (B4) holds in the Hamiltonian state space at any given
+coupling remains a classification problem. The following consequence uses
+only (B3), (B4) and the finite-cutoff structure at that coupling.
 \end{remark}
+
+\begin{corollary}[Closing cutoff gaps under the phase classification]
+\label{cor:phase-gap-collapse}
+Fix $m_0>0$ and $\lambda\ge0$ at which the cutoff construction and field
+inputs of Assumptions~\ref{A:cutoff}--\ref{A:covar} and the stability
+bound of Theorem~\ref{thm:stability} apply. Suppose $\mathscr P$ is even
+and two states satisfy \textup{(B3)} and \textup{(B4)}. Put
+$\Delta(g)=\inf(\spec H(g)\setminus\{0\})$, with the infimum of the empty
+set understood as infinity. Then
+\[
+  \liminf_{g\in\G}\Delta(g)=0.
+\]
+In particular there is an increasing cofinal sequence of smooth plateau
+cutoffs, equal to one on $(-n,n)$ at its $n$th term, whose gaps tend to zero.
+\end{corollary}
+\begin{proof}
+Suppose instead that $\Delta(g)\ge\gamma>0$ for every $g\succcurlyeq g_0$
+in some tail of $\G$. Fix a bounded interval $O$ and choose nested smooth
+cutoffs $0\le\chi_n\le1$ equal to one on $O_n$ and supported in
+$\overline{O_{n+1}}$. They can be obtained from translates of one smooth
+step at either endpoint. Choose $n_0$ so that $O_{n_0}$ contains
+$\operatorname{supp}g_0$. For any $g\succcurlyeq g_0$ put $b_n=\chi_n g$.
+For $n\ge n_0$ both $b_n$ and $b_{n+1}$ equal one on the open set
+$\{g_0=1\}^{\circ}\subseteq O_n\cap\{g=1\}^{\circ}$. The same holds for
+every affine interpolation, so it lies in the tail by Definition~\ref{def:classes}
+and has gap at least $\gamma$. At fixed coupling the finite-slab proof of affine
+regularity and the derivative formula \eqref{eq:derivform} use only the
+gap on the path in question.
+
+The path cutoff has support in an interval of length $|O|+2n+4$. Its
+perturbation is supported in two intervals of length two, each at least
+$n$ from $O$, and bounded by one on each. Lemma~\ref{lem:volume-moments}
+at $k=1$ bounds the norm of either interaction applied to the path vacuum
+by $C_O(1+n)^{2p'}$. For a self-adjoint contraction $A\in\A(O)$, apply
+Lemma~\ref{lem:cell-resolvent} at $c=1/2$ to each term of its state
+derivative. Integration and endpoint continuity give
+\[
+ |\omega_{b_{n+1}}(A)-\omega_{b_n}(A)|
+ \le C_{O,\gamma}(1+n)^{2p'}e^{-\gamma n/2}\qquad(n\ge n_0).
+\]
+Every compactly supported $g$ equals $b_n$ for large $n$. Given
+$N\ge n_0$, take a further tail whose plateaus contain
+$\overline{O_{N+1}}$ as well as that of $g_0$. Every member of this tail
+has the same $b_N=\chi_N$. The sum of the displayed bound over $n\ge N$
+therefore bounds the distance from that common truncated state uniformly
+on the self-adjoint unit ball. As $N\to\infty$ the tail tends to zero.
+The local restrictions are Cauchy in norm and define a state on $\A$ by
+the compatibility argument of Theorem~\ref{thm:cauchy}.
+
+Each tail vacuum is sign invariant. For a sequence in this tail with
+plateaus containing $(-n,n)$, exact cutoff independence on bounded time
+intervals and the uniform gap along this sequence suffice for the proof
+of Theorem~\ref{thm:MAIN}\textup{(3)}. The limiting state is consequently
+a pure sign-invariant ground state, contradicting \textup{(B3)} and
+\textup{(B4)}. Thus every plateau tail contains a cutoff with arbitrarily
+small gap. Recursively take a further tail whose plateaus contain $[-n,n]$
+and the previous plateau and select a cutoff with $\Delta(g)<1/n$.
+Every compact plateau is eventually contained in these intervals, so the
+resulting sequence is cofinal.
+\end{proof}
 
 % ==================================================================
 \section{Discussion}\label{sec:discussion}
@@ -3349,13 +4047,14 @@ present proof neither establishes nor needs Problem 1: the identification step u
 exact spectral identity of Proposition~\ref{prop:spectral}, and the convergence step uses
 the Cauchy estimate.
 
-\emph{Sharpness.} For the exactly solvable quadratic model the companion note \texttt{m2/}
-gives, with a proof sketch and numerics, the rate $\mathrm{poly}(d)\,e^{-2md}$, $m$ the mass of
-that model (a round trip through the region where the two Hamiltonians differ, at the local
-Agmon mass). $\Psi_{m_1}$ is super-polynomial and, for $\lambda>0$, not exponential
-(\S\ref{subsec:strategy}). For $\lambda>0$ the present filter argument does not obtain an exponential rate; a
-proof of such a rate would require an additional resolvent or Combes--Thomas input not supplied
-here.
+\emph{Decay rate.} Proposition~\ref{prop:endpoint-path} gives the local error
+bound $D_{m_1}(M)e^{-m_1d}$ in working coordinates. A time average supported
+inside the light cone cancels exactly in the real part of the state derivative.
+The remaining multiplier is uniformly small on the excited spectrum. The optimal
+asymptotic exponent is open. For the quadratic model the companion note
+\texttt{m2/} gives a proof sketch and numerics for
+$\mathrm{poly}(d)e^{-2md}$ at that model's mass $m$. The absolute tail
+of the fixed exact filter gives the additional bound in Lemma~\ref{lem:rate}.
 
 \emph{Uniqueness.} $\omega_\infty$ is canonical for the cutoff family $\G$ (for the
 construction of \cite{GJ3} with a cutoff $0\le g\le1$: Corollary~\ref{cor:canonical}), and
@@ -3367,8 +4066,11 @@ needed for that Hamiltonian conclusion; companion note \texttt{m3/} records that
 implication as its item (R3).
 
 \emph{Beyond weak coupling.} Theorem~\ref{thm:dichotomy} is conditional on
-Hypothesis~\ref{hyp:broken}. Under exactly those hypotheses, a proof based on a
-cutoff-uniform gap and a uniform local moment cannot extend to that two-phase regime. The phase-transition results
+Hypothesis~\ref{hyp:broken}. Conditions (B3) and (B4) suffice to contradict
+the purity of an even cutoff limit under the uniform gap. The earlier quantitative
+clustering argument also uses (B1). At any coupling with the stated finite-cutoff
+inputs, (B3) and (B4) force $\liminf_{g\in\G}\Delta(g)=0$ by
+Corollary~\ref{cor:phase-gap-collapse}. The phase-transition results
 \cite{GJS75,GJS76}, as cited here, are not used as a substitute for (B4)
 (Remark~\ref{rem:gjs7576}), and this manuscript makes no unconditional assertion that its
 Hamiltonian state space has the classification (B1)--(B4).
@@ -3387,14 +4089,17 @@ $C\varepsilon_N^{\vartheta}$, $\vartheta>0$, is possible, and the meaningful com
 is at fixed coarse scale; there, the free full sequence converges on each fixed coarse
 Weyl generator with an explicit power rate, an interacting fixed-torus projective cluster
 state exists unconditionally along a cofinal subnet, and the full-sequence identified
-interacting theorem is reduced to a single scalar characteristic-functional limit, which
-remains open.
+interacting comparison reduces to a scalar characteristic-functional limit.
+The fixed-coarse assembly in \texttt{part\_ii/v4\_assembly.tex}, Theorem
+\textup{(full-sequence identified fixed-coarse theorem)}, proves this limit
+under its stated hypotheses. This separate result is not used in Part~I.
 
 \subsection*{Standing scope}
 
-Everything in this manuscript is restricted to the weak-coupling region
-$0\le\lambda/m_0^2<\varepsilon_{\mathscr P}$ of \S\ref{subsec:weak}; no claim is made for
-the full noncritical region. The external residue --- a second-reader verification of the
+The vacuum construction and the uniform positive gap are proved for
+$0\le\lambda/m_0^2<\varepsilon_{\mathscr P}$ in \S\ref{subsec:weak}.
+Corollary~\ref{cor:phase-gap-collapse} is a conditional implication at other
+couplings and assumes the stated Hamiltonian phase classification. The external residue --- a second-reader verification of the
 GJS page images --- is recorded in Appendix~\ref{app:provenance}.
 
 % ==================================================================
@@ -3402,11 +4107,14 @@ GJS page images --- is recorded in Appendix~\ref{app:provenance}.
 
 \section{Constants}\label{app:constants}
 
-All values below are fixed by the printed norms \eqref{eq:printednorm} (gate R2, page-image
-reading) and the displays of the body sections; the rows present before 7 November 2026 were
-re-verified against their defining displays at gates G3a/G3b (see \texttt{part\_i/README.md});
-the rows added or changed on 7 November 2026 are recomputed by hand in
-Appendix~\ref{app:comparison}, \S\ref{app:D-constants}, and in Appendix~\ref{app:huniform}.
+For the primary proof use $M=M_{\rm loc}$ from
+\eqref{eq:bootstrap-moment-constant}, the convergent series from the two
+rough bounds \eqref{eq:rough-X-moments}. Its constants come from fixed-square
+stability and free Wick isometry. The resulting exponential prefactor
+$D_\gamma(M)$ is given by \eqref{eq:endpoint-prefactor}. The complex-time
+calculation also gives $D_{\gamma,c}(M)$ in \eqref{eq:exponential-prefactor}.
+The table also records the explicit box constant $M_B$ and the earlier
+fixed-filter estimate. The comparisons use working coordinates throughout.
 
 \begin{center}
 \small
@@ -3424,9 +4132,9 @@ $\mathfrak K(p')$ & $K_1K_2^{8p'}(4p')!$ & Thm.~\ref{thm:M2}
 $c_U$ & $\lambda\sum_{n=1}^{2p'}|a_n|K_1K_2^{2n}n!$ (one square's interaction) & Lemma~\ref{aux:notation-cU}\\
 $S_2(B)$ & $\sup\{\|e^{-\mathcal U_{h'}}\|_{L^2(d\mu_0)}:h'\in\CE,\ \supp h'\subseteq\overline B\}$; finite by Thm.~\ref{thm:stability}, \emph{not evaluated}; depends on the shape of $B$ only & Prop.~\ref{aux:notation-S2}\\
 $\overline\Sigma_{3\times5}$ & $\sum_{j\ge1}(8j+12)e^{-m_1j}=4e^{-m_1}(5-3e^{-m_1})(1-e^{-m_1})^{-2}$ & Lemma~\ref{aux:notation-rings}\\
-$V_*$ & $\sup_{h'}\|V(h')\|_{L^2(d\phi_0)}^2\le\lambda^2\sum_{n=0}^{2p'}a_n^2n!\,I_n$, $I_n=\iint_{[-1,1]^2}C(x-y)^n$ & Lemma~\ref{aux:notation-wick}\\
-$M^2=M_B^2$ & $e^{15\lambda|a_0|}S_2(B_{3\times5})\,9^{p'}V_*+9\,C_7c_U\overline\Sigma_{3\times5}\,\mathfrak K(p')\lambda^2\bigl(\sum_{n=0}^{2p'}|a_n|\bigr)^2$; contains the unevaluated $S_2$ & Thm.~\ref{thm:M2}, Thm.~\ref{thm:D4}\\
-$M^2$ ($\varphi^4$) & $81\,S_2(B_{3\times5})V_*+8\,709\,120\,C_7K_1^2K_2^{24}\overline\Sigma_{3\times5}\lambda^3$, $V_*\le24\lambda^2I_4$ & Cor.~\ref{cor:M2phi4}\\
+$V_*$ & $\sup_{h'}\|V(h')\|_{L^2(d\phi_0)}^2=\lambda^2\sum_{n=0}^{2p'}a_n^2n!\,I_n$, $I_n=\iint_{[-1,1]^2}C(x-y)^n$ & Lemma~\ref{aux:notation-wick}\\
+$M_B^2$ & $e^{15\lambda|a_0|}S_2(B_{3\times5})\,9^{p'}V_*+9\,C_7c_U\overline\Sigma_{3\times5}\,\mathfrak K(p')\lambda^2\bigl(\sum_{n=0}^{2p'}|a_n|\bigr)^2$; contains the unevaluated $S_2$ & Thm.~\ref{thm:M2}, Thm.~\ref{thm:D4}\\
+$M_B^2$ ($\varphi^4$) & $81\,S_2(B_{3\times5})V_*+8\,709\,120\,C_7K_1^2K_2^{24}\overline\Sigma_{3\times5}\lambda^3$, $V_*=24\lambda^2I_4$ & Cor.~\ref{cor:M2phi4}\\
 $A$, $B'$ & $e^{3\lambda|a_0|N_B}S_2(B_s(g,I))$; $2C_7c_UN_ge^{-m_1}(1-e^{-m_1})^{-1}$ (fixed $g$; parallel strips) & Thm.~\ref{thm:D3}\\
 $K'$ & $K_2^{2}N_I^{1/2}\|f\|_2$ ($N_I$ on the columns) & Lemma~\ref{lem:expmom}\\
 $K_f$, $A_f$ & $\max\{K',\sqrt2\,\sigma_f\}$, $\sigma_f^2=\ip f{Cf}$; $A+B'K_1$ (exponential moments; radius $1/K_f$) & Lemma~\ref{lem:expmom}\\
@@ -3435,23 +4143,19 @@ $\widehat C_Q$ & $\max\{C_7e^{2m_1}\|Q\|_{\rm GJS}^2,\ e^{3m_1}\|\psi_Q\|^2\}$ &
 $\mathfrak m$ & total-variation bound, separation lemma & Lemma~\ref{lem:separation}\\
 $d_0$ & $4+2/\gamma$ & Prop.~\ref{prop:onepath}\\
 shell count & $\le8$ indices $j$ with $r_j\in[n,n+1)$ & Prop.~\ref{prop:onepath}\\
-$\Psi_\gamma(d)$ & $32M\sum_{n\ge\lfloor d\rfloor}\bigl(\|W_\gamma\|_1e^{-\gamma n/4}+T_\gamma(n/2)\bigr)$; $\max\{2,\cdot\}$ if $d<d_0$; $M=M_B$ & Lemma~\ref{lem:rate}\\
-$\Psi_\gamma$ tail & $\le C_{N,\gamma,M}(1+d)^{-N}$ for every $N$; $M=M_B$ & Lemma~\ref{lem:rate}\\
+$\Psi_\gamma(d)$ & $32M\sum_{n\ge\lfloor d\rfloor}\bigl(\|W_\gamma\|_1e^{-\gamma n/4}+T_\gamma(n/2)\bigr)$; $\max\{2,\cdot\}$ if $d<d_0$ & Lemma~\ref{lem:rate}\\
+$\Psi_\gamma$ tail & $\le C_{N,\gamma,M}(1+d)^{-N}$ for every $N$ & Lemma~\ref{lem:rate}\\
 $b_0$, $C_*$, $c_1$, $c_2$, $b_*$ & kernel and stability constants of Appendix~\ref{app:huniform}, all explicit (\eqref{eq:Glog}, \eqref{eq:ckappa}, Lemmas~\ref{lem:wick}--\ref{lem:uv}, Thm.~\ref{thm:stability}) & Appendix~\ref{app:huniform}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The rows $S_2(B)$, $A$, $A_f$, $M$ and the $\Psi_\gamma$ rows contain $S_2$
-(Definition~\ref{aux:notation-S2def}), which is not evaluated; Theorem~\ref{thm:stability} at
-$p=2$ bounds it by the explicit but crude $(1+e^{2b_*})^{1/2}$ (proof of
-Proposition~\ref{aux:notation-S2}(i)).  Nor are the first two rows evaluated: GJS print $m_1$
-and $C_7$ only as existing, and the thresholds for $K_1$, $K_2$, $M_*$, $\lambda_*$ only as
-``sufficiently large'' or ``sufficiently small'' (p.~594).  Every other constant is explicit
-in these, in $V_*$ (explicitly bounded, Lemma~\ref{aux:notation-wick}) and, for $\Psi_\gamma$,
-in the filter of Lemma~\ref{lem:filter}.  Until 7 November 2026 the
-$M$ rows contained the constant of the retired item A8(vi) (Appendix~\ref{app:provenance},
-corrections history); the formulas of Lemma~\ref{lem:rate} are unchanged.
+The value $M_B$ uses $S_2$, finite by Theorem~\ref{thm:stability},
+and the transverse case of GJS in Appendix~\ref{app:comparison}. Both
+$M_{\rm loc}$ and $M_B$ are upper bounds. The source supplies the gap exponent
+and small-coupling thresholds as existence constants. The Gaussian expression
+for $V_*$ is attained by a length-two interval indicator. $\Psi_\gamma$ also
+depends on the choice of exact filter.
 
 \section{Provenance, corrections history, and dossier}\label{app:provenance}
 
@@ -3624,6 +4328,20 @@ theorem are unchanged in substance; no label was renumbered.
 gap-based (H6) proofs; wavelet-MRA-as-Polchinski decomposition (see Part II documents).
 \end{itemize}
 
+\paragraph{Council revision, 5 December 2026.}
+The fixed-cutoff proof of Theorem~\ref{thm:G}, Lemmas~\ref{lem:volume-moments}
+and~\ref{lem:cell-resolvent}, and Theorem~\ref{thm:bootstrap-moment}
+give the full Hamiltonian result using temporal clustering. The paper
+also gives cutoff convergence at the full gap exponent, the vacuum gap and
+purity, and the conditional gap-collapse consequence. Time smoothing in
+Appendix~\ref{app:comparison} proves decay for the specific transverse
+interaction pair. An independent conditioning argument gives arbitrary
+finite Euclidean moments from two single-time groups over compact spacetime
+cutoffs. Local
+repairs concern bounded and unbounded FKN insertions, the topology of
+the filter integral, the physical change of units, the side-strip assignment,
+the degree cap and the fixed-support stability qualification.
+
 \subsection*{External residue}
 
 Audit closure item C5 --- verification by a second human reader of the GJS page
@@ -3646,7 +4364,7 @@ paragraphs of Assumptions~\ref{A:cutoff} and~\ref{A:patch} on 9 and 11 November 
 (\cite{SimonBook}, pp.~23--24, 27, 31--32, 78--79; \cite{GJ2}, pp.~364--365, 398;
 \cite{GJ1}, p.~1948) are in the same folder and in the Dossier lines of those assumptions.
 
-\section{$h$-uniformity: source audit and analytic prerequisites}\label{app:huniform}
+\section{\texorpdfstring{$h$-uniformity: source audit and analytic prerequisites}{Cutoff uniformity, source audit and analytic prerequisites}}\label{app:huniform}
 
 % src: m4/r1-check.tex \S\S3-5, transcribed; V(h) -> \mathcal U_h, class C -> C_E, compact set K -> Lambda;
 % introduction edited 31 October 2026 (re-sourcing of A8(vi)).
@@ -3658,7 +4376,8 @@ the $h$-sensitive analytic prerequisites over the full class $\CE$ that
 Appendix~\ref{app:comparison} consumes: normalization of $dq_h$ (Lemma~\ref{lem:Z}), the
 ultraviolet limit (Lemma~\ref{lem:uv}) and uniform $L^p$ stability under the free measure
 (Theorem~\ref{thm:stability}); since 7 November 2026 these are load-bearing for
-Theorems~\ref{thm:D3}--\ref{thm:D4} and hence for Theorem~\ref{thm:MAIN}, and every input
+Theorems~\ref{thm:D3}--\ref{thm:D4}; Theorem~\ref{thm:MAIN}
+uses fixed-square stability through Lemma~\ref{lem:volume-moments}, and every input
 they use is derived here, in Appendix~\ref{app:comparison} (Lemmas~\ref{aux:notation-kernel},
 \ref{aux:notation-ident}(i) and~\ref{aux:d1-cov}, which do not use this appendix), or imported
 in Assumptions~\ref{A:cutoff}, \ref{A:fkn}, \ref{A:stability} and~\ref{A:hyper} (the V3 audit of 2 November 2026 found them true but resting on three
@@ -3798,19 +4517,19 @@ covariance, with the kernel
 of Lemma~\ref{aux:notation-kernel}(v) (Appendix~\ref{app:comparison}): positive, radial,
 nonincreasing in $|\zeta|$, continuous on $\R^2\setminus\{0\}$, with
 $\int_{\R^2}G\,d\zeta=m_0^{-2}$ and
-\begin{equation}
+\begin{equation*}
  0<G(\zeta)\le\frac{\ell(\zeta)}{4\pi},\qquad
  \ell(\zeta):=b_0+2\bigl|\log|\zeta|\bigr|,\qquad
  b_0:=\log4+e^{-1}+m_0^{-2}
  \tag{C.a}\label{eq:Glog}
-\end{equation}
+\end{equation*}
 (the same lemma, part (v), through its part (iii); the substitution $t=(|\zeta|/2m_0)e^{u}$ writes
 $G(\zeta)=(2\pi)^{-1}K_0(m_0|\zeta|)$ with $K_0(x):=\int_0^\infty e^{-x\cosh u}\,du$,
 which is not used below).  Further, for $\zeta\ne0$,
-\begin{equation}
+\begin{equation*}
  |\nabla G(\zeta)|\le\frac1{2\pi|\zeta|} .
  \tag{C.b}\label{eq:Ggrad}
-\end{equation}
+\end{equation*}
 Indeed, on $\{|\zeta|\ge\varepsilon\}$, $\varepsilon>0$, the $\zeta$-derivative of the
 integrand is dominated by $(4\pi t)^{-1}(|\zeta|/2t)e^{-\varepsilon^2/(4t)}$ for $|\zeta|$
 in a bounded set, which is integrable over $t\in(0,\infty)$, so differentiation under the
@@ -3851,11 +4570,11 @@ and variance
 which does not depend on $z$ for $\kappa\ge2$, the only range used below
 (Lemma~\ref{aux:d1-cov}(iii): $c_\kappa=G_{\kappa\kappa}(0)$).  For every
 $\kappa\ge2$,
-\begin{equation}
+\begin{equation*}
  c_\kappa\le\frac1{2\pi}\log\kappa+C_*,\qquad
  C_*:=\frac{b_0+\pi\|\delta\|_\infty}{4\pi} .
  \tag{C.c}\label{eq:ckappa}
-\end{equation}
+\end{equation*}
 Indeed $\rho:=\delta_\kappa*\delta_\kappa$ is a probability density with $\supp\rho\subseteq
 \{|w|\le2/\kappa\}$ and $\|\rho\|_\infty\le\|\delta_\kappa\|_\infty\|\delta_\kappa\|_1=\kappa^2
 \|\delta\|_\infty$; on $\supp\rho$, $|w|\le2/\kappa\le1$, so \eqref{eq:Glog} gives
@@ -4176,9 +4895,10 @@ convergence holds in every $L^q(d\mu_0)$, $q<\infty$, as the notation paragraph 
 \begin{remark}[why the class is what it is]\label{rem:whyclass}
 % src: m4/r1-check.tex, closing remark of \S4, transcribed.
 The two halves of the constraint $0\le h\le1$ are used in complementary places:
-positivity in the pointwise lower bound (Lemma~\ref{lem:wick} would fail for $h$ of
-variable sign --- the interaction density is unbounded above \emph{and} below), and
-boundedness in the $L^2$ kernel estimate (Lemma~\ref{lem:uv}) and in M3; the upper bound
+positivity in the pointwise lower bound of Lemma~\ref{lem:wick} (at fixed $\kappa$ the
+Wick polynomial has positive leading coefficient, so for $\lambda>0$ a negative value of
+$h$ turns its unbounded positive tail into a negative one), and boundedness in the $L^2$
+kernel estimate (Lemma~\ref{lem:uv}) and in M3; the upper bound
 also enters, through $\int h\le|\Lambda|$, in Lemmas~\ref{lem:Z} and~\ref{lem:wick}.
 Nothing else about
 $h$ --- smoothness, shape, time extent, monotonicity along a sequence --- is touched in
@@ -4189,39 +4909,49 @@ Lemmas~\ref{lem:wick}--\ref{lem:uv} or in M3; the stability input of the source'
 \begin{proposition}[coverage of every CE application]\label{prop:discharge}
 % src: m4/r1-check.tex thm:verdict, transcribed; hypothesis clause removed 31 October 2026;
 % restated 7 November 2026: every use of clustering is CE2 as printed, with the orientations.
-CE1 is used nowhere in \S\S\ref{sec:slab}--\ref{sec:G}: every use of Euclidean clustering
-(CE2) in this manuscript is Source Fact~\ref{sf:CE2} as printed, whose constants are
-independent of $h$, at a cutoff of $\CE$, in the following orientations (\S\ref{sec:filter}
-proves a Hamiltonian clustering lemma of its own, Lemma~\ref{lem:cluster}).  In
-Lemma~\ref{lem:ce2strip} and in Theorem~\ref{thm:D3} (hence in \S\ref{sec:G}) the strips are
-parallel to the time-zero line (for Lemma~\ref{lem:ce2strip}, with two sharp-time monomials, the
-case the printed proof reaches; for Theorem~\ref{thm:D3}, with a time-integrated partner, see
-Remark~\ref{aux:d3-orient}); in Theorem~\ref{thm:D4} (hence in
-Theorem~\ref{thm:M2} and in everything that consumes $M$) the strips are parallel for the
-squares of class (P) and transverse for the squares of class (T), the latter being
-A8(iv)-T.  Lemma~\ref{lem:Z}, Lemma~\ref{lem:uv} and Theorem~\ref{thm:stability} supply
-the normalization, the ultraviolet limit and the integrability that
-Appendix~\ref{app:comparison} consumes.  Hence no cutoff-uniformity assertion beyond the
-printed Theorem 1.1.7 is consumed by the proof.
+The primary proof uses the temporal case of Source Fact~\ref{sf:CE2} for two
+single-time groups, with the fixed-cutoff alternative of Remark~\ref{rem:parallel-source}.
+In the earlier Euclidean comparison Theorem~\ref{thm:D3} uses parallel strips,
+and Theorem~\ref{thm:D4} uses parallel and transverse strips for its explicit constant
+$M_B$. Theorem~\ref{thm:euclidean-smoothed-moment} and
+Corollary~\ref{cor:specific-transverse} use the clustering statement only for
+time-integrated pairs. Theorem~\ref{thm:euclidean-cavity} uses temporal
+single-time pairs over compact spacetime cutoffs at the couplings stated there.
+Lemmas~\ref{lem:Z} and~\ref{lem:uv} and Theorem~\ref{thm:stability}
+supply the normalization, ultraviolet limit and integrability used in these comparisons.
 \end{proposition}
 
 \begin{proof}
-The moment bounds of Theorem~\ref{thm:M2} (Step~5) and Lemmas~\ref{lem:transfer}--%
-\ref{lem:twopoint} are Theorems~\ref{thm:D4} and~\ref{thm:D3}, whose proofs apply Source
-Fact~\ref{sf:CE2} through Lemma~\ref{lem:D2} at the cutoffs $h_\alpha=h^B+\alpha(h-h^B)\in
-\CE$ (Lemma~\ref{aux:notation-cutoffs}(ii)), with the strips named in their Steps~3
-(Lemma~\ref{aux:d3-geom}: parallel; the proof of Theorem~\ref{thm:D4}, Step~3: classes (P)
-and (T)); if $g$ is replaced by an affine path cutoff $g_s$, Lemma~\ref{lem:classes} gives
-$g_s\in\CH$, so $h_{T,g_s}\in\CE$.  Lemma~\ref{lem:ce2strip} is the one direct CE2
-application, across the parallel strip $\{|x^0|<t/2-1\}$, and Source Fact~\ref{sf:CE2}
-quantifies over its cutoff directly.  The remaining assertions are exactly
-Lemma~\ref{lem:Z}, Lemma~\ref{lem:uv} and Theorem~\ref{thm:stability}, consumed in
-Appendix~\ref{app:comparison} as listed in Remark~\ref{aux:d3-V3}.
+For the primary proof use the fixed-cutoff slab transfers, the first proof of
+Theorem~\ref{thm:G}, and the real-time locality argument of
+Theorem~\ref{thm:bootstrap-moment}. For the Euclidean box comparisons every
+interpolating cutoff is in $\CE$ by Lemma~\ref{aux:notation-cutoffs}(ii).
+Lemma~\ref{aux:d3-geom} gives the parallel strips for Theorem~\ref{thm:D3}.
+The two classes in Step~3 of Theorem~\ref{thm:D4} give its parallel and
+transverse strips. In the time-smoothed comparisons at the end of
+Appendix~\ref{app:comparison} both partners are integrated before
+Lemma~\ref{lem:D2} is applied. The proof of Theorem~\ref{thm:euclidean-cavity}
+chooses the observation line separately for each distant square and uses
+the common harmonic field in the cleared disk. The free estimates for the
+box comparisons are proved in
+Lemmas~\ref{lem:Z} and~\ref{lem:uv} and Theorem~\ref{thm:stability}.
 \end{proof}
 
-
 % ==================================================================
-\section{The uniform local moment from the printed clustering theorem}\label{app:comparison}
+\section{The Euclidean box comparison and its explicit moment constant}\label{app:comparison}
+
+Theorems~\ref{thm:D3} and~\ref{thm:D4} give alternative Euclidean bounds.
+The primary proof uses the elementary Gaussian facts of this appendix,
+including the Wick isometry, and obtains the Hamiltonian sharp-time
+moment separately in Theorem~\ref{thm:bootstrap-moment}. References below
+to the dependence on A8(iv)-T concern the Euclidean box constant $M_B$.
+Theorem~\ref{thm:euclidean-cavity} also treats general spacetime cutoffs by
+clearing a disk around the observation, using only temporal single-time
+pairs at that larger cutoff and coupling scope.
+Theorem~\ref{thm:euclidean-smoothed-moment}
+proves a uniform moment for all $h\in\CE$ from integrated clustering alone,
+and Corollary~\ref{cor:specific-transverse} obtains transverse decay for
+the interaction pair with its own constant and exponent.
 \renewcommand{\thesubsection}{\thesection.\alph{subsection}}
 \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
 % Appendix D, integrated 7 November 2026 from ugjs/comparison.tex (the comparison note of
@@ -4261,12 +4991,12 @@ also uses the transverse case, listed separately as A8(iv)-T (Assumption~\ref{A:
 (iv-T)).  Theorem~\ref{thm:D4} uses it, and every such use is flagged where it occurs;
 Theorem~\ref{thm:D3} uses the parallel case only.
 
-\emph{What the appendix does not do.}  It does not prove the transverse case of
-Theorem~1.1.7; it does not re-derive the cluster expansion; it does not evaluate the
-constant $S_2(B)$ of Definition~\ref{aux:notation-S2def}, finite by Theorem~\ref{thm:stability},
-which enters the constants below; and
-it proves nothing about the net of ground states beyond what \S\S\ref{sec:M2}--\ref{sec:G}
-derive from its two theorems.  The open human readings it rests on, items 1--4, 9(c) and 10--12 of
+\emph{Source and constants.} The general transverse sharp-time estimate of
+GJS Theorem~1.1.7 and the cluster expansion lie outside these derivations.
+For the specific interaction pair Corollary~\ref{cor:specific-transverse}
+gives a direct estimate. The constant $S_2(B)$ of
+Definition~\ref{aux:notation-S2def} is finite by Theorem~\ref{thm:stability}.
+Its numerical value is unknown here.  The open human readings it rests on, items 1--4, 9(c) and 10--12 of
 \texttt{part\_i/C5\_reading\_record.md}, are named beside every status word.
 
 \emph{Status and provenance.}  Lemmas~\ref{lem:D1}--\ref{lem:D2} and
@@ -4464,7 +5194,7 @@ Appendix~\ref{app:provenance}, repaired by counting columns).  Both counts obey 
 both lattices.
 \end{auxrem}
 
-\subsubsection{Boxes, the restricted cutoff $h^B$ and the path $h_\alpha$}\label{sec:notation-boxes}
+\subsubsection{\texorpdfstring{Boxes, the restricted cutoff $h^B$ and the path $h_\alpha$}{Boxes, the restricted cutoff and the interpolation path}}\label{sec:notation-boxes}
 
 \begin{auxdef}[boxes; restriction; charged squares]\label{aux:notation-box}
 A \emph{box} is a set
@@ -4694,7 +5424,7 @@ tilted strip is transverse in the sense of Definition~\ref{aux:notation-stripdef
 never needs one.
 \end{auxrem}
 
-\subsubsection{The $3\times5$ box and its rings}\label{sec:notation-rings}
+\subsubsection{\texorpdfstring{The $3\times5$ box and its rings}{The 3 by 5 box and its rings}}\label{sec:notation-rings}
 
 \begin{auxdef}[the box $B_{3\times5}$ and its rings]\label{aux:notation-ringdef}
 For $a\in\R$ let $k_a:=\lfloor a+\frac12\rfloor$ and
@@ -4830,7 +5560,7 @@ bound of Lemma~\ref{aux:notation-kernel} against quadrature (relative tolerance 
 the inequality $(4n-1)!!\le4^n(2n)!$ of \S\ref{app:D-constants} for $n\le40$.
 \end{auxrem}
 
-\subsubsection{Translation covariance and the stability constant $S_2$}\label{sec:notation-S2}
+\subsubsection{\texorpdfstring{Translation covariance and the stability constant $S_2$}{Translation covariance and the stability constant S2}}\label{sec:notation-S2}
 
 The free Euclidean measure $\dmu$ is the centred Gaussian measure on $\mathcal
 S'(\R^2)$, with the $\sigma$-algebra generated by the coordinate functions
@@ -4955,7 +5685,7 @@ Proposition~\ref{aux:notation-S2}(iii), $S_2(B_s(g,I))$ in Theorem~\ref{thm:D3} 
 on $N_B$, and $S_2(B_{3\times5}(a))$ in Theorem~\ref{thm:D4} is one number for all $a$.
 \end{auxrem}
 
-\subsubsection{The interaction in one square and the constant $c_U$}\label{sec:notation-cU}
+\subsubsection{\texorpdfstring{The interaction in one square and the constant $c_U$}{The interaction in one square and the constant cU}}\label{sec:notation-cU}
 
 The printed norms are used exactly as \eqref{eq:printednorm},
 Assumption~\ref{A:gjs}(iii), transcribes them:
@@ -5056,7 +5786,7 @@ $U_{\Delta,0}$ drop out by (iii).  The integrability of $F$ and of the $U_{\Delt
 $dq_{h'}$ is part of the chain of Lemma~\ref{lem:D1} (\S\ref{sec:d1}).
 \end{proof}
 
-\subsubsection{The kernel $C$, the Wick isometry and $V_*$}\label{sec:notation-wick}
+\subsubsection{\texorpdfstring{The kernel $C$, the Wick isometry and $V_*$}{The kernel C, the Wick isometry and V*}}\label{sec:notation-wick}
 
 The time-zero measure $\dphi$ is ``Gaussian with covariance $C=(2\mu)^{-1}$,
 $\mu=(-\partial_x^2+m_0^2)^{1/2}$'' (\S\ref{subsec:model}).  Fourier convention:
@@ -5207,8 +5937,9 @@ H_n$ with $\ip{W_n}{W_m}=\delta_{nm}\,n!\iint h'(x)h'(y)C(x-y)^n\,dx\,dy$.
  \|V(h')\|^2_{L^2(\dphi)}=\lambda^2\sum_{n=0}^{2p'}a_n^2\,n!\iint h'(x)h'(y)\,C(x-y)^n\,dx\,dy
  \le\overline V_*:=\lambda^2\sum_{n=0}^{2p'}a_n^2\,n!\,I_n .
 \]
-Hence $V_*:=\sup_{h'}\|V(h')\|^2_{L^2(\dphi)}\le\overline V_*<\infty$, the supremum over all
-$h'$ as above and all $a\in\R$.
+Hence $V_*:=\sup_{h'}\|V(h')\|^2_{L^2(\dphi)}=\overline V_*<\infty$.
+The admissible $h'=\mathbf 1_{[-1,1]}$ attains every term $I_n$ simultaneously,
+including $n=0$, since the kernels $C(x-y)^n$ are nonnegative.
 \end{enumerate}
 \end{auxlemma}
 
@@ -5566,10 +6297,10 @@ terms are dominated by polynomials in $|A_j|,|X|$ times $e^{\sum|A_j|+|X|}$, whi
 integrable).  Comparing the coefficients of $s_1\cdots s_nt^n$: on the left it is
 $\E[{:}A_1\cdots A_n{:}\,{:}X^n{:}]/n!$, on the right $\prod_j\E[A_jX]$ (the term of degree $n$ in
 $t$ is $t^n(\sum_js_jc_j)^n/n!$, whose $s_1\cdots s_n$ coefficient is $t^n\prod_jc_j$).  Hence
-\begin{equation}
+\begin{equation*}
  \E\bigl[{:}A_1\cdots A_n{:}\;{:}X^n{:}\bigr]=n!\prod_{j=1}^n\E[A_jX] .
  \tag{W.4}\label{eq:wickpair}
-\end{equation}
+\end{equation*}
 (Test, $n=1$: $\E[A_1X]$ on both sides.)  \emph{The pairings of $X_\kappa$.}  Take
 $A_j=\Phi(f_j)$, $f_j\in\mathcal S(\R^d)$ real, and $X=\Phi_\kappa(x)$.  Then
 $\E[\Phi(f_j)\Phi_\kappa(x)]=\iint f_j(y)S(y-y')\nu_\kappa(x-y')\,dy\,dy'=(\nu_\kappa*Sf_j)(x)$,
@@ -7180,7 +7911,7 @@ $l>0$), resp.\ by $x^0=l+\frac12$ and $x^0=-\frac12$ (if $l<0$), which is \emph{
 time-zero line}, has width $j$, and separates $\Delta$ from $\bigcup S_a$
 (Lemma~\ref{aux:notation-rings}(iv), with Lemma~\ref{aux:notation-strip}(i) for $S=S_a$);
 \item[(T)] if $|l|\le j$: then $k=k_a-1-j$ or $k=k_a+3+j$, and $S_\Delta$ is the strip bounded by
-$x^1=k_a+\frac52$ and $x^1=k-\frac12$, resp.\ by $x^1=k+\frac12$ and $x^1=k_a-\frac12$, which is
+$x^1=k+\frac12$ and $x^1=k_a-\frac12$, resp.\ by $x^1=k_a+\frac52$ and $x^1=k-\frac12$, which is
 \emph{transverse to the time-zero line}, has width $j$, and separates $\Delta$ from $\bigcup S_a$
 (Lemma~\ref{aux:notation-rings}(iv), with Lemma~\ref{aux:notation-strip}(ii)).
 \end{itemize}
@@ -7259,7 +7990,8 @@ type (1.1.5)'' localized at times $\leqq0$ and $\geqq0$ \cite[p.~596]{GJS}; a ro
 angle turns the sharp-time piece of $Q_V$ into an object with fixed spatial position and integrated
 times, which is not of type (1.1.5) in the rotated frame.  This is the content of the item A8(iv)-T
 (Assumption~\ref{A:gjs}, item (iv-T)); Theorem~\ref{thm:D4} uses the transverse case at the printed statement's
-scope, the standard under which this manuscript imports A1--A8.  Nothing in this appendix proves that case.
+scope. Corollary~\ref{cor:specific-transverse} proves a weaker exponential
+estimate for precisely the interaction pair, under integrated clustering.
 
 \subsubsection{Remarks on Theorem~\ref{thm:D4}}\label{sub:d4-rem}
 
@@ -7544,7 +8276,7 @@ Theorem~\ref{thm:D4} at $h=h_{T,g}\in\CE$ for every $T>0$; Step~6 lets $T_k\to\i
 $g$. The order ``there is $M_B$ such that for all $g$ and $h'$'' is the content of (M$_2$); the
 slab bound implies (M$_2$), and the converse is not claimed (trap~9).  Through
 Theorem~\ref{thm:D4}, Theorem~\ref{thm:M2}, and with it Corollary~\ref{cor:M2phi4}, Lemma~\ref{lem:localize}, Theorem~\ref{thm:cauchy} and
-items (1) and (5) of Theorem~\ref{thm:MAIN}, rest on the transverse case of Theorem~1.1.7 at the printed
+items (1) and (5) of Theorem~\ref{thm:MAIN} \emph{when using this explicit $M_B$}, rest on the transverse case of Theorem~1.1.7 at the printed
 statement's scope (item A8(iv)-T, Assumption~\ref{A:gjs}, item (iv-T)).  At Step~1 they use the identification of the $V(h')$ of \S\ref{subsec:model} with the
 constructed $V(h')$ of Lemma~\ref{aux:notation-wick}(iv), to which Theorem~\ref{thm:D4} applies:
 Lemma~\ref{aux:notation-ident}(iii); Lemma~\ref{aux:notation-sharpid} and
@@ -7566,9 +8298,9 @@ Theorem~\ref{thm:M2} at the cutoffs $g_s\in\CH$ of an affine path and at $h_j$ s
 $[j-1,j+1]$; with $M:=M_B$, which is uniform in $g$, Lemma~\ref{lem:localize} holds verbatim (cf.\ trap~11).
 The constants $A$, $B'$, $A_f$, $K_f$ and $s_0$ do not leave \S7 (gate GA6,
 \S\S\ref{sec:slab}--\ref{sec:G}).
-\item In the original coordinates the conclusions are transported by Remark~\ref{rem:wlog}; for the local moment this means supports of length $2/s$, or a partition of unity into
-at most $\lceil s\rceil+1$ pieces and the constant $(\lceil s\rceil+1)M_B$, where
-$s=m_0/M_*$.
+\item In the original coordinates Remark~\ref{rem:wlog} gives the local moment bound $sM_B$
+on supports of length $2/s$ and $(\lceil s\rceil+1)sM_B$ on supports of length $2$, by a
+partition of unity into at most $\lceil s\rceil+1$ pieces, where $s=m_0/M_*$.
 \end{itemize}
 
 \subsubsection{Boundary cases}\label{sec:quant-boundary}
@@ -7582,8 +8314,9 @@ $\Delta\not\subset B$ with $\int_\Delta h>0$.
 most the rows $l$ with $|[l-\frac12,l+\frac12)\cap[-T,T]|>0$, i.e.\ $|l|<T+\frac12$: row $0$
 alone for $T\le\frac12$, rows $-1,0,1$ for $\frac12<T<1$. In Theorem~\ref{thm:D3} with
 $l_s=0$, the box $B$ (rows $-1,0,1$, all columns meeting $\supp g\cup I$ in positive measure)
-then contains every charged square, $\mathcal D(h_{T,g},B)=\varnothing$, $h^B=h_{T,g}$, and the
-bound is the base term $A\|F\|_{L^2}$ alone. For other $l_s$ the charged squares outside $B$ lie
+then contains every charged square. Thus $\mathcal D(h_{T,g},B)=\varnothing$,
+$h^B=h_{T,g}$ almost everywhere, and the bound is the base term $A\|F\|_{L^2}$ alone.
+For other $l_s$ the charged squares outside $B$ lie
 at row distance $\ge2$ from $l_s$ and the parallel strips of the general case apply.
 Theorem~\ref{thm:D3} needs no lower bound on $T$. In Theorem~\ref{thm:D4} with $T\le\frac12$
 the only charged row is $0$, and every charged square outside $B_{3\times5}$ lies in row $0$
@@ -8078,6 +8811,535 @@ $\GJS Q$ is computed on GJS's squares), $\mathfrak m$, $d_0$ and the shell count
 $S_2(B)$, $A$, $B'$, $A_f$, $K_f$ (with $\sigma_f$), $s_0$, $V_*$, $\overline\Sigma_{3\times5}$,
 $M_B$, and the explicit constants $b_0$, $C_*$, $c_1$, $c_2$, $b_*$ of Appendix~\ref{app:huniform}; $S_2(B)$, and through it $A$, $A_f$ and $M_B$, contain the unevaluated finite constant of
 Theorem~\ref{thm:stability}.
+
+\subsection{Time smoothing for general spacetime cutoffs}\label{sec:euclidean-time-smoothing}
+
+\begin{theorem}[Uniform sharp-time moment for spacetime cutoffs by time smoothing]
+\label{thm:euclidean-smoothed-moment}
+In working coordinates assume the clustering estimate of
+Source Fact~\ref{sf:CE2} for pairs of \emph{time-integrated} localized
+monomials of type (1.1.6), for $h\in\CE$ and for the axial strips used below.
+Then there is a constant $M_{\rm E}<\infty$ such that
+\[
+  \sup_{h\in\CE}\int (J_0V(f))^2\,dq_h\le M_{\rm E}^2
+\]
+uniformly for all real measurable $f$ with $|f|\le1$ supported in an interval of length two.
+\end{theorem}
+
+\begin{proof}
+Put $q=p'$, and $Y(t)=J_t V(f)$. First we prove the following
+free Gaussian estimate, uniform in $f$:
+\begin{equation}
+ \|Y(t)-Y(0)\|_{L^2(\dmu)}\le C |t|^{1/8}\qquad(0<|t|\le1/4).
+ \label{eq:time-smear-uv}
+\end{equation}
+For $l\ge1$ denote by $Y_l(t)$ the term $J_t{:}\varphi_0^l(f){:}_C$
+with coefficient one. With $u=x-y$, Wick's isometry gives
+\[
+ \|Y_l(t)-Y_l(0)\|_2^2
+ =2l!\iint f(x)f(y)\{C(u)^l-G(t,u)^l\}\,dx\,dy .
+\]
+Here $G$ is the Euclidean covariance and $G(0,u)=C(u)$ for $u\ne0$.
+This follows first by spatial mollification from the Gaussian Wick-pairing
+identity. For the cross term at $t\ne0$ the mollified $G(t,\cdot)$ is
+bounded on the compact integration region and converges pointwise.
+The two equal-time terms are Lemma~\ref{aux:notation-wick}(iii).
+The kernel $G$ is nonnegative and radially nonincreasing, so that
+$G(t,u)\le C(u)$. Taking absolute values in the double integral costs
+at most a fixed multiple of its integral in $u\in[-2,2]$, since
+$\int|f(y+u)f(y)|\,dy\le2$. For $|u|\le\sqrt{|t|}$ the latter
+integral is bounded by $C_l\sqrt{|t|}(1+|\log|t||)^l$, using
+\eqref{eq:Glog} and the substitution $u=\sqrt{|t|}\,v$.
+On $\sqrt{|t|}<|u|\le2$, \eqref{eq:Ggrad} gives
+$|C(u)-G(t,u)|\le C|t|/|u|\le C\sqrt{|t|}$ by integration along
+the time coordinate. The integral of $C(u)^{l-1}$ on $[-2,2]$ is finite.
+The squared norm is therefore at most $C_l |t|^{1/4}$, as
+$|t|^{1/4}(1+|\log|t||)^l$ is bounded on this range. The degree-zero
+term is constant; summation over the finite degrees proves \eqref{eq:time-smear-uv}.
+
+Choose a nonnegative smooth probability density $\xi$ supported in $[-1,1]$
+and put $\xi_\varepsilon(t)=\varepsilon^{-1}\xi(t/\varepsilon)$,
+$Y_\varepsilon=\int \xi_\varepsilon(t)Y(t)\,dt$ for
+$0<\varepsilon\le1/4$. The $L^2(\dmu)$ integral exists by the estimate
+just proved and time translation invariance. For each degree $l$ it is
+the time-integrated Wick monomial with kernel
+$\xi_\varepsilon\otimes f$. To see this, integrate the spatially
+mollified slices first; their free $L^2$ error is independent of the
+time of the slice and tends to zero by Lemma~\ref{aux:notation-wick}(iii).
+The limit agrees with the spacetime Wick power: pairing against any Wick
+monomial of Schwartz-smeared fields yields (W.2) with that kernel,
+by scalar Fubini, convolution with the locally integrable covariance,
+and the spatial approximate identity. The resulting element is in the
+indicated homogeneous chaos, so those pairings determine it.
+The uniform bounds on $\|Y(t)\|_2$ and \eqref{eq:time-smear-uv} imply
+$\|Y_\varepsilon-Y(0)\|_2\le C\varepsilon^{1/8}$ and
+$\|Y_\varepsilon\|_2+\|Y(0)\|_2\le C$. Applying hypercontractivity
+to the two factors of their difference of squares gives
+\[
+ \|Y_\varepsilon^2-Y(0)^2\|_2\le C\varepsilon^{1/8}.
+\]
+This difference lies in chaoses of orders at most $4q$
+(the Wick product formula, or approximation by Gaussian polynomials in $L^4$).
+A second application gives, for $p\ge2$,
+\begin{equation}
+ \|Y_\varepsilon^2-Y(0)^2\|_p
+ \le C(p-1)^{2q}\varepsilon^{1/8}.
+ \label{eq:time-smear-chaos}
+\end{equation}
+
+We need a volume bound on changing from the free law to a cutoff measure.
+On a translate of a unit square the proof of Theorem~\ref{thm:stability}
+gives $b_*(s)\le C(1+s)$ for $s\ge1$. Indeed the first two thresholds
+are fixed there. For $b=K(1+s)$, $(b/(2c_1))^{1/q}/(4q)$ exceeds
+$\log(2sb)$ for all $s\ge1$ on choosing $K$ large: $(1+s)^{1/q}$ dominates a fixed
+positive multiple of $1+\log(1+s)$ and $K^{1/q}/(1+\log K)$ tends to infinity. Also increase $K$ past the
+fixed lower endpoint in $b_2(s)$. For a cutoff $b$ supported on $N\ge1$
+unit squares, write its weight as the product of the $N$ single-square
+weights. H\"older with equal exponents and the preceding square bound
+at $s=2N$ give $\log\|e^{-\Uc_b}\|_2\le C(1+N)^2$.
+Lemma~\ref{lem:Z} bounds $-\log Z(b)$ by $\lambda|a_0|N$.
+The density $D_b=e^{-\Uc_b}/Z(b)$ thus satisfies
+$\log\|D_b\|_2\le C(1+N)^2$ and $\|D_b\|_1=1$. Take
+$p=2+C(1+N)^2$ with its constant chosen at least as large as in this density bound.
+Interpolation gives $\|D_b\|_{p/(p-1)}\le\|D_b\|_2^{2/p}\le e^2$.
+H\"older and \eqref{eq:time-smear-chaos} therefore give
+\begin{equation}
+ \int|Y_\varepsilon^2-Y(0)^2|\,dq_b
+ \le C(1+N)^{4q}\varepsilon^{1/8}.
+ \label{eq:time-smear-tilt}
+\end{equation}
+The zero coupling and null cutoff cases also satisfy this bound directly.
+
+Let $B_0=B_{3\times5}$ from Definition~\ref{aux:notation-ringdef}, enclosing
+the three observation columns at row zero, and let $B_j$ add the first $j$
+rings to $B_0$. Write $b_j=h\mathbf1_{B_j}$. The boxes $B_{j-1}$ and $B_j$
+meet at most $C(1+j)^2$ squares. After cutting $f$ at the three unit columns,
+$Y_\varepsilon^2$ is a finite sum of time-integrated monomials. Each positive
+degree factor has the spacetime kernel $\xi_\varepsilon(t)f_k(x)$ in the
+row-zero square of its column. There are at most two such factors, and
+$\|\xi_\varepsilon\|_2=\varepsilon^{-1/2}\|\xi\|_2$ while
+$\|f_k\|_2\le1$. Their product weights in (1.1.7) are at most
+$K_1K_2^{8q}(4q)!$. Include a degree-zero factor as a scalar. Summing
+the finitely many pieces gives
+$\GJS{Y_\varepsilon^2}\le C\varepsilon^{-1}$ for
+$0<\varepsilon\le1/4$.
+Every new square of $B_j\setminus B_{j-1}$ is separated from the
+observation squares by an axial strip of width $j$, with $8j+12$ squares
+in that ring (Lemma~\ref{aux:notation-rings}). Apply Lemma~\ref{lem:D2}
+to $h=b_j$, $B=B_{j-1}$ and this smoothed observable, with the
+single-square integrated interaction as partner. This gives
+\[
+ |\ev{Y_\varepsilon^2}{b_j}-\ev{Y_\varepsilon^2}{b_{j-1}}|
+ \le C(1+j)\varepsilon^{-1}e^{-m_1j} .
+\]
+This use of clustering has two time-integrated partners in both orientations.
+
+Take $\varepsilon_j=\frac14 e^{-m_1j/2}$. Replacing $Y_\varepsilon^2$
+by $Y(0)^2$ at both ends using \eqref{eq:time-smear-tilt} bounds
+the change across ring $j$ by
+\[
+ C\big[(1+j)e^{-m_1j/2}
+       +(1+j)^{8q}e^{-m_1j/16}\big].
+\]
+These bounds are summable. The base expectation under $b_0$ is bounded by
+Cauchy--Schwarz, Lemma~\ref{lem:Z}, Theorem~\ref{thm:stability} on its
+fixed translated box, and the uniform free $L^4$ bound on $Y(0)$.
+Every compactly supported $h$ agrees with some $b_j$ almost everywhere.
+Telescoping proves the assertion with the base bound plus the sum of the
+displayed bounds as $M_{\rm E}^2$.
+\end{proof}
+
+\emph{Scope of the integrated input.}
+The constant $M_{\rm E}$ is a new bound for the Euclidean moment of
+Theorem~\ref{thm:D4}. The smoothing proof assumes (1.1.10) uniformly in
+$h\in\CE$ only for fully time-integrated partners. For such partners a
+quarter-turn of the two axes preserves the GJS lattice, the $L^2$ kernel norms
+and the Gaussian covariance. Rotating the kernels and $h$ transports their
+expectations: a radial mollifier gives the identity before taking the Wick
+limit, and the $L^p$ limits and finite-volume stability give it for $dq_h$.
+If the proof of (1.1.10) on pp.~596--597 is used to justify this input,
+slicing the factors requires the reading on p.~596 that different factors of
+$A$ may lie at different times. That proof also uses a one-point estimate at
+the same spacetime cutoff (pp.~595, 597, 629). The fixed-spatial-cutoff
+argument of Remark~\ref{rem:parallel-source} concerns the primary proof only.
+The finite-box calculation following Corollary~\ref{cor:specific-transverse}
+bounds the one-point term here directly if the source's remainder estimate is
+used for the integrated comparison. These source distinctions are discussed in \texttt{ugjs/route\_t/}.
+
+\begin{corollary}[A transverse estimate for the interaction pair]
+\label{cor:specific-transverse}
+Under the integrated clustering hypothesis of
+Theorem~\ref{thm:euclidean-smoothed-moment}, take the same $Y=J_0V(f)$,
+and let $U$ be an integrated one-square interaction with its kernel bounded
+by the model coefficients (Definition~\ref{aux:notation-UDelta}).
+If its square $\Delta$ is in ring $n\ge1$ of $B_{3\times5}$, then
+\[
+ |\operatorname{Cov}_{q_h}(Y^2,U)|\le C e^{-m_1 n/64},
+ \qquad h\in\CE.
+\]
+Here $C$ depends only on the working model parameters, the constants
+$m_1,C_7,K_1,K_2$ of the integrated clustering bound, and the two fixed
+mollifiers. In particular it is uniform in the position of the observation
+interval, $h,f,\Delta$ and the allowed one-square kernel. On a side ring this
+is a sharp-time versus integrated covariance across a transverse strip.
+The estimate has its own constant and decay exponent.
+\end{corollary}
+\begin{proof}
+Use $B_j,b_j,Y_\varepsilon$ as in
+Theorem~\ref{thm:euclidean-smoothed-moment} and write $R=2n+4$.
+Keep $U$ fixed as the cutoff changes. The free $L^s$ norms of $U$ for any fixed $s$ are uniform by Wick
+isometry on one unit square and Gaussian hypercontractivity. Hence
+$\|(Y^2-Y_\varepsilon^2)U\|_{L^2(\dmu)}
+\le C\varepsilon^{1/8}$ by the same Gaussian comparison and H\"older.
+This polynomial has chaos order at most $6p'$. The interpolation
+argument of \eqref{eq:time-smear-tilt} applies both to it and to
+$Y^2-Y_\varepsilon^2$, at polynomial cost in the radius of $B_j$.
+Independently, $|\ev{U}{b}|\le C$ for every cutoff $b$: apply
+the assigned-strip form of Lemma~\ref{lem:D2} to $U$ and its fixed three-by-three neighborhood
+and sum the integrated one-factor comparisons. Ring $k\ge1$ has $8(k+1)$
+squares at strip width $k$. The base
+is bounded by Wick isometry, Cauchy--Schwarz and fixed-box stability.
+Theorem~\ref{thm:euclidean-smoothed-moment} bounds $\ev{Y^2}{b}$
+uniformly. Both first moments are consequently bounded at all cutoffs.
+
+At $b_R$ take $\varepsilon=e^{-m_1 n/2}/4$. Replacing $Y^2$ by
+$Y_\varepsilon^2$ in its covariance with $U$ costs
+$C(1+R)^K\varepsilon^{1/8}$ for a fixed $K$ by the preceding
+interpolation bounds. The two fully integrated observables in the
+remaining covariance have a separating strip of width $n$ and GJS norms
+at most $C\varepsilon^{-1}$ and $C$, respectively, by (1.1.7) and
+Lemma~\ref{aux:notation-cU}. The strip exists by
+Lemma~\ref{aux:notation-rings}, including on the two side rings.
+Source Fact~\ref{sf:CE2} on the localized integrated pieces bounds the
+remaining covariance by $C\varepsilon^{-1}e^{-m_1 n}$.
+
+For $j>R$ consider changes across $b_{j-1},b_j$ of each expectation
+of $Y^2U$, $Y^2$ and $U$. In the first two replace $Y^2$ by
+$Y_{\varepsilon_j}^2$, with $\varepsilon_j=e^{-m_1j/4}/4$.
+At both endpoints the replacement costs at most
+$C(1+j)^K\varepsilon_j^{1/8}$. Each resulting test is fully
+time-integrated and supported on observation squares in $B_n$. Its
+norm is at most $C\varepsilon_j^{-1}$, since the extra factor $U$
+has a bounded kernel supported on one square: its individual degrees
+are at most $2p'$ and the total local degree is at most $6p'$.
+Mark the observation squares and $\Delta$ as one set in $B_n$ for
+$Y_{\varepsilon_j}^2 U$. For either smaller test the same set can be used.
+The outer rows of $B_k$ have indices $\pm(k+1)$ and its outer columns
+have indices $k_a-1-k,k_a+3+k$ in Definition~\ref{aux:notation-ringdef}.
+A square in ring $j$ is therefore $j-n$ rows or columns beyond $B_n$.
+The open strip between the facing edges of these unit squares has width
+$j-n-1$ and separates the charged square from the entire $B_n$,
+for corner squares in either direction
+(Lemma~\ref{aux:notation-strip}). This width is at least $j/2$ for
+$j>2n+4$. Lemma~\ref{lem:D2} gives a comparison of at most
+$C(1+j)\varepsilon_j^{-1}e^{-m_1j/2}$ for each of the three smoothed
+tests (the single $U$ alone satisfies the same upper bound).
+Combining this with the uniform first moments bounds the corresponding
+covariance change by
+$C[(1+j)^K e^{-m_1j/32}+(1+j)e^{-m_1j/4}]$.
+The sum over $j>R$ is at most $C(1+R)^K e^{-m_1R/32}$ after increasing
+$K$ to cover the linear factor. The estimate at $R$ is at most
+$C(1+R)^K e^{-m_1n/16}$. Since $R=2n+4$, telescoping up to any box
+containing $h$ and bounding $(1+n)^K e^{-m_1n/16}$ by
+$C e^{-m_1n/64}$ proves the assertion. For any spatial translate of the
+observation interval the integer $k_a$ and hence the box center can change;
+the three-column bounds, unit-cell free estimates, ring counts and strip
+widths used above are uniform in $k_a$ and in the fractional part of $a$.
+\end{proof}
+
+This proof uses integrated test monomials with at most three positive-degree
+factors on one side of the separating strip. At the printed scope of
+Source Fact~\ref{sf:CE2} these are included. Tracing that source proof
+by slicing in the rotated frame uses its multi-time interpretation, as
+specified after Theorem~\ref{thm:euclidean-smoothed-moment}.
+
+\paragraph{The one-point prefactor on finite boxes.}
+One can trace the integrated comparisons here through the source's
+remainder estimate (1.1.16) on p.~596 without using its one-point
+estimate on p.~595 at the same cutoff. Fix admissible source parameters
+for $n=0$, a fixed $0<\delta<1$, and $\beta=(1-\delta)m_0$.
+This alternative derives estimates with $\beta$ as exponent before
+time smoothing. The constants and this exponent need not be identified
+with those in the printed Theorem~1.1.7.
+
+Use the coordinates in which the separating strip is horizontal. A
+time slice of either integrated test in these comparisons is a product
+of $r\le3$ Wick powers
+$B=\prod_{i=1}^{r}{:}\Phi(t_i)^{k_i}{:}(b_i)$ with spatial $L^2$
+kernels $b_i$ each supported in one unit column; scalar factors can be
+taken out. For each factor, Wick isometry and Young's inequality bound
+its free squared norm by
+$k_i!\|b_i\|_2^2\int_{-1}^1 C(x)^{k_i}\,dx$.
+Gaussian hypercontractivity and H\"older with $r$ equal exponents give
+\[
+  \|B\|_{L^p(\mu_0)}
+   \le C_d p^{(k_1+\cdots+k_r)/2}\prod_i\|b_i\|_2 ,
+  \qquad p\ge2,\qquad d=\deg\mathscr P .
+\]
+This bound is independent of the time differences and the relative
+location of the columns. For a measure with cutoff $b$ supported in
+a translate of $O((1+j)^2)$ unit squares, the density interpolation
+used in \eqref{eq:time-smear-tilt} applies with
+$p=O((1+j)^4)$, depending only on the enclosing box size. Thus
+\[
+ |\mathbb E_b B|\le C_d(1+j)^{2(k_1+\cdots+k_r)}
+                       \prod_i\|b_i\|_2 .
+\]
+Translations and the axial rotation preserve this estimate and its
+box size. For the product kernel the GJS norm at these fixed times
+is bounded above and below by fixed positive multiples of
+$\prod_i\|b_i\|_2$, since $r\le3$, $k_i\le d$ and the lattice
+square weights are bounded for this total degree.
+
+Let $A$ be the earlier of the two slice monomials, and write $B_T$
+for the later one. If the separating square strip has width $w\ge4$,
+an integer time shift puts all times of $A$ at most zero and all those
+of $B_T$ at least an integer $T\ge w-2$. All kernel norms are
+unchanged by the integer translations. Applying (1.1.16) first to
+$(A,B_T)$ and then to $(A,I)$ with the same scalar $q$ of (1.1.15),
+as on p.~597, gives
+\[
+ |\operatorname{Cov}_{b}(A,B_T)|
+ \le C\|A\|_{\rm GJS}
+       \big(\|B\|_{\rm GJS}
+             +\|I\|_{\rm GJS}|\mathbb E_b B_T|\big)e^{-\beta T}.
+\]
+On a box of radius $O(1+j)$ this is bounded by
+$C(1+j)^{6d}e^{-\beta w}$ times the product of the spatial $L^2$
+norms of all factors. For bounded $w<4$ the same conclusion with
+a possibly larger fixed polynomial in $1+j$ follows directly by
+H\"older and the same density bound, applied to the product. For
+each spacetime factor with kernel $b_i(t,x)$ supported in one unit
+square, $\int\|b_i(t,\cdot)\|_2\,dt\le\|b_i\|_{L^2(\R^2)}$.
+The time variables of a fully integrated product are independent
+integration variables, on both axes. Hence the two factors from
+$Y_\varepsilon^2$ cost at most $C\varepsilon^{-1}$ in total, and
+each extra one-square interaction costs $C$, including the partner
+from changing the cutoff. This includes the case where
+$Y_\varepsilon^2U$ is the later monomial, for which the displayed
+polynomial controls its one-point term. At most three factors on
+either side are needed. Slicing and integrating use Wick isometry,
+finite-volume stability and Fubini as for the integrated comparison.
+
+With this replacement, restore the exterior by successive rings also
+in the auxiliary one-point estimate for $U$: its ring $j$ costs at
+most a fixed polynomial in $1+j$ times $e^{-\beta j}$. All other
+sums in the preceding moment and covariance proofs already use only
+cutoffs in the corresponding finite box. The extra polynomial factors
+are absorbed in exactly the same exponential sums, giving in particular
+an estimate at rate $\beta/64$ for the interaction pair when this
+source tracing is used. It still uses (1.1.16) on the compact cutoff
+class, for which p.~596 prints uniformity in $h$, and its multi-time
+reading for these integrated tests. For the primary Hamiltonian gap
+the separate fixed-$g$ argument uses only product slabs, with
+single-time partners and a spatial cutoff held fixed as the slab
+length tends to infinity.
+
+\subsection{Euclidean moments from two single-time groups}\label{sec:euclidean-cavity}
+
+\begin{theorem}[Uniform Euclidean moment from single-time clustering]\label{thm:euclidean-cavity}
+In working coordinates let $d=\deg\mathscr P=2p'$. Assume the temporal
+clustering estimate of Source Fact~\ref{sf:CE2} for two groups, each at
+one common time, for all compact spacetime cutoffs and each fixed coupling
+in the open source interval $[0,\lambda_*)$. Then for each fixed coupling
+in that interval there is a constant $M_{\rm E,1}<\infty$ with
+\[
+ \sup_{q\in\CE}\ \sup_{\substack{a\in\R,\ |b|\le1,\ b\ {\rm real}\\
+                         \supp b\subseteq[a,a+2]}}
+       \mathbb E_q |J_0V(b)|^2\le M_{\rm E,1}^2 .
+\]
+Every fixed finite order also has a uniform bound. The measure defining
+$\mathbb E_q$ has density $Z(q)^{-1}e^{-\mathcal U_q}$ relative to $\mu_0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Two elementary estimates.}
+First, for every unit square $\Delta$, every $0\le k\le d$ and all
+real $w$ supported there with $|w|\le1$, we have
+\begin{equation}
+ \sup_{q\in\CE}\left|\mathbb E_q\int w(z):\Phi(z)^k:\,dz\right|\le C .
+ \label{eq:cavity-square}
+\end{equation}
+Restrict $q$ first to the $3$-by-$3$ box around $\Delta$.
+Lemma~\ref{lem:Z}, Theorem~\ref{thm:stability} and Wick isometry bound
+the resulting expectation uniformly. Use the affine comparison identity
+of Lemma~\ref{lem:D1} to restore the exterior one ring at a time, keeping each interpolating
+cutoff inside the current box. For a cell at lattice
+distance $j+1$ from $\Delta$ in the maximum norm, the two squares
+are separated by a horizontal or vertical strip of width $j$.
+The test and the added interaction monomial each have one integrated
+factor. Rotate about an integer lattice point when the strip is
+vertical, slice both time integrals, and apply the parallel theorem
+to the resulting pair. The spatial slice kernel is in $L^2$ for almost every time. Cauchy--Schwarz in the time variable over
+one unit gives an integral of slice norms no greater than the spacetime
+$L^2$ norm. This slicing identity holds in Gaussian $L^2$ by finite
+Wick isometry, first for simple weights and then by approximation;
+indeed the unit-column isometry, Young's inequality and hypercontractivity
+give $\int\|{:}\Phi(t)^k{:}(w(t,\cdot))\|_4\,dt\le C_k\|w\|_2$.
+Together with the finite-volume density bound of Assumption~\ref{A:stability},
+this also justifies Fubini in the tilted covariance. Rotation covariance here follows
+directly by using a radial spacetime mollifier in the Wick constructions.
+The free covariance is radial, and the mollified functions and the
+cutoff then rotate together. Taking their Gaussian $L^2$ limits
+gives the same identity for the Wick insertions and for the weight
+$\mathcal U_q$ in the normalized measure. The comparison costs
+$C\sum_{j\ge1}(j+1)e^{-m_1j}$. The case $k=0$ is deterministic.
+The constants can be chosen for any other fixed working coupling
+below $\lambda_*$ by the same reasoning.
+
+Second, let $q$ be supported in a square of side at most $C_0(1+j)$ and
+write $\rho_q=Z(q)^{-1}e^{-\mathcal U_q}$. The square-cover and density
+interpolation preceding \eqref{eq:time-smear-tilt} are free estimates:
+$\log\|\rho_q\|_2\le C(1+j)^4$ and $\|\rho_q\|_1=1$. Thus for a
+$p_j\ge2$ of order at most $C(1+j)^4$ one has
+$\|\rho_q\|_{p_j/(p_j-1)}\le e^2$. No clustering enters this step.
+
+\emph{A hole in the cutoff and its harmonic field.}
+By an integer spatial translation put the observation interval
+inside $[-1,2]$. Fix an open disk $D$ about the origin containing the
+observation interval on the time-zero line in its interior, and a
+compact interior neighborhood $K$ of this line segment. Set
+$q^-=q\mathbf1_{D^c}$. In the free massive field write
+$\Phi=\Phi_D+H$ on $D$. Here $\Phi_D$ is the Dirichlet Gaussian field
+with covariance $G_D$, independent of the exterior and of $H$, and
+$(-\Delta+m_0^2)H=0$ inside $D$. To see this representation, realize
+the free field as Gaussian white noise over the completion of
+test functions in the energy inner product
+$\int(\nabla u\cdot\nabla v+m_0^2uv)$, assigning $\Phi(f)$ the vector
+$(-\Delta+m_0^2)^{-1}f$. Orthogonal projection onto $H^1_0(D)$ and
+its orthogonal complement gives $\Phi_D$ and $H$. Exterior test
+functions project to zero, since their pairing with $u\in H^1_0(D)$
+is $\int fu=0$. The Dirichlet covariance is the inverse of this
+energy form on $D$. The complementary field annihilates
+$(-\Delta+m_0^2)C_c^\infty(D)$ and is therefore smooth there by interior elliptic regularity.
+On compact interior sets $H(z)$ and its first derivatives are
+Gaussian with uniformly bounded variances. For instance, for
+$\chi\in C_c^\infty(D)$ equal to one near $K$, the distribution
+$\delta_z-(-\Delta+m_0^2)(\chi G(\cdot-z))$ is an annular smooth
+test function with uniformly bounded derivatives in $z\in K$, and
+pairing it with $H$ gives $H(z)$. This also shows that $G-G_D$ is
+smooth on $K\times K$ with bounded diagonal. Since $\mathcal U_{q^-}$
+depends only on exterior fields, conditioning leaves the same
+independent Dirichlet field under $\mathbb E_{q^-}$. This measurability
+follows by restricting the cutoff a distance $\eta>0$ from
+$\overline D$, mollifying with support radius less than $\eta$,
+then sending $\eta\downarrow0$ using Wick isometry; the boundary
+circle has zero area.
+
+For every even integer $m\ge2$ we claim
+\begin{equation}
+ \sup_{q\in\CE,\ z\in K}\mathbb E_{q^-}|H(z)|^m<\infty .
+ \label{eq:cavity-harmonic}
+\end{equation}
+Start with the cutoff restricted to a fixed lattice box including
+$D$ with at least three layers of cells around all unit squares meeting the
+observation neighborhood in the four axial frames. Restore its exterior in successive
+square rings, one cell at a time. The $j$th ring has at most $C(1+j)$
+cells, and all intermediate cutoffs are supported in a box of side
+at most $C(1+j)$. At a given exterior cell choose a coordinate
+line through $z$ parallel to a horizontal or vertical separating
+strip of width at least $j$ between that cell and the observation
+neighborhood; enlarging the fixed initial box absorbs a fixed
+geometric offset. On this line let $f_\eta$ be a nonnegative
+smooth mollifier of mass one and width $\eta<\eta_0$, staying in a
+fixed larger compact subset of $D$. Define $L=\Phi(f_\eta)$ as
+a line-smeared Gaussian field, rotating a sharp-time embedding about a lattice
+point if needed. Transverse mollification converges in Gaussian $L^2$ by the
+line isometry and the logarithmic covariance bound. Applying the two
+contractive Gaussian projections to this limit gives
+$L=\Phi_D(f_\eta)+H(f_\eta)$, with the second summand the ordinary line
+average of the smooth field. Put $\sigma^2=\mathbb E_{\mu_0}\Phi_D(f_\eta)^2$ and
+$T_\eta={:}L^m{:}_{\sigma^2}$. The variance is
+$O(1+|\log\eta|)$ by $0\le G_D\le G$ on $D\times D$ (the Dirichlet
+maximum principle, or Dirichlet heat kernel domination) and the
+massive logarithmic singularity. For any intermediate cleared cutoff
+$\tilde q$ the Hermite generating function and independence give
+$\mathbb E_{\tilde q}T_\eta=\mathbb E_{\tilde q}H(f_\eta)^m$.
+Interior Gaussian regularity, the difference of powers, and H\"older
+give for $p\ge2$
+\[
+ \|H(f_\eta)^m-H(z)^m\|_{L^p(\mu_0)}
+ \le C_m\eta\,p^{m/2}.
+\]
+Indeed $\|H(f_\eta)-H(z)\|_{L^2(\mu_0)}\le C\eta$, while both
+variables have bounded variance. The preceding density bound makes the
+replacement of the expectation of $H(z)^m$ at either endpoint by
+that of $T_\eta$ cost $C_m\eta(1+j)^{2m}$.
+
+Expand $T_\eta$ in powers of $L$, and localize the one-dimensional
+test $f_\eta$ to its finitely many unit columns. After rotating the
+chosen strip to horizontal when needed, each term of $L^k$ is a
+sharp-time monomial with $k\le m$ factors of degree one, all at the
+same time. Its GJS norm summed over the pieces is at most
+$C_m\eta^{-m/2}$, since $\|f_\eta\|_2\le C\eta^{-1/2}$, a line
+segment meets at most three columns, and the total degree is fixed.
+Hermite coefficients add at most a factor
+$C_m(1+|\log\eta|)^{m/2}$. Slice the added cell interaction along the
+chosen time axis as for \eqref{eq:cavity-square}. The affine comparison for this
+single cell now costs
+$C_m e^{-m_1j}\eta^{-m/2}(1+|\log\eta|)^{m/2}$.
+The polynomial observable used for the comparison may vary with
+the cell: its conditional expectation approximates the \emph{same}
+$H(z)^m$ at both endpoints. Take
+$\eta_j=\eta_0 e^{-m_1 j/(m+2)}$. Both errors, summed over the
+polynomial number of cells, form convergent series, uniformly in
+$z\in K$. The first box expectation is bounded by the fixed-volume
+density estimate and Gaussian moments. This proves \eqref{eq:cavity-harmonic}.
+
+\emph{Refilling the hole.}
+The case $\lambda=0$ is immediate. Otherwise choose a fixed
+$1<p<\lambda_*/\lambda$ and put $p^\ast=p/(p-1)$ for its conjugate exponent. For $b_D=q\mathbf1_D$, the logarithmic derivative in
+$0\le s\le p$ of the partition function of $q^-+s b_D$ is
+$-\mathbb E_{q^-+s b_D}\mathcal U_{b_D}$. Differentiation follows from Lemma~\ref{lem:D1} at coupling $p\lambda$,
+after the following reparametrization.
+Write this measure with coupling $p\lambda<\lambda_*$ and cutoff
+$(q^-+s b_D)/p\in\CE$. Estimate \eqref{eq:cavity-square} at that fixed coupling
+bounds the derivative by one constant: $D$ meets a fixed finite
+number of cells and $|b_D|\le1$. Integration in $s$, first to $1$
+and then to $p$, gives
+\[
+ \left\|\frac{dq_q}{dq_{q^-}}\right\|_{L^p(dq_{q^-})}
+ =\frac{Z(q^-)}{Z(q)}
+       \left(\frac{Z(q^-+p b_D)}{Z(q^-)}\right)^{1/p}\le C .
+\]
+
+It remains to bound $V(b)(0)$ in $L^{2p^\ast}(dq_{q^-})$.
+In the hole expand its Wick powers using the independent Dirichlet
+field and $H$. The order $n$ term is a sum, with binomial
+coefficients, of the line integrals of
+$b(x){:}\Phi_D(0,x)^i{:}_{G_D}\,{:}H(0,x)^{n-i}{:}_{G-G_D}$
+for $0\le i\le n$. This identity follows first with a spatial
+mollifier and then by Wick isometry; $G_D\le G$, the logarithm
+to each fixed power is integrable on the observation interval, and
+$G-G_D$ is smooth there. Conditional on $H$, each such Dirichlet
+integral has Gaussian $L^{2p^\ast}$ norm bounded, by hypercontractivity
+and Wick isometry, by
+$C_{p,d}(1+\sup_{x\in[-1,2]}|H(0,x)|^d)$ uniformly in $|b|\le1$.
+For any even $m\ge 2p^\ast d$, $|H|^m$ is subharmonic
+($\Delta H=m_0^2H$). The mean-value inequality on the inner compact
+set gives
+$\sup_{x\in[-1,2]}|H(0,x)|^m\le C\int_K |H(z)|^m\,dz$ after
+using the fixed margin in $K$. Estimate \eqref{eq:cavity-harmonic} therefore gives the
+required uniform bound under the cleared measure. H\"older with
+the displayed density ratio proves the claim at the original cutoff.
+This proves the assertion. For each fixed $0<\lambda<\lambda_*$ the choice
+of $p$ lies strictly inside the source interval. The constants may depend
+on $\lambda$ and on this choice. Higher moments follow by using an even
+$m\ge k p^\ast d$ in the same argument for any finite order $k\ge2$.
+Lower positive orders follow by H\"older.
+\end{proof}
+
+\emph{Source scope.} All slice monomials on each side of the separating
+strip have one common time. The larger total degree in \eqref{eq:cavity-harmonic}
+uses separate degree-one factors. When deriving these ring estimates from
+(1.1.16), orient the normal toward the remote cell, which is the later,
+single-factor partner $B$. The finite-box density bound and Wick isometry
+give $|\mathbb E_b B(t)|\le C(1+j)^{2d}\|w(t,\cdot)\|_2$.
+The two applications with $B$ and $I$ in the finite-box calculation above
+then cost one additional polynomial in $j$, including in \eqref{eq:cavity-square}
+when the box is restored ring by ring. This leaves both exponential sums
+convergent. This reading requires the source estimate at the intermediate
+compact spacetime cutoffs and couplings, using only common-time groups.
 
 % ==================================================================
 \section{The free field on \texorpdfstring{$Q$}{Q}-space: momentum field, free Hamiltonian,

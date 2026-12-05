@@ -3,6 +3,8 @@
 % Audited by two independent agents on 23 November 2026, re-checked by both (23/24 November) and
 % confirmed by one on 24 November; revised for their findings.
 % Not integrated into the record.  Built on its own.
+% pdfTeX's default trailer identifier includes the local output path.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=2.8cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathrsfs}
@@ -568,8 +570,9 @@ $H_s^{-1}Q_s=(\lambda_0+iH_s)^{-1}\bigl(iQ_s+\lambda_0H_s^{-1}Q_s\bigr)$.
 Since $(\lambda_0+iH)^{-1}QA\Om=Q(\lambda_0+iH)^{-1}QA\Om$, the first inner product is
 $\ip{(\lambda_0-iH)^{-1}QV_j\Om}{QA\Om}=\Ft_j(0)$.  For the second, Lemma~9.1(ii), whose
 hypothesis is (G$_\gamma$) and in which $1-P_{\ker H}=Q$ because $\dim\ker H=1$, gives
-$H^{-1}Q=\int W_\gamma(t)e^{itH}Q\,dt$ as a norm-convergent Bochner integral; applied to
-$(\lambda_0+iH)^{-1}QA\Om$ and paired with $V_j\Om$,
+the identity $H^{-1}Q\xi=\int W_\gamma(t)e^{itH}Q\xi\,dt$ on each vector $\xi$.
+The integrand is strongly measurable and has norm at most $|W_\gamma(t)|\,\|\xi\|$.
+Taking $\xi=(\lambda_0+iH)^{-1}QA\Om$ and pairing with $V_j\Om$ gives
 \begin{align*}
  \ip{V_j\Om}{H^{-1}Q(\lambda_0+iH)^{-1}QA\Om}
  &=\int W_\gamma(t)\ip{(\lambda_0-iH)^{-1}QV_j\Om}{e^{itH}QA\Om}\,dt\\
@@ -939,7 +942,7 @@ inputs are statements of the record, used as it states them: Lemmas D.1, D.2, C.
 Proposition~N.15, Lemmas N.5, N.11, N.18, N.20--N.23$'$, N.24--N.28, N.32, and Assumptions A3,
 A4.
 
-\subsection{Theorem D.4 step by step, for $\Vb(h')^2$ in place of $V(h')(0)^2$}
+\subsection{\texorpdfstring{Theorem D.4 step by step, for $\Vb(h')^2$ in place of $V(h')(0)^2$}{Theorem D.4 for the time-integrated interaction}}
 
 Item (d) of the commission asks, for each step of the proof of Theorem~D.4 and of what it
 invokes, whether it holds unchanged, holds with a stated change, or fails.  None fails.

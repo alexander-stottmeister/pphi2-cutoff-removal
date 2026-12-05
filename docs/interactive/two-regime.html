@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../assets/figure.css">
 <main>
   <h1>The two regimes</h1>
-  <p class="sub">Lemma 10.3 · <span class="mono">lem:tworegime</span> · page <span data-page="lem:tworegime">39</span></p>
+  <p class="sub">Lemma 10.3 · <span class="mono">lem:tworegime</span> · page <span data-page="lem:tworegime">43</span></p>
 
   <figure>
     <svg id="stage" viewBox="0 0 760 420" role="img"
@@ -24,7 +24,7 @@
   <p>Take a cell B<sub>j</sub> at distance r<sub>j</sub> from O. While
   |t| ≤ r<sub>j</sub>/2 the cone has not reached it — in fact
   dist(B<sub>j</sub>, O<sub>|t|</sub>) ≥ r<sub>j</sub> − |t| ≥ r<sub>j</sub>/2 — and the
-  clustering lemma applies with the uniform gap γ, giving a bound that is
+  clustering lemma applies when γr<sub>j</sub>/2 ≥ 1, giving a bound that is
   <b>exponentially small in r<sub>j</sub></b>. Beyond that time the lemma uses only the
   trivial bound ‖V<sub>j</sub>Ω‖·‖A‖ ≤ 2M, by choice: the cone reaches B<sub>j</sub>
   only at |t| = r<sub>j</sub>.</p>
@@ -68,12 +68,13 @@ function txt(x, y, s, o = {}) {
 
 function draw() {
   clear(stage);
-  const T = t.value, R = rj.value, half = R / 2, inside = T <= half;
+  const T = t.value, R = rj.value, half = R / 2;
+  const eligible = g.value * half >= 1, inside = eligible && T <= half;
   const bound = inside ? 2 * M.value * Math.exp(-g.value * R / 4) : 2 * M.value;
 
   // regions: exponential below the switching time, trivial above
   svg("rect", { x: X(-11.5), y: Y(Math.min(half, tmaxView)), width: X(11.5) - X(-11.5),
-                height: base - Y(Math.min(half, tmaxView)), fill: "var(--ok)",
+                height: base - Y(Math.min(half, tmaxView)), fill: eligible ? "var(--ok)" : "var(--line)",
                 opacity: .08 }, stage);
   if (half < tmaxView)
     svg("rect", { x: X(-11.5), y: top, width: X(11.5) - X(-11.5),
@@ -128,13 +129,13 @@ function draw() {
         { "text-anchor": "middle", "font-size": 10, fill: "var(--ok)", "font-weight": 600 });
   }
 
-  const regime = inside
-    ? `|t| ≤ rⱼ/2  —  exponential regime`
-    : `|t| > rⱼ/2   —  trivial bound only`;
+  const regime = !eligible ? `γrⱼ/2 < 1. Lemma 10.3 uses the elementary bound here.`
+    : inside ? `|t| ≤ rⱼ/2. Exponential regime of the fixed-filter estimate.`
+    : `|t| > rⱼ/2. Elementary bound in the fixed-filter estimate.`;
   out.textContent =
     `${regime}\n` +
     `dist(Bⱼ, O_|t|) ≥ ${Math.max(0, R - T).toFixed(2)}` +
-    `   (≥ rⱼ/2 = ${half.toFixed(2)} while the cone has not arrived)\n` +
+    (T <= half ? `   (≥ rⱼ/2 = ${half.toFixed(2)})\n` : `\n`) +
     `|Cⱼ(t)|  ≤  ` +
     (inside ? `2M e^(−γ rⱼ/4) = ${bound.toExponential(3)}`
             : `2M = ${bound.toFixed(3)}`) +

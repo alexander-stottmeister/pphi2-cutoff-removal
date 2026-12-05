@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../assets/figure.css">
 <main>
   <h1>The net you take the limit along</h1>
-  <p class="sub">Definition 2.1 · <span class="mono">def:classes</span> · page <span data-page="def:classes">10</span></p>
+  <p class="sub">Definition 2.1 · <span class="mono">def:classes</span> · page <span data-page="def:classes">9</span></p>
   <figure>
     <svg id="stage" viewBox="0 0 760 300" role="img"
          aria-label="Two cutoff functions with plateau value one and different plateau
@@ -19,10 +19,10 @@
   interval }, directed by g ⪯ g′ ⟺ {g = 1}° ⊆ {g′ = 1}°. Both functions take the value
   <b>1</b> on their plateau — that is what makes them cutoffs — so what orders them is
   the <em>width</em> of the plateau, never the height.</p>
-  <p>The rate is a function of d(g, O) = dist(O, ℝ ∖ {g = 1}°) alone: how far the
-  observable sits inside the region where the cutoff is already switched fully on. Widen
-  a plateau and that distance grows; Theorem 11.1 then says the states get closer in
-  norm on A(O), at a rate faster than every inverse power of d.</p>
+  <p>The margin d(g, O) = dist(O, ℝ ∖ {g = 1}°) measures how far the observable
+  sits inside the region where the interaction is fully on. As the margin grows,
+  Theorem 11.1 bounds the local state error by D<sub>γ</sub>(M) exp(−γd). The
+  common gap γ determines the exponent.</p>
   <p>This is a net, not a sequence, and the convergence is along the net itself — no
   subnet, and no space averaging. That is the difference from the 1970 construction,
   which produced an infinite-volume vacuum only as a weak-* limit point of space-averaged
@@ -88,7 +88,7 @@ function draw() {
     `d(g, O) = ${Math.max(0, a - O).toFixed(2)}   ` +
     `d(g′, O) = ${Math.max(0, b - O).toFixed(2)}` +
     (Math.min(a, b) <= O
-      ? `\nthe smaller plateau no longer contains O: d = 0 and the rate gives nothing here`
+      ? `\nthe smaller plateau gives O a margin of zero`
       : ``);
 }
 guard(draw, out);

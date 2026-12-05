@@ -30,25 +30,23 @@
   </figure>
 
   <h2>What is happening</h2>
-  <p>Each box is a numbered statement; each edge is a reference that statement or its
-  proof actually makes. Nothing here is curated: <span class="mono">docs/extract.py</span>
-  reads the manuscript, resolves numbers through its
-  <span class="mono">.aux</span>, and takes the edges from the
-  <span class="mono">\ref</span> and <span class="mono">\eqref</span> commands. Columns
-  are sections, left to right.</p>
+  <p>Each box is a numbered statement. An edge records a reference in the statement
+  or its proof. <span class="mono">docs/extract.py</span> reads the manuscript,
+  takes the numbers from its <span class="mono">.aux</span> file and extracts
+  <span class="mono">\ref</span> and <span class="mono">\eqref</span> commands.
+  The initial selection shows the main proof steps. Turn off “main proof only”
+  to see the other statements. Columns follow the manuscript sections.</p>
 
-  <p><b>Turn off A8.</b> A8 is the Glimm–Jaffe–Spencer package. Since 7 November 2026 one
-  of its theorems is used by a proof: the clustering Theorem 1.1.7, with its transverse
-  case listed as A8(iv)-T. Its item (vi), U_GJS, was a named hypothesis until 30 October
-  2026, was read off the printed Theorem 1.1.11 from 31 October, and is retired since
-  7 November. Switch the package off and every statement whose proof chain reaches A8 is
-  greyed. What remains standing is what Part I proves without the cluster-expansion
-  imports.</p>
+  <p><b>Turn off A8.</b> A8 records the Glimm–Jaffe–Spencer estimates and their
+  scope. Theorem 12.2 uses temporal clustering to obtain a uniform gap, then derives
+  the sharp-time interaction moment by comparing spatial shells. Appendix D also
+  treats general spacetime cutoffs. Its original constant uses transverse sharp-time
+  clustering. Its time-smoothing proof uses fully integrated fields and gives a
+  smaller exponential rate for the interaction pair. The switch greys out statements whose references reach A8.
+  The reference graph includes historical remarks and alternative proofs.</p>
 
-  <p>Assumptions are leaves of this graph: they are hypotheses, not derived statements,
-  so the closure stops at A1–A8 rather than running on through whatever their own text
-  happens to cite. That is why the filter lemma comes out independent of A8 — it is
-  operator theory and Fourier analysis, and it does not ask GJS for anything.</p>
+  <p>Following references stops at the standing assumptions A1–A8. The filter
+  lemma, for example, uses operator theory and Fourier analysis and has no path to A8.</p>
 
   <p class="cite">Full statements, provenance and page numbers:
   <a href="../results.html">the result inventory</a>. What A8 imports, and what U_GJS was:
@@ -71,7 +69,7 @@ const isAssumption = (r) => r.kind === "Assumption";
 const secNum = (r) => {
   const n = r.section && r.section.number;
   const v = parseInt(n, 10);
-  return Number.isFinite(v) ? v : 99;
+  return Number.isFinite(v) ? v : 99 + (n ? n.charCodeAt(0) : 0);
 };
 const shown = RESULTS.filter((r) => r.kind !== "Remark" && r.kind !== "Source Fact");
 const cols = [...new Set(shown.filter((r) => !isAssumption(r)).map(secNum))].sort((a, b) => a - b);
@@ -83,16 +81,17 @@ assumptions.forEach((r, i) => {
 for (const c of cols) {
   const inCol = shown.filter((r) => !isAssumption(r) && secNum(r) === c);
   const x = 62 + cols.indexOf(c) * ((W - 130) / Math.max(1, cols.length - 1));
-  inCol.forEach((r, i) => { pos[r.label] = { x, y: 150 + i * 42 }; });
+  const step = Math.min(42, (H - 175) / Math.max(1, inCol.length - 1));
+  inCol.forEach((r, i) => { pos[r.label] = { x, y: 150 + i * step }; });
 }
 
 const tgl = toggle(ctl, { label: "A8 granted (the GJS package available)", checked: true });
-const spineOnly = toggle(ctl, { label: "spine only", checked: false });
+const spineOnly = toggle(ctl, { label: "main proof only", checked: true });
 tgl.on(redraw); spineOnly.on(redraw);
 const SPINE = new Set(["A:cutoff", "A:fkn", "A:stability", "A:hyper", "A:domain",
-  "A:patch", "A:covar", "A:gjs", "prop:scaling", "thm:M2", "thm:G", "lem:filter",
-  "lem:tworegime", "prop:onepath", "lem:rate", "thm:cauchy", "prop:spectral",
-  "thm:MAIN", "thm:dichotomy"]);
+  "A:patch", "A:covar", "A:gjs", "prop:scaling", "lem:volume-moments", "thm:G",
+  "prop:projreg", "lem:cell-resolvent", "thm:bootstrap-moment", "prop:exponential-path",
+  "prop:endpoint-path", "thm:cauchy", "prop:spectral", "thm:MAIN"]);
 
 let selected = null;
 function edgesOf(r) { return [...new Set([...(r.uses || []), ...(r.proof_uses || [])])]; }
@@ -120,7 +119,8 @@ function draw() {
   }
   for (const r of vis) {
     const p = pos[r.label], a = isAssumption(r), d = dead(r);
-    const w = a ? 46 : 74, cond = r.imports_A8;
+    const w = a ? 46 : Math.min(74, (W - 130) / Math.max(1, cols.length - 1) - 4);
+    const cond = r.imports_A8;
     const col = a && r.label !== "A:gjs" ? "var(--line)"
               : cond ? "var(--cond)" : "var(--ok)";
     const g = svg("g", { class: "node", opacity: d ? .28 : 1 }, stage);
@@ -134,13 +134,10 @@ function draw() {
     const ttl = svg("title", {}, g);
     ttl.textContent = `${r.kind} ${r.number} — ${r.title || ""}`;
   }
-  const sc = shown.filter((r) => r.imports_A8).length;
+  const sc = vis.filter((r) => r.imports_A8).length;
   out.textContent = on
-    ? `A8 granted. ${shown.length} numbered statements shown; ${sc} of them reach A8 ` +
-      `and rest on its printed statements. Theorem 12.2 is one of them.`
-    : `A8 withdrawn. ${sc} statements fall, including Theorem 12.2. ` +
-      `${shown.length - sc} stand without it — among them Lemma 9.1, the exact ` +
-      `inverse-energy filter, and Proposition 12.1, the spectral passage.`;
+    ? `A8 granted. ${sc} of the ${vis.length} displayed statements reach A8 through references, including Theorem 12.2.`
+    : `A8 withdrawn. ${sc} displayed statements with a reference path to A8 are dimmed. The remaining ${vis.length - sc} have no such path.`;
   panel.innerHTML = "";
   if (selected && by[selected]) {
     const r = by[selected];

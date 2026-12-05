@@ -1,5 +1,7 @@
 # PLAN — removing the hypothesis U_GJS from Theorem 12.2 (round R2b, editor)
 
+**Update of 5 December 2026.** The revised Part I derives the uniform sharp-time Hamiltonian moment from the cutoff gap (Theorem 10.7). All five clauses of the main theorem now use temporal clustering for two single-time groups. Propositions 10.8 and 10.10 prove exponential local convergence, including the full gap exponent. Theorems D.5–D.7 deal separately with general spacetime cutoffs and the transverse interaction covariance. The phase descriptions below record the October plan. [Current proof and verification record](../part_i/README.md)
+
 Corrected after R3b (30 October 2026): items N1, N2 and n1–n14 of `r3-verifier-report.md`, section R3b, are applied.
 
 **Where the execution is recorded (pointer added on 11 November 2026; the plan below is unchanged since 30 October 2026).** Phases 0′ and 0: `part_i/README.md`, "Re-sourcing of A8(vi) and documentation repairs (2026-10-31)". Phases A and B: `ugjs/comparison.tex` and `ugjs/council/README.md`. Checkpoint 2, answered by the author on 7 November 2026, and the integration: `part_i/README.md`, "Integration of Appendix D (2026-11-07)". Phase C is not decided. What a later audit found: `part_i/README.md`, "Status review (2026-11-09 to 2026-11-11)".

@@ -14,15 +14,9 @@ in earlier rounds' repairs — is published alongside the result rather than dis
 That is the experiment: the record of how the proof was arrived at is part of what is
 being released.
 
-**Human verification of the output is ongoing.** Nothing here has been refereed, and the
-author's own line-by-line check of the machine-assisted material is still in progress:
-open audit item C5 (a second human reader for the GJS page images, see below) is
-unclosed. Theorem 12.2 is proved from printed statements only, with one GJS theorem imported: Theorem 1.1.7, which is also used for sharp-time observables across strips transverse to the time-zero line, a case its printed statement covers and its printed proof does not reach (listed separately as A8(iv)-T). The uniform local moment is a theorem of the record (Appendix D). The human page readings of audit item C5 (items 1–4 and 10–12, with item 9(c)) are open. Since the version of 11 November 2026, published on 21 November, the free-field layer of the record (its momentum field and free Hamiltonian, and the action of translations, parity and dilations) is defined and proved in Appendix E; an audit of 9 November had found it used without being stated (see Status). Read every
-statement in this repository as a claim under active verification, not as a settled
-result, and check anything you intend to rely on against the cited sources yourself.
-Direction, mathematical judgement and final responsibility are the author's.
+**The 5 December 2026 revision awaits independent human review.** It proves an exponential bound on the local cutoff error and shows that the limiting vacuum is pure, with a simple ground vector separated from its excitations by a positive energy gap. The proof uses the temporal case of the Glimm–Jaffe–Spencer clustering estimate. It obtains uniform moments of the local interaction by comparing Hamiltonians on successively larger intervals. The author retains responsibility for the manuscript. The second human reading of the GJS quotations remains open. [Part I manuscript](part_i/main.pdf) · [Source readings](docs/imports.md) · [C5 checklist](part_i/C5_reading_record.md)
 
-## Status: the main theorem is an implication from printed imports. Please read this first.
+## Status and revision history
 
 **The free-field layer: found on 9 November 2026, repaired on 11 November, published on 21 November.** A fresh audit on
 9 November (round V4f, `ugjs/council/v4f-free-field-report.md`) found that `part_i/main.tex`
@@ -111,64 +105,28 @@ Propositions 12.1 and E.5, Lemmas 9.1 and 9.3, Assumptions A1, A5 and A8, Remark
 and the attribution sentences inside Theorems 12.2 and D.4). Gate record: `part_i/README.md`,
 "Audit and corrections (2026-11-23)".
 
-**Part I** (`part_i/main.tex`, 127 pp, document of record) proves Theorem 12.2. In the
-Glimm–Jaffe–Spencer weak-coupling region 0 ≤ λ/m₀² < ε_P, the full net (ω_g) of cutoff
-ground states, with no subnets and no space averaging, converges in norm on every local
-algebra A(O),
+**Part I.** In the weak-coupling region 0 ≤ λ/m₀² < ε_P, the entire family of smooth spatial cutoffs converges to the same vacuum in norm on each local algebra. If the cutoff equals one up to distance d around a bounded observation interval O, its local state error satisfies
 
-    lim_{g∈G} ‖(ω_g − ω_∞)|_{A(O)}‖ = 0,
+```latex
+\bigl\|(\omega_g-\omega_\infty)|_{\mathfrak A(O)}\bigr\|
+\le \frac{24M}{m_1(1-e^{-m_1})}\,e^{-m_1 d}.
+```
 
-with a super-polynomial rate in dist(O, {g < 1}), given by an explicit formula in constants
-that are not evaluated: those of the imported GJS Theorem 1.1.7, which the source prints only
-as existing or as thresholds, and the stability constant S₂ (Definition N.14), finite by
-Theorem C.5; Appendix A also names V_*, which the record bounds explicitly, and the filter of
-Lemma 9.1. The limit is locally normal, translation invariant, ℤ₂ invariant for even P,
-and a ground state of the Glimm–Jaffe dynamics (A, α) in the spectral sense.
+Here m₁ is the common lower bound on excitation energies and M bounds the interaction on any interval of length two applied to the cutoff ground vector. The estimate holds uniformly over bounded local measurements of norm at most one. The limit is locally normal, translation invariant, invariant under field sign for even P, and a ground state for the cutoff-free dynamics. The state is pure. In its vacuum representation the time-translation generator has a simple zero-energy eigenvalue with the same gap lower bound. [Theorem 12.2](part_i/main.pdf) · [Constants](docs/notation.md)
 
-The proof is an implication from the imports A1–A8 enumerated in §2. **It is not a proof
-of those imports.** Theorem 12.2 is proved from printed statements only, with one GJS theorem imported: Theorem 1.1.7, which is also used for sharp-time observables across strips transverse to the time-zero line, a case its printed statement covers and its printed proof does not reach (listed separately as A8(iv)-T). The uniform local moment is a theorem of the record (Appendix D). The human page readings of audit item C5 (items 1–4 and 10–12, with item 9(c))
-are open.
+At fixed cutoff, slab smoothing and the temporal clustering estimate of GJS Theorem 1.1.7 give the common excitation gap. The gap and finite propagation then suppress changes in bounded local observables when a distant shell of interaction is added. Finite-volume moment bounds and truncation allow the same comparison to yield uniform moments of the sharp-time interaction. Theorem 12.2 uses the temporal clustering input for all five conclusions.
 
-- **The moment input.** From 16 August to 30 October 2026 the cutoff-uniform
-  Glimm–Jaffe–Spencer moment estimate U_GJS, A8(vi), was a named hypothesis of Theorem
-  12.2; on 31 October 2026 it was read off one printed theorem, GJS Theorem 1.1.11 (a
-  re-sourcing, not a proof). On 7 November 2026 it was retired: Appendix D, written by a
-  council of agents and audited in four rounds (`ugjs/`), derives the moment bounds of §§5
-  and 7 from GJS Theorem 1.1.7 by comparing a cutoff with its restriction to a box of the
-  source's lattice squares, using the normalization, ultraviolet and stability results of
-  Appendix C. The uniform gap rests on the parallel case of Theorem 1.1.7 alone; the
-  uniform local moment uses the transverse case A8(iv)-T as well. The manuscript still does
-  not re-derive the cluster expansion behind Theorem 1.1.7, and it does not prove A8(iv)-T
-  (Phase C of `ugjs/PLAN.md`, optional, not scheduled).
-- **Repairs of the same date.** Appendix C's analytic lemmas rested on three inputs that
-  were neither proved nor imported (found by the independent audit V3); §6 counted spatial
-  cells shifted by half a unit against the source's squares, which made two displayed norm
-  bounds false as stated (no theorem affected); and the interaction V(h) was written as a
-  formal integral with no construction of its Wick powers. All three are repaired; the
-  corrections history is in the manuscript's Appendix B.
+Appendix D also treats cutoffs that vary in space and time. Theorem D.5 and Corollary D.6 use time-integrated fields to obtain a uniform sharp-time second moment and a weaker exponential estimate for the particular interaction covariance used in D.4. Theorem D.7 gives an independent proof of the moment by clearing and restoring the interaction in a disk. It needs single-time groups at all compact spacetime cutoffs and at a nearby weak coupling. The original D.4 constant M_B and the source issue for general transverse sharp-time monomials are separate. [Imports and remaining source questions](docs/imports.md)
 
 **Open audit item C5.** No second human reader has yet checked the GJS page images
 against the transcriptions in §2. The itemized checklist is
-`part_i/C5_reading_record.md`; all thirteen verdict fields are still blank. C5 covers the
-GJS pages only: the transcriptions from the other sources of A1–A7 and Appendix E (Simon's
-book and the Glimm–Jaffe papers among them) have no human checklist, and on record only
-agents have compared them with the page images (`part_i/README.md`). Since
-7 November 2026 items 1–4 carry the imports of A8, and items 10–11 with items 9(c) and 12(a),(c)
-carry the readings of A8's Scope paragraph, points (b)–(d) (among them the identification of
-the source's monomials with the objects Appendix D constructs, and of its V(h) with the
-interaction constructed in Assumption A3), and the item A8(iv)-T; the other items are
-corroboration. Theorem D.3, behind the uniform gap, names items
-1–4 and 10 as open beside its status.
+`part_i/C5_reading_record.md`; all thirteen verdict fields are still blank. The checklist covers the transcriptions from the GJS paper. The normalization of the equal-time field and the identification of the interacting Wick powers are among the source readings documented in §2.4 and Appendix E. [Reading record](part_i/C5_reading_record.md)
 
-**Part II** is open at gate (II.11). Its preparatory scoping pass is
-`part_ii/gate_II11_scoping.tex`, and phases V0–V4 are recorded in `strategy.md`. Nothing
-in Part I depends on Part II.
+**Part II** studies a separate limit in lattice resolution. The preparatory scoping note records the original gate (II.11). The V4 assembly states an identified fixed-coarse result under its hypotheses. The Part I proof is independent of this limit. [Part II record](part_ii/README.md) · [V4 assembly](part_ii/v4_assembly.tex)
 
-The manuscript states its own negative scope in the abstract: no uniqueness of ω_∞ among
-all locally normal ground states, no sharp exponential rate, and no claim outside the
-weak-coupling region.
+The optimal decay exponent, uniqueness among all locally normal ground states, and extension of the main result beyond weak coupling remain open. For an even interaction satisfying the two-phase classification and order-parameter assumptions B3 and B4, Corollary 13.4 proves that the cutoff gaps tend to zero along an increasing sequence whose plateaux exhaust the line.
 
-## The proof in five pictures
+## Five illustrations of the proof
 
 Each figure has an interactive version on the documentation site (see Documentation below);
 the pictures in this file carry no links. One of them, the rate figure, has its
@@ -186,38 +144,16 @@ evidence.
   <img alt="Dependency graph of Part I: assumptions A1-A8 above, the spine of results below, with every statement whose proof chain reaches A8, the GJS package, shaded." src="docs/figures/imports-dag.svg">
 </picture>
 
-Generated from `part_i/main.tex`: the nodes are the spine of Part I, the edges are its
-own `\ref` graph, and the shading is computed, not asserted. A statement is shaded
-exactly when its proof chain reaches A8, the GJS package; every item of A8 is a printed
-statement (since 7 November 2026 the one GJS theorem a proof uses is Theorem 1.1.7, and item
-(vi), U_GJS, is retired), so the shading records dependence on the GJS imports, not a
-conditional status. Thirty-four of the seventy-two numbered statements are shaded, the three
-Source Facts printed inside A8, Lemma 7.4, Remark C.6, Lemma D.2 and Theorems D.3–D.4 among
-them; Assumptions A1 and A3 are shaded since 7 November 2026 because their Scope paragraphs
-cite Assumption A8, Scope (d), and the index counts an assumption's own references as its
-uses — an effect of the mechanical index; the [result
-inventory](docs/results.md) lists which. The flag is `\ref`-reachability, a mechanical
-index of the reference graph: it counts forward references and misses a dependence
-stated in prose only (the standing hypothesis (G_γ) of §§8–10, which Theorem 7.8
-supplies), so it is not a verdict on any single proof. The exact inverse-energy filter is
-not among them, which is as it should be — it is operator theory and Fourier analysis.
+The figure links statements through references in the manuscript. Shading indicates that the reference chain reaches A8. A chain can include the proof of an alternative estimate or a historical remark. The temporal clustering input suffices for the main proof. [Result inventory](docs/results.md) · [Imports](docs/imports.md)
 
-### Where the rate comes from, and what survives
+### The exponential and fixed-filter estimates
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/rate-dark.svg">
-  <img alt="Two panels. Left: the filter kernel |W_gamma(t)| on log-log axes with its envelope, which is shallower than t^-2 early and steeper than t^-6 late. Right: the exponential and filter-tail summands of the rate function Psi_gamma(d), with the trivial bound 2 dashed." src="docs/figures/rate.svg">
+  <img alt="The fixed time kernel and its envelope alongside a comparison of the local state error bounds as the cutoff recedes." src="docs/figures/rate.svg">
 </picture>
 
-Left, the filter kernel and its envelope, computed: shallower than t⁻² early, steeper than
-t⁻⁶ late. What Lemma 9.1(i) proves is that the kernel has finite moments of every order, so
-its tail falls below every power. Right, Lemma 10.5: the two summands of
-the rate function. Both decay faster than every inverse power; the exponential summand
-decays faster, so the filter-tail summand sets the rate. The dashed line is the trivial
-bound ‖ω_g − ω_g′‖ ≤ 2: at γ = M = 1 the computed Ψ_γ stays above it on the whole range
-shown, so the content is the decay in d, not the size at any d. Both panels are computed
-for one admissible χ, which Lemma 9.1 leaves free; the shapes are the content, not the
-heights. Ψ_γ is an upper bound, never a measured decay of any state.
+The left panel shows the time kernel from Lemma 9.1 for one admissible choice of filter. The right panel includes the exponential bound at the common gap exponent γ. For a change at distance r, the proof chooses an average over times before a signal can reach the observation interval. Locality cancels this average in the real derivative of the state. The remaining error is bounded by a constant times exp(−γr). The fixed-filter bound Ψ_γ remains available and falls below every inverse power. [Rate formulas](docs/notation.md)
 
 ### The two regimes
 
@@ -242,7 +178,7 @@ where the geometry and the spectrum meet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/uniform-gap-dark.svg">
-  <img alt="The spectrum of H(g) for four cutoffs: an isolated point at 0 and a continuum from gamma on, with the same gamma in every row." src="docs/figures/uniform-gap.svg">
+  <img alt="Three cutoff ground states and the limiting vacuum have a simple point at zero. In each row the shaded region gives the allowed excitation energies, beginning at the common gap lower bound." src="docs/figures/uniform-gap.svg">
 </picture>
 
 Convergence is along the plateau order — the full net, no subnet, no space averaging —
@@ -253,9 +189,9 @@ below by one γ for the whole cutoff class.
 
 | document | | what it is |
 |---|---|---|
-| [`part_i/main.pdf`](part_i/main.pdf) | 127 pp | **the document of record.** Theorem 12.2 and its full proof from the imports, with Appendix D (the uniform local moment from the printed clustering theorem) and Appendix E (the free field on Q-space: momentum field, free Hamiltonian, translations, parity, dilations) |
-| [`part_ii/gate_II11_scoping.pdf`](part_ii/gate_II11_scoping.pdf) | 11 pp | the open Part II programme at gate (II.11) |
-| [`companion/companion.pdf`](companion/companion.pdf) | 20 pp | **a reader's companion:** what is proved, under what, and why; it explains the record and proves nothing new. It is the edition of 7 November 2026 and describes the record of that date (110 pp, commit f213cc8): statement numbers are unchanged since and its page numbers are those of that build. Only a dated notice of 23 November 2026 in the box on its first page mentions Appendix E and that the record of that date restricts Corollary 12.3, which the companion states without restriction, to P(ξ) = ξ⁴ and to cutoffs 0 ≤ g ≤ 1 of GJ3. The companion also repeats three sentences of the record of 7 November that the record of 23 November corrects: "(B1)–(B4) are all load-bearing" (§8.1; (B2) is not used), "no mathematical dependence in either direction" (§8.2; Part II re-uses an argument of Appendix C) and "not exponential" (§§6, 8.1; for λ > 0 only) |
+| [`part_i/main.pdf`](part_i/main.pdf) | 144 pp | Theorem 12.2 and its proofs, including the exponential rate, the limiting vacuum and the alternative spacetime estimates in Appendix D |
+| [`part_ii/gate_II11_scoping.pdf`](part_ii/gate_II11_scoping.pdf) | 11 pp | the original scoping of the fixed-coarse Part II limit, before the V4 assembly |
+| [`companion/companion.pdf`](companion/companion.pdf) | 20 pp | **a reader's companion:** what is proved, under what, and why; it explains the record and proves nothing new. It is the edition of 7 November 2026 and describes the record of that date (110 pp, commit f213cc8): its page and statement numbers refer to that build. Only a dated notice of 23 November 2026 in the box on its first page mentions Appendix E and that the record of that date restricts Corollary 12.3, which the companion states without restriction, to P(ξ) = ξ⁴ and to cutoffs 0 ≤ g ≤ 1 of GJ3. The companion also repeats three sentences of the record of 7 November that the record of 23 November corrects: "(B1)–(B4) are all load-bearing" (§8.1; (B2) is not used), "no mathematical dependence in either direction" (§8.2; Part II re-uses an argument of Appendix C) and "not exponential" (§§6, 8.1; for λ > 0 only) |
 | [`audit_2026/critical_proof_audit.pdf`](audit_2026/critical_proof_audit.pdf) | 10 pp | the independent audit, frozen against the v1 hash |
 | [`fresh_audit_2026_08_16/critical_audit_parts_i_ii.pdf`](fresh_audit_2026_08_16/critical_audit_parts_i_ii.pdf) | 11 pp | a second, independent audit of both parts |
 | [`fresh_audit_2026_08_16/lamport_reconstruction_parts_i_ii.pdf`](fresh_audit_2026_08_16/lamport_reconstruction_parts_i_ii.pdf) | 114 pp | the whole chain rebuilt in Lamport's hierarchical proof format |
@@ -271,7 +207,7 @@ are interactive: the five pictures above and three more.
 | | |
 |---|---|
 | [status](docs/status.md) | what is proved, what is conditional, what is open; the gate record |
-| [results](docs/results.md) | all 72 numbered statements with dependencies — generated, never hand-edited |
+| [results](docs/results.md) | numbered statements and cross-references, generated from the manuscript |
 | [imports](docs/imports.md) | A1–A8, A8(iv)-T, and what U_GJS was |
 | [definitions](docs/definitions.md) · [notation](docs/notation.md) | the objects and the frozen symbol table |
 | [provenance](docs/provenance.md) | frozen sources, corrections history, the dossiers |
@@ -340,25 +276,20 @@ all references.
 cd part_i && pdflatex main.tex && pdflatex main.tex && pdflatex main.tex
 ```
 
-A clean build is 127 pages with zero errors, zero overfull boxes and zero undefined references.
+Build details for the current revision, including the PDF digest and LaTeX environment, are recorded in [the Part I build record](part_i/README.md).
 
 The three citation dossiers (`audit_2026/`, `fresh_audit_2026_08_16/`, `part_ii/`) build
 the same way, from their own directory. Without the page-image corpus each image is
 replaced by a framed placeholder naming the missing file, and the build still completes
 with zero errors.
 
-The printed date is pinned in the preamble to the last change of the mathematics or of an
-import's status, so it does
-not drift between builds. The PDF bytes would otherwise still carry pdftex's own build
-timestamp, so the committed `part_i/main.pdf` is built with that timestamp pinned too:
+The printed date and the build timestamp are pinned to the revision. For example, the 23 November 2026 build used
 
 ```sh
 SOURCE_DATE_EPOCH=1795392000 FORCE_SOURCE_DATE=1 pdflatex main.tex   # x3
 ```
 
-Three passes of this command reproduce the committed PDF byte for byte under pdfTeX
-1.40.29 (TeX Live 2026). The epoch belongs to the printed date (1795392000 is 23 November
-2026, 00:00 UTC); the comment above `\date` in `part_i/main.tex` names the current one.
+That November PDF was built with pdfTeX 1.40.29 (TeX Live 2026). The current epoch and engine are identified in the [Part I build record](part_i/README.md).
 
 The reader's companion builds from its own folder with pdfTeX plus TikZ and pgfplots
 (its figures are drawn, never rasterised); `make_bib.py` first copies the bibliography
