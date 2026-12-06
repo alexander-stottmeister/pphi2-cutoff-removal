@@ -1,0 +1,1524 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathfrak A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\localchaos}[1]{\mathcal W_{\le #1}}
+\newcommand{\disp}{\mathsf e_m}
+\newcommand{\cut}{\mathcal C}
+\newcommand{\plateaus}{\mathcal G}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sech}{\operatorname{sech}}
+
+\hypersetup{
+  pdftitle={Exponential local convergence of the P(phi)2 vacuum at weak coupling},
+  pdfauthor={Alexander Stottmeister},
+  pdfsubject={Constructive quantum field theory},
+  pdfkeywords={spatial cutoff, local algebra, vacuum state, spectral gap, Euclidean clustering}
+}
+\title[Exponential local convergence in $P(\varphi)_2$]{Exponential local convergence\\ of the $P(\varphi)_2$ vacuum at weak coupling}
+\author{Alexander Stottmeister}
+\address{Institut f\"ur Theoretische Physik, Leibniz Universit\"at Hannover,
+Appelstra\ss e 2, 30167 Hannover, Germany}
+\subjclass[2020]{Primary 81T08. Secondary 81T05}
+\keywords{Constructive quantum field theory, spatial cutoff, vacuum state,
+local algebra, spectral gap, Euclidean clustering}
+\date{}
+
+\begin{document}
+\begin{abstract}
+For a semibounded polynomial interaction in two spacetime dimensions
+at weak coupling, we prove that the ground states of the spatially
+cutoff Hamiltonians converge in norm on each local algebra of canonical
+observables. If the cutoff equals one up to distance $d$ from the
+observation interval, the error is at most $C e^{-\gamma d}$, where
+$\gamma$ is the common lower bound on the energy gaps obtained from
+temporal Euclidean clustering. The constant is independent of the
+observation interval and of the shape of the cutoff. The limiting
+state is pure and locally normal, and its vacuum representation retains
+the gap. The proof combines a local response formula with bounds for all
+finite moments of the time-zero interaction. For cutoffs varying in
+space and time we also estimate time-smearing errors and mixed correlations of sharp-time and
+spacetime Wick polynomials. A local comparison of Gaussian and
+interacting polynomial norms uses temporal clustering at a slightly
+larger coupling.
+\end{abstract}
+\maketitle
+
+\section{Spatial cutoff removal}\label{sec:intro}
+
+A spatial cutoff for $P(\varphi)_2$ gives a Hamiltonian and a vacuum
+vector in the free-field representation. The local algebras give a common
+setting for comparing the corresponding states as the cutoff is removed.
+Glimm and Jaffe
+constructed a locally normal physical vacuum for the quartic theory by
+taking a weak-star accumulation point of spatial averages of cutoff
+states and proved local norm precompactness of these averages
+\cite[Thms.~2.1--2.3]{GJ3}. Glimm, Jaffe and Spencer constructed the
+weakly coupled Wightman theory and studied its particle spectrum by a
+Euclidean cluster expansion. They also estimated the change in expectations
+of products of spacetime-smeared fields under a change of Euclidean
+cutoff \cite[(1.1.11)--(1.1.12), pp.~594--595]{GJS}.
+In that setting Newman obtained small-coupling $L^1$ convergence of local
+densities for a suitable family of cutoffs \cite{Newman}. Guerra, Rosen
+and Simon discuss this result in connection with their local convergence
+problems \cite[pp.~125--128]{GRS75}.
+
+Here the quantities compared are the ground-state expectations of every
+bounded local observable, including observables involving the conjugate
+momentum. The observation interval is fixed while the interaction outside
+a surrounding interval can change arbitrarily. We estimate the norm of
+the difference of the two states in terms of the width of this surrounding
+region. This gives a limit for the full family of spatial cutoffs and a
+rate measured in the same units as the energy gap.
+
+\subsection{The fields and the local algebras}
+Fix $m>0$. On the Euclidean plane $z=(t,x)$ let $\Phi$ be the
+centered Gaussian field with law $\mu$ and covariance
+$G=(-\Delta+m^2)^{-1}$. We also denote its translation-invariant
+kernel by $G(z)$. The heat-kernel representation gives
+\begin{equation}\label{eq:kernel}
+ G(z)=\frac{1}{4\pi}\int_0^\infty
+  e^{-m^2u-|z|^2/(4u)}\,\frac{du}{u}.
+\end{equation}
+It is positive and decreasing in the radius. Splitting the integral
+at $|z|^2$ and $1$ shows that $G(z)\le c_m(1+|\log|z||)$ for
+$0<|z|\le1$. Differentiating and dropping $e^{-m^2u}$ gives
+$|\nabla G(z)|\le (2\pi|z|)^{-1}$ for $z\ne0$.
+Set $\disp=(-\partial_x^2+m^2)^{1/2}$.
+Fourier inversion in the time variable gives the spatial operator
+$G(t,\cdot)=e^{-|t|\disp}(2\disp)^{-1}$.
+The time-zero field $\varphi$ thus has law $\nu$ with covariance
+$C=(2\disp)^{-1}$. Write $J_t$ for the isometric inclusion of
+$L^q(\nu)$ as functions of the time-$t$ slice in $L^q(\mu)$,
+$1\le q<\infty$.
+
+We use $\HH=L^2(\nu)$, with inner product linear in its second entry.
+In the symmetric Fock realization over $L^2(\R,dx)$, the free
+Hamiltonian $H_0=d\Gamma(\disp)$ acts by the sum of the
+one-particle energies on each particle sector. Write $a^*,a$ for
+creation and annihilation. For real $f,h\in C_c^\infty(\R)$, the
+time-zero field and momentum are
+\[
+ \varphi(f)=2^{-1/2}(a^*+a)(\disp^{-1/2}f),\qquad
+ \Pi(h)=i\,2^{-1/2}(a^*-a)(\disp^{1/2}h).
+\]
+Here the fields denote the self-adjoint closures from the finite-particle
+domain. The Gaussian realization identifies the Fock vacuum with $1$, the
+field with multiplication by the corresponding Gaussian variable, and
+$e^{-tH_0}$ with the second quantization of $e^{-t\disp}$
+\cite[Chs.~I--II]{Simon}. The joint law of two Euclidean slices at
+distance $t\ge0$ gives this same Markov semigroup, since the
+cross-covariance is $e^{-t\disp}C$ \cite[(II.7)--(II.10)]{GRS75}.
+For a nonempty bounded open interval $I$ let $\A(I)$ be the von
+Neumann algebra generated by $e^{i\varphi(f)}$ and $e^{i\Pi(h)}$
+with both test functions supported in $I$. The canonical commutation
+relations give $\A(I)\subset\A(J)'$ for disjoint intervals. Write
+$\A$ for the norm closure of the union of the $\A(I)$. For $d>0$
+put $I_d=\{x:\dist(x,I)<d\}$, and put $I_0=I$.
+
+\subsection{The interaction and its cutoffs}
+Let $P(y)=\sum_{j=0}^{2p}P_jy^j$ have real coefficients, with
+$p\ge1$ and $P_{2p}>0$, and let $\lambda\ge0$. Use Wick ordering
+relative to the corresponding free Gaussian law. For real bounded
+measurable kernels of compact essential support set
+\begin{equation}
+ V(f)=\lambda\int_{\R}f(x){:}P(\varphi(x)){:}\,dx,\qquad
+ U(w)=\lambda\int_{\R^2}w(z){:}P(\Phi(z)){:}\,dz .
+ \label{eq:actions}
+\end{equation}
+The Euclidean action has the normalization of \cite[(1.8), p.~589]{GJS}.
+Both random variables belong to finite sums of Gaussian chaoses.
+For instance one can mollify the field, Wick order with its mollified
+variance $v$ using the generating function $\exp(ty-t^2v/2)$,
+then integrate against the kernel. The scalar product of two $j$th
+Wick powers so obtained uses $j!$ times the $j$th power of their
+cross-covariance. The kernels $G$ and $C(x)=G(0,x)$ have at most
+a logarithmic singularity by \eqref{eq:kernel}.
+Translations are continuous locally in every
+finite $L^q$, and the smears are bounded with compact support.
+The scalar products are therefore Cauchy and independent of the
+mollifier. This gives \eqref{eq:actions} in $L^2$, and in every finite
+$L^q$ by Gaussian hypercontractivity. The same generating function
+for a mollified linear Fock field identifies its normally ordered
+powers with these Gaussian Wick polynomials
+\cite[Thms.~I.11, V.2]{Simon}\cite[Lem.~II.13 and (II.29)]{GRS75}. We also write $V(f)$ for its
+self-adjoint multiplication operator with maximal domain in $\HH$.
+
+Let $\cut$ be the class of compactly supported measurable spatial
+cutoffs $0\le g\le1$, identified up to null sets. The class
+$\plateaus\subset\cut$ consists of the smooth cutoffs whose open
+plateau $\operatorname{int}\{g=1\}$ is nonempty. Order them by
+inclusion of the open plateaus, denoted by $g\preccurlyeq g'$.
+A single smooth cutoff can equal one on any finite collection of compact
+intervals. This gives a directed preorder with an increasing cofinal
+sequence of cutoffs equal to one on $(-n,n)$. For a compact spacetime
+cutoff $0\le h\le1$, set $Z(h)=\int e^{-U(h)}d\mu$ and
+$d\mu_h=Z(h)^{-1}e^{-U(h)}d\mu$. Positivity and finiteness of the
+normalizing constant follow from \cref{lem:stability}. We use the same
+notation whenever $h\ge0$ is bounded with compact support. For
+$\|h\|_\infty>1$ one applies that lemma to the cutoff
+$h/\|h\|_\infty$ at coupling $\lambda\|h\|_\infty$.
+
+For $g\in\cut$, let $K_g$ be the self-adjoint closure of $H_0+V(g)$
+on $\mathcal D=\bigcap_{k\ge1}D(H_0^k)$. Each $g$ belongs to
+$L^1\cap L^{1+\delta}$ for every $\delta>0$. Essential self-adjointness on this common core follows from
+\cite[Thm.~V.12(a)]{Simon}. The operator is bounded below, and
+$E_g=\inf\spec K_g$ is a simple eigenvalue with a normalized, almost everywhere positive
+eigenvector $\Omega_g$ \cite[\S II.3, pp.~145--148]{GRS75}.
+Put $H_g=K_g-E_g$, $Q_g=1-|\Omega_g\rangle\langle\Omega_g|$,
+$\omega_g(A)=\langle\Omega_g,A\Omega_g\rangle$, and
+$\beta_t^g(A)=e^{itH_g}Ae^{-itH_g}$. Write $\tau_y$ for the spatial
+translation taking $I$ to $I+y$, and $\theta$ for simultaneous
+reflection of the signs of both canonical fields. On $\A(I)$ define
+$\alpha_t$ by using $\beta_t^g$ for any cutoff equal to one on
+$I_{|t|}$. Its independence of the choice and its group law are
+proved in \cref{prop:dynamics}. We call an invariant state a ground
+state when the time translations in its cyclic Gelfand--Naimark--Segal
+(GNS) representation are strongly continuous with nonnegative generator.
+
+\begin{theorem}\label{thm:main}
+For every $P$ as above there is $\varepsilon_P>0$ such that, if
+$0\le\lambda/m^2<\varepsilon_P$, there are $\gamma>0$, $C_{\rm vac}<\infty$
+and a state $\omega_\infty$ on $\A$ with the following properties.
+The full net $(\omega_g)_{g\in\plateaus}$ converges in norm on each
+$\A(I)$ to $\omega_\infty$. For any $g\in\cut$ equal to one
+almost everywhere on $I_d$, $d\ge0$,
+\begin{equation}\label{eq:mainrate}
+ \big\|(\omega_g-\omega_\infty)|_{\A(I)}\big\|\le C_{\rm vac} e^{-\gamma d}.
+\end{equation}
+Every $H_g$, $g\in\cut$, has spectrum in
+$\{0\}\cup[\gamma,\infty)$. For every $\ell>0$ and $q>0$,
+\[
+ \sup_{g,f}\int |V(f)|^q|\Omega_g|^2\,d\nu<\infty,
+\]
+where $g\in\cut$ and $f$ ranges over real $|f|\le1$ supported in
+any interval of length $\ell$.
+
+The state $\omega_\infty$ is locally normal, pure, invariant under
+spatial translations and a ground state for the infinite-volume dynamics $\alpha$. In its GNS representation the
+canonical time translations are strongly continuous, their generator
+$H_\infty$ has a simple eigenvalue at zero, and
+$\spec H_\infty\subset\{0\}\cup[\gamma,\infty)$.
+For even $P$, $\omega_\infty\circ\theta=\omega_\infty$.
+\end{theorem}
+
+The estimate compares the restrictions as bounded functionals on the
+entire local von Neumann algebra. In particular its constant is uniform
+over the local unit ball. Temporal Euclidean clustering first gives a common gap at each fixed
+spatial cutoff. The derivative of a vacuum expectation along a path of
+cutoffs involves the reduced inverse of the Hamiltonian. For a change
+localized at distance $r$, finite propagation lets us average this
+inverse over times in $[-r,r]$, gaining a factor $1/\cosh(\gamma r)$.
+Bounds on local moments then allow the response to be summed over the
+two sides of the observation interval. \Cref{thm:comparison} gives
+$C_{\rm vac}$ in terms of a single local second moment.
+
+\section{Temporal clustering and finite propagation}\label{sec:inputs}
+
+\subsection{The Euclidean clustering estimate}
+Use Euclidean coordinates in which the localization squares of
+Glimm--Jaffe--Spencer have side one and centers in $\mathbb Z^2$.
+The normalized Euclidean laws for $P$ coincide with those for the monic
+polynomial $(P-P(0))/P_{2p}$ at coupling $\lambda P_{2p}$, since the
+actions differ by the constant $\lambda P(0)\int h$. With this rescaling
+absorbed in the coupling threshold, the clustering theorem applies at a
+fixed sufficiently large bare
+mass $m_*$ and all sufficiently small $0<\lambda<\lambda_*$, with
+an upper bound on the individual Wick degrees chosen greater than $2p$
+\cite[pp.~593--594, Thm.~1.1.7 and (1.1.10), pp.~600, 629]{GJS}.
+It bounds the absolute connected expectation of two localized monomials
+by the product of their localization norms times $C e^{-\gamma_* r}$
+for a separating strip of width $r$. The exponent and prefactor are uniform over all compact spacetime
+cutoffs $0\le h\le1$. For a fixed number of factors of
+fixed degrees the localization norms in (1.1.7)--(1.1.9) of that paper
+are bounded by a constant times the $L^2$ norms of their localized
+kernels. In those norms each occupied square contributes
+$K^{2n}n!$, where $n$ counts the field powers in that square and
+$K$ is fixed. Their product is bounded in terms of the total degree.
+There is no bound on the number of factors in a monomial.
+
+Here is the consequence for the Hamiltonian. For any spatial cutoff $g$
+write $b_{T,g}=\mathbf1_{[-T,T]}\otimes g$. If $F$ is a real
+polynomial in finitely many linear fields smeared with real
+$C_c^\infty(\R)$ functions, then for all sufficiently large $t$
+and $T>t/2$,
+\begin{equation}\label{eq:temporal}
+ \left|\Cov_{\mu_{b_{T,g}}}(J_{-t/2}F,J_{t/2}F)\right|
+ \le C_F e^{-\gamma t}.
+\end{equation}
+Here and below covariance of real random variables is the expectation
+of their product minus the product of their expectations. At the reference mass
+$m_*$, split each spatial smearing at the finitely many lattice columns
+it meets. Every term of either polynomial is then a product of linear
+factors in a single time row. Two such groups at times $\pm t/2$
+are separated by a horizontal strip of width at least $t-2$. The
+kernel of each term is a tensor product, with $L^2$ norm independent
+of these times. Summing the finitely many clustering bounds proves
+\eqref{eq:temporal} with $\gamma=\gamma_*$.
+Terms constant on either side have zero covariance.
+
+For an arbitrary mass $m>0$, put $s=m/m_*$. Change variables
+$z'=sz$ in the covariance and the action. The heat kernel gives
+$G_m(z)=G_{m_*}(sz)$. Thus $\Phi_m(z)$ has the law of
+$\Phi_{m_*}(sz)$ as a distribution, and transporting the mollifiers in
+the Wick limits preserves all powers. The new cutoff is $h(z'/s)$,
+the coupling is $\lambda/s^2$, and time separations are multiplied
+by $s$. A spatial test function becomes $s^{-1}f(\cdot/s)$.
+Consequently $\varepsilon_P=\lambda_*/m_*^2$ is admissible and
+\eqref{eq:temporal} holds with $\gamma=s\gamma_*$, where $\gamma_*$
+is taken at the rescaled coupling. At $\lambda=0$ the spectrum on
+the nonvacuum free sectors starts at $m$. The free two-slice
+semigroup gives \eqref{eq:temporal} with $\gamma=m$.
+
+\subsection{Local dynamics}
+If $f$ has compact essential support $B$ inside an interval $J$,
+each sufficiently fine spatial mollification in \eqref{eq:actions} is
+measurable with respect to the linear fields in $J$. Indeed the
+mollified field on $B$ is obtained from tests supported in $J$,
+and integration is a limit of measurable simple functions.
+An almost surely converging subsequence of the free $L^2$ approximants
+shows that every spectral projection of $V(f)$ lies in $\A(J)$.
+If $B$ is at positive distance from $J$, its pieces to the left
+and right of $J$ have disjoint interval neighborhoods from $J$.
+The corresponding multiplication operators strongly commute, and locality
+of the canonical algebras places all spectral projections of their
+sum in $\A(J)'$.
+
+\begin{proposition}\label{prop:dynamics}
+For $A\in\A(I)$, $\beta_t^g(A)\in\A(I_{|t|})$. Two cutoffs agreeing
+almost everywhere on $I_{|t|}$ give the same evolved observable. In
+particular, choosing $g=1$ there defines an automorphism group
+$\alpha_t$ of $\A$. Spatial translation by $y$ intertwines the
+systems with cutoffs $g$ and $g(\cdot-y)$. For even $P$, field
+reflection preserves each cutoff system and its vacuum state.
+\end{proposition}
+
+\begin{proof}
+The potential group preserves $\A(I)$. For a Weyl generator with
+test support compact in $I$, take a smooth $\chi$ supported in $I$
+and equal to one in a neighborhood of that support. The multiplication
+unitaries from $V(\chi g)$ and $V((1-\chi)g)$ commute. The first
+belongs to $\A(I)$ and the second commutes with the generator by the
+preceding locality observation. Conjugation by $e^{itV(g)}$ therefore
+maps the generators into $\A(I)$, hence the entire von Neumann algebra
+by normality. The evolved free Weyl test data solve the Klein--Gordon
+Cauchy problem \cite[(3.4), p.~1948]{GJ1}. For a real solution $u$ its
+energy density $e=(|\partial_tu|^2+|\partial_xu|^2+m^2|u|^2)/2$ satisfies
+$\partial_t e=\partial_x(\partial_tu\,\partial_xu)$ and
+$|\partial_tu\,\partial_xu|\le e$. The energy on either exterior
+half-line moving outwards at speed one is therefore nonincreasing for
+positive time. It vanishes initially for data supported in $I$.
+Reversing time proves the same support bound for negative time.
+
+The symmetric sum on $D(H_0)\cap D(V(g))$ contains its essentially
+self-adjoint restriction to $\mathcal D$, so its closure is $K_g$.
+For $t\ne0$ apply the unitary product formula
+\cite[Thm.~VIII.31, p.~297]{RS1}.
+Put $u=t/n$ and $\delta=|u|$. Conjugation by
+$(e^{iuH_0} e^{iuV(g)})^k$ places $A$ in $\A(I_{k\delta})$.
+If $g=g'$ on $I_{|t|}$, then for $k<n$ the essential support of
+$g-g'$ is at distance at least $(n-k)\delta$ from $I_{k\delta}$
+when that support is nonempty. The factor $e^{iuV(g-g')}$ commutes
+with the $k$th observable. Thus the product conjugations for the two
+cutoffs agree by induction. The unitaries and their adjoints converge
+strongly, and $\A(I_{|t|})$ is strongly closed. This proves both
+assertions for $t\ne0$, and the time-zero assertions are identities.
+For compositions, one cutoff equal to one on $I_{|t|+|v|}$
+implements both successive evolutions and the evolution at $t+v$.
+Consistency under interval inclusion and isometry extend the group
+to $\A$.
+
+The free spatial translation on the one-particle space acts by
+$f\mapsto f(\cdot-y)$ and commutes with $\disp$. Its second
+quantization therefore translates both fields and the Wick interaction,
+by \eqref{eq:actions}. It intertwines the cutoff Hamiltonians on
+$\mathcal D$, hence also their ground projections. The same argument
+for second quantization of $-1$ implements $\theta$ and replaces
+$P(u)$ by $P(-u)$. Simplicity of the ground eigenvalue gives the
+state assertions.
+\end{proof}
+
+\section{Finite-volume estimates and the cutoff gap}\label{sec:slabs}
+
+\begin{lemma}\label{lem:stability}
+Fix $m>0$, $\lambda\ge0$ and a real polynomial $P$ of even degree
+$2p\ge2$ with positive leading coefficient. For every $1\le s<\infty$
+there is $c_s\ge0$ such that every measurable, compactly supported
+$0\le b\le1$ satisfies
+\begin{equation}\label{eq:square-stability}
+ \log\|e^{-U(b)}\|_{L^s(\mu)}\le (c_s-\lambda P(0))\int b,\qquad
+ \log\left\|\frac{d\mu_b}{d\mu}\right\|_{L^s(\mu)}\le c_s\int b .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $P_\circ=P-P(0)$. For $a\ge0$ let $e_L(a)$ be the ground energy
+per unit length for the polynomial $aP_\circ$ with spatial cutoff
+$\mathbf1_{[-L/2,L/2]}$. The limit $e_\infty(a)=\lim_{L\to\infty}e_L(a)$
+is finite, and $-e_\infty(a)$ is the free-boundary pressure
+\cite[(III.15)]{GRS75}\cite[Thm.~VI.3(a)]{GRS75II}. The variational formula
+on the common core $\mathcal D$ expresses $e_L(a)$ as an infimum of affine
+functions of $a$. Consequently $-e_L$ and its pointwise limit are convex.
+The free vacuum has zero trial energy, so $e_\infty(a)\le0$, and
+$e_\infty(0)=0$.
+
+Apply the exponential estimate of Guerra, Rosen and Simon to
+$P_\circ$ with kernel $\lambda b\in L^1\cap L^{1+\delta}(\R^2)$
+for every $\delta>0$ \cite[Lem.~III.13, (III.16)]{GRS75}. Restoring
+the constant term gives
+\[
+ \log\|e^{-U(b)}\|_{L^s(\mu)}+\lambda P(0)\int b
+ \le -\frac1s\int_{\R^2}e_\infty(s\lambda b(z))\,dz
+ \le -\frac{e_\infty(s\lambda)}{s}\int b .
+\]
+The last inequality is the convexity bound on $[0,s\lambda]$.
+Wick ordering gives $\int U(b)\,d\mu=\lambda P(0)\int b$, so Jensen's
+inequality gives $Z(b)\ge\exp(-\lambda P(0)\int b)$. This gives \eqref{eq:square-stability} with $c_s=-e_\infty(s\lambda)/s$.
+\end{proof}
+
+\begin{lemma}\label{lem:rough}
+Fix $m,\lambda,P$ as in Lemma~\ref{lem:stability} and a length $\ell>0$.
+For each spatial cutoff $g$, every real measurable $|f|\le1$
+supported in an interval of length $\ell$, and every integer $k\ge1$,
+\begin{equation}\label{eq:rough-moment}
+ \log\|\Omega_g\|_{L^4(\nu)}\le c\|g\|_1,\qquad
+ \|V(f)^k\Omega_g\|_{L^2(\nu)}\le c_{k,\ell}(1+\|g\|_1)^{kp} .
+\end{equation}
+If $g$ is supported in an interval of length $L$, then $\|g\|_1\le L$.
+Moreover $e^{-\tau H_g}:L^2(\nu)\to L^4(\nu)$ is bounded for
+$\tau=m^{-1}\log5$.
+\end{lemma}
+
+\begin{proof}
+For this $\tau$ put $b=\mathbf1_{[0,\tau]}\otimes g$, so that
+$\int b=\tau\|g\|_1$.
+For bounded endpoint functions $u,w$, Feynman--Kac--Nelson transfer
+\cite[Thm.~II.14]{GRS75}, H\"older on path space, and the free Markov
+semigroup $S_t=e^{-tH_0}$ give
+\begin{align*}
+ |\langle w,e^{-\tau K_g}u\rangle|
+ &\le \|e^{-U(b)}\|_{L^5(\mu)}
+       \langle |w|^{5/4},S_\tau |u|^{5/4}\rangle^{4/5}\\
+ &\le \|e^{-U(b)}\|_{L^5(\mu)}\|w\|_{L^{4/3}(\nu)}\|u\|_{L^2(\nu)} .
+\end{align*}
+Indeed $S_\tau$ contracts $L^{8/5}(\nu)$ into $L^{16}(\nu)$ since
+$(16-1)/(8/5-1)=25=e^{2m\tau}$ \cite[Thm.~I.17]{Simon}.
+Also $e^{-\tau E_g}\ge\langle1,e^{-\tau K_g}1\rangle=Z(b)
+\ge e^{-\tau\lambda P(0)\int g}$.
+Duality and \eqref{eq:square-stability} therefore give
+$\|e^{-\tau H_g}\|_{2\to4}\le\exp(\tau c_5\|g\|_1)$.
+Applying this to $\Omega_g$ gives the first bound of \eqref{eq:rough-moment}.
+
+Writing $P(y)=\sum_j P_jy^j$ and $C(x)=G(0,x)$, Wick's isometry gives
+\[
+ \|V(f)\|_2^2\le \lambda^2\sum_{j=0}^{2p}P_j^2j!
+       \int_{[0,\ell]^2} C(x-y)^j\,dx\,dy =: B_\ell^2<\infty .
+\]
+The finiteness follows from the logarithmic bound on $G$. Set
+$\delta_g=(1+\tau c_5\|g\|_1)^{-1}$ and $1/r=1/2-\delta_g/4$.
+Interpolation of the normalized $L^2$ bound with the $L^4$ bound gives
+$\|\Omega_g\|_r\le e$. Gaussian hypercontractivity on time-zero space gives
+$\|V(f)\|_q\le B_\ell(q-1)^p$ for $q\ge2$
+\cite[Thms.~I.17, I.22]{Simon}. Consequently
+\[
+ \|V(f)^k\Omega_g\|_2\le \|\Omega_g\|_r\|V(f)\|_{4k/\delta_g}^{k}
+ \le eB_\ell^k(4k/\delta_g)^{kp},
+\]
+which also proves the asserted multiplication-domain membership.
+\end{proof}
+
+\begin{theorem}\label{thm:gap}
+If \eqref{eq:temporal} holds with exponent $\gamma>0$ for every test
+polynomial and slab cutoff specified there, then every $g\in\cut$ satisfies $\ker H_g=\C\Omega_g$ and
+$\spec H_g\subset\{0\}\cup[\gamma,\infty)$.
+\end{theorem}
+
+\begin{proof}
+Fix $g$ and put $\psi_a=e^{-aH_g}1$. Spectral convergence and simplicity
+of the positive cutoff ground vector give $\psi_a\to c_g\Omega_g$ in
+$L^2(\nu)$, where $c_g=\langle\Omega_g,1\rangle>0$. For $a\ge\tau$,
+apply Lemma~\ref{lem:rough} to
+$e^{-\tau H_g}(\psi_{a-\tau}-c_g\Omega_g)$ to obtain convergence in
+$L^4(\nu)$ as well. If $F$ is a real polynomial in compactly supported,
+smoothly smeared fields at time zero, then $F\in L^4(\nu)$, and
+$F\psi_a\to c_gF\Omega_g$ in $L^2(\nu)$.
+
+Let $b_{T,g}=\mathbf1_{[-T,T]}\otimes g$ and let $F(s)$ denote the same
+polynomial on the time-$s$ slice. For fixed $t>0$, put $a=T-t/2$ and
+take $a\ge\tau$. The Feynman--Kac--Nelson formula with insertions
+\cite[Thm.~II.16]{GRS75} gives
+\begin{align*}
+ \int F(-t/2)F(t/2)\,d\mu_{b_{T,g}}
+ &=\frac{\langle F\psi_a,e^{-tH_g}F\psi_a\rangle}{\|\psi_T\|_2^2},\\
+ \int F(s)\,d\mu_{b_{T,g}}
+ &=\frac{\langle\psi_{T-s},F\psi_{T+s}\rangle}{\|\psi_T\|_2^2}
+ \qquad(s=\pm t/2).
+\end{align*}
+Here the spatial cutoff belongs to $L^1\cap L^{1+\epsilon}$ for every
+$\epsilon>0$, the endpoint vectors are $1$, and the insertions are
+polynomially bounded functions of finitely many test fields, as required
+in that formula. The common energy shifts cancel.
+
+Taking $T\to\infty$ first and using \eqref{eq:temporal} at the two slices
+gives, for $\zeta=Q_gF\Omega_g$ and all sufficiently large $t$,
+\[
+ 0\le\langle\zeta,e^{-tH_g}\zeta\rangle\le C_F e^{-\gamma t}.
+\]
+The complex span of $F\Omega_g$ is dense in $L^2(\nu)$. To see this, for
+every real $f\in C_c^\infty(\R)$ approximate $e^{i\varphi(f)}$
+by its Taylor polynomials. Multiplication by $\Omega_g$ gives convergence
+in $L^2(\nu)$ since $e^{|\varphi(f)|}\in L^4(\nu)$ and
+$\Omega_g\in L^4(\nu)$. A vector $v$ orthogonal to the span thus gives
+a finite complex measure $\overline v\Omega_g\,d\nu$ with zero Fourier
+transform on every finite family of compactly smeared fields. Uniqueness
+of finite-dimensional Fourier transforms and generation of the time-zero
+field sigma-algebra by these cylinders imply that the measure vanishes.
+Since $\Omega_g>0$ almost everywhere, $v=0$.
+
+For $0\le E<\gamma$ the spectral theorem bounds
+$e^{-Et}\|\mathbf1_{[0,E]}(H_g)\zeta\|^2$ by
+$\langle\zeta,e^{-tH_g}\zeta\rangle$. Letting $t\to\infty$ shows that
+this spectral projection vanishes on the dense span of the centered
+vectors in $\Omega_g^\perp$. Increasing $E$ to $\gamma$ proves the
+spectral inclusion.
+\end{proof}
+
+\section{The response to a local change of interaction}\label{sec:response}
+
+For a spatial cutoff $g$ with gap at least $\gamma>0$, write $R_g$ for
+$H_g^{-1}$ on $Q_g\HH$, extended by zero on $\C\Omega_g$.
+In particular $\|R_g\|\le\gamma^{-1}$.
+
+\begin{proposition}\label{prop:path}
+Let $g,g'$ be measurable compactly supported spatial cutoffs with values
+in $[0,1]$. Put $v=g'-g$ and $g_s=g+sv$. Suppose $H_{g_s}$ has a simple
+ground eigenvalue and gap at least $\gamma>0$ for $0\le s\le1$.
+The normalized positive ground vector $\Omega_{g_s}$ and the energy
+$E_{g_s}$ are continuously differentiable in $s$, with one-sided
+derivatives at the endpoints. For any bounded self-adjoint $A$,
+\begin{equation}\label{eq:path-differential}
+ \frac{d}{ds}\omega_{g_s}(A)
+   =-2\operatorname{Re}\langle Q_{g_s}V(v)\Omega_{g_s},
+                           R_{g_s} A\Omega_{g_s}\rangle .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $T>0$ and write $S_T=e^{-TH_0}$. Set $c=e^{-mT}$,
+$u=1+c$, $u'=1+c^{-1}$ and $b=2/u$. Free Gaussian hypercontractivity
+gives $\|S_T\|_{u\to u'}\le1$ since $(u'-1)/(u-1)=e^{2mT}$
+\cite[Theorem~I.17]{Simon}. The joint law of the two free slices then gives
+\[
+ \|(J_T\xi_T)(J_0\xi_0)\|_{L^b(\mu)}^b
+  =\int |\xi_0|^b S_T(|\xi_T|^b)\,d\nu
+  \le \|\xi_0\|_2^b\|\xi_T\|_2^b .
+\]
+Consequently a slab weight $W\in L^{b'}(\mu)$, where $1/b+1/b'=1$,
+induces a bounded operator on $L^2(\nu)$, of norm at most $\|W\|_{b'}$,
+by pairing $W$ with $\overline{J_T\xi_T}\,J_0\xi_0$. For the Boltzmann weight
+$W_s=e^{-U_s}$ of $g_s$ on $[0,T]$ this operator is $e^{-TK_{g_s}}$
+by the Feynman--Kac--Nelson formula. Here $U_s=U_0+sD$, with
+$D=U_1-U_0$ in every finite $L^a(\mu)$ by the finite Gaussian chaos
+estimate. The weights $W_0,W_1$ also belong to every finite $L^a(\mu)$
+by finite-volume stability. For $0\le s\le1$ one has
+$W_s=W_0^{1-s}W_1^s\le W_0+W_1$. Difference quotients of $W_s$
+are bounded in absolute value by $|D|(W_0+W_1)$, which belongs to
+$L^{b'}(\mu)$ by H\"older's inequality. Dominated convergence gives the
+continuous $L^{b'}$ derivative $-DW_s$, including the one-sided limits.
+The operator $e^{-TK_{g_s}}$ inherits this regularity in norm.
+
+Its top eigenvalue $e^{-TE_{g_s}}$ is its norm, and the rest of the
+spectrum lies in $[0,e^{-T\gamma}e^{-TE_{g_s}}]$. Near each $s$ a fixed
+circle isolates the top eigenvalue. The resolvent integral on that circle
+gives the same differentiability for its projection $1-Q_{g_s}$.
+Applying the projection to the constant function $1$ and normalizing
+gives $\Omega_{g_s}$, since $\langle\Omega_{g_s},1\rangle>0$.
+These are real unit vectors, so
+$\langle\Omega_{g_s},\partial_s\Omega_{g_s}\rangle=0$.
+The identity $e^{-TE_{g_s}}=\langle\Omega_{g_s},
+ e^{-TK_{g_s}}\Omega_{g_s}\rangle$ gives differentiability of the energy.
+
+On the common operator core $\mathcal D=\bigcap_{k\ge1}D(H_0^k)$ one has
+$K_{g_s}\xi=K_g\xi+sV(v)\xi$ by the cutoff Hamiltonian construction
+\cite[Theorem~V.12(a)]{Simon}. Indeed all the nonnegative cutoffs here
+belong to $L^1\cap L^2$ and the polynomial of the interaction is bounded
+below. Also $V(v)\Omega_{g_s}\in L^2(\nu)$ since both factors belong
+to $L^4(\nu)$ by Gaussian hypercontractivity and Lemma~\ref{lem:rough},
+respectively. Differentiating the eigenvalue equation tested against
+$\xi\in\mathcal D$ gives
+\[
+ \langle H_{g_s}\xi,\partial_s\Omega_{g_s}\rangle
+   =\langle\xi,((\partial_s E_{g_s})-V(v))\Omega_{g_s}\rangle .
+\]
+Since $\mathcal D$ is a core, the adjoint domain criterion puts
+$\partial_s\Omega_{g_s}$ in $D(H_{g_s})$ with $H_{g_s}\partial_s\Omega_{g_s}$
+equal to the vector on the right. Projection onto the vacuum gives
+$\partial_s E_{g_s}=\langle\Omega_{g_s},V(v)\Omega_{g_s}\rangle$.
+Applying $R_{g_s}$ gives $\partial_s\Omega_{g_s}=-R_{g_s}V(v)\Omega_{g_s}$.
+Differentiation of the vector state proves \eqref{eq:path-differential}.
+\end{proof}
+
+\begin{lemma}\label{lem:response}
+Let $H_g$ have gap at least $\gamma>0$ and let $A=A^*\in\A(I)$.
+Suppose that $X$ is self-adjoint, $\Omega_g\in D(X)$, and its spectral
+projections commute with $\A(J)$ whenever $J$ is at positive distance
+from a fixed nonempty compact set $B$. With $r=\dist(I,B)$,
+\begin{equation}\label{eq:cell-response}
+ \big|\operatorname{Re}\langle Q_gX\Omega_g,R_gA\Omega_g\rangle\big|
+ \le\frac{\|Q_g X\Omega_g\|\,\|Q_g A\Omega_g\|}{\gamma\cosh(\gamma r)} .
+\end{equation}
+For $a>0$, the factor $\gamma^{-1}\|Q_gX\Omega_g\|$ on the right
+can also be replaced by
+$\sqrt{1+(a/\gamma)^2}\,\|(a-iH_g)^{-1}Q_gX\Omega_g\|$.
+The hypotheses apply to $X=V(f)$ for bounded real $f$ of compact
+essential support $B$. For $f=0$ almost everywhere the matrix element vanishes.
+\end{lemma}
+
+\begin{proof}
+Write $H=H_g$, $\xi=Q_gX\Omega_g$, $\eta=Q_g A\Omega_g$, and
+$F(t)=\langle \xi,e^{itH}\eta\rangle$. For $|t|<r$, finite propagation
+places $\beta_t^g(A)$ in $\A(I_{|t|})$. Since $\dist(I_{|t|},B)>0$,
+each bounded spectral truncation of $X$ commutes
+with $\beta_t^g(A)$. The product of these two self-adjoint operators has
+a real vacuum expectation. The truncated vectors converge to $X\Omega_g$
+in norm. Subtracting $\langle\Omega_g,X\Omega_g\rangle\,\omega_g(A)$, which is real, proves
+$F(t)\in\R$ for $|t|<r$.
+
+We construct a symmetric probability measure $\sigma_r$ on $[-r,r]$
+with
+\begin{equation}\label{eq:compact-multiplier}
+ \widehat\sigma_r(E)=\int e^{itE}\,d\sigma_r(t)
+  =\frac{\cos(r\sqrt{E^2-\gamma^2})}{\cosh(\gamma r)}
+  \qquad(E\ge\gamma).
+\end{equation}
+Put $\kappa_{r,0}=(\delta_{-r}+\delta_r)/2$,
+$L_r(dt)=\mathbf1_{[-r,r]}(t)\,dt/2$, and define positive measures by
+\[
+ \kappa_{r,n+1}=\int_0^r L_{r-u}*\kappa_{u,n}\,du .
+\]
+Integration against continuous functions defines these measures, which
+are weakly continuous in $r$ by induction. Convolution adds supports,
+and $L_{r-u}$ has mass $r-u$. It follows inductively that $\kappa_{r,n}$
+is symmetric, is supported on $[-r,r]$, and has mass $r^{2n}/(2n)!$.
+Thus $\sigma_r=(\cosh(\gamma r))^{-1}\sum_{n\ge0}\gamma^{2n}\kappa_{r,n}$
+is a probability measure. The series converges in total variation uniformly
+for $r$ in compact intervals. At $E\ge\gamma$ its unnormalized transform
+$h(r)=\cosh(\gamma r)\widehat\sigma_r(E)$ satisfies
+\[
+ h(r)=\cos(rE)+\gamma^2\int_0^r\frac{\sin((r-u)E)}{E}h(u)\,du .
+\]
+Two differentiations give $h''=(\gamma^2-E^2)h$, $h(0)=1$, $h'(0)=0$,
+which proves \eqref{eq:compact-multiplier}.
+
+For $E\ge\gamma$,
+\[
+ \frac{1-\widehat\sigma_r(E)}{E}
+   =-i\int_{[-r,r]}\!\int_0^t e^{iuE}\,du\,d\sigma_r(t).
+\]
+The spectral measure of $\xi,\eta$ is supported on $[\gamma,\infty)$ and
+has total variation at most $\|\xi\|\,\|\eta\|$. Since $|t|\le r$, Fubini's
+theorem replaces $e^{iuE}$ in this identity by $F(u)$ when taking the
+matrix element. Its integral from $0$ to $t$ is real, including when
+$|t|=r$, and is zero for $r=0$. Hence
+\[
+ \operatorname{Re}\langle\xi,R_g\eta\rangle
+ =\operatorname{Re}\langle\xi,\widehat\sigma_r(H)R_g\eta\rangle .
+\]
+The multiplier on the right has modulus at most
+$1/(\gamma\cosh(\gamma r))$ on the excited spectrum. This gives
+\eqref{eq:cell-response}. For the weighted estimate put
+$\zeta=(a-iH)^{-1}\xi$. Moving $a-iH$ off the first vector changes the multiplier
+to $(a+iE)\widehat\sigma_r(E)/E$, of modulus at most
+$\sqrt{1+(a/\gamma)^2}/\cosh(\gamma r)$ there.
+\end{proof}
+
+Fredenhagen obtained an equal-time cluster estimate for bounded
+operators \cite[p.~462]{Fredenhagen}. The continuation to imaginary time
+also controls the modulus of the reduced resolvent matrix element.
+
+\begin{proposition}\label{prop:complex-cluster}
+Let $H_g,X,B,I$ satisfy the hypotheses for \eqref{eq:cell-response},
+with $r=\dist(I,B)>0$. For any $A\in\A(I)$, put
+\[
+ \xi=Q_gX\Omega_g,\qquad
+ M=\|\xi\|\max\{\|Q_gA\Omega_g\|,\|Q_gA^*\Omega_g\|\}.
+\]
+For $\operatorname{Im}z>0$ the function
+$F(z)=\langle\xi,e^{izH_g}Q_gA\Omega_g\rangle$ extends analytically
+to $D_r=\C\setminus\{t\in\R:|t|\ge r\}$. On this domain,
+\begin{equation}\label{eq:slit-cluster}
+ |F(z)|\le M\exp\bigl(-\gamma\operatorname{Re}\sqrt{r^2-z^2}\bigr),
+\end{equation}
+where the square root is positive at zero. In particular, for $s\ge0$
+one has $|F(is)|\le M e^{-\gamma\sqrt{r^2+s^2}}$, and for $0\le c<1$
+\begin{equation}\label{eq:complex-response}
+ |\langle\xi,R_g A\Omega_g\rangle|
+ \le M\int_0^\infty e^{-\gamma\sqrt{r^2+s^2}}\,ds
+ \le \frac{M e^{-c\gamma r}}{\gamma\sqrt{1-c^2}} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In the lower half-plane use
+$F(z)=\langle Q_gA^*\Omega_g,e^{-izH_g}\xi\rangle$.
+The gap gives $|F(z)|\le M e^{-\gamma|\operatorname{Im}z|}$ in either
+half-plane, with continuous boundary values by the spectral theorem.
+For $|t|<r$ the two values are the centered vacuum correlations
+in the two orders of $X$ and $\beta_t^g(A)$. Bounded spectral truncations
+of $X$ commute with $\beta_t^g(A)$ and converge on $\Omega_g$. The values
+therefore agree, and Morera's theorem across this open interval gives
+analyticity on $D_r$.
+
+Put $q(z)=\sqrt{r^2-z^2}$. Its real part vanishes on both sides of
+the cuts. On $|z|=L>2r$ one has
+$q(z)=\mp iz(1+O(r^2/L^2))$ in the upper and lower half-planes,
+respectively. Thus $\operatorname{Re}q(z)\le
+|\operatorname{Im}z|+O(r^2/L)$ there. The maximum principle applied
+to $e^{\gamma q}F$ in $D_r\cap\{|z|<L\}$ gives the bound
+$M\exp(O(\gamma r^2/L))$. Letting $L\to\infty$ proves
+\eqref{eq:slit-cluster}. Spectral integration on the excited subspace
+gives $\langle\xi,R_g A\Omega_g\rangle=\int_0^\infty F(is)\,ds$.
+The inequality $\sqrt{r^2+s^2}\ge cr+s\sqrt{1-c^2}$ gives
+\eqref{eq:complex-response}.
+\end{proof}
+
+\section{Uniform moments and comparison of cutoff states}\label{sec:comparison}
+
+\begin{theorem}\label{thm:moments}
+Suppose $\ker H_g=\C\Omega_g$ and
+$\spec H_g\subset\{0\}\cup[\gamma,\infty)$ for every $g\in\cut$,
+with $\gamma>0$. For any $\ell>0$ and $q>0$,
+\[
+ \sup_{g\in\cut}\ \sup_f \int |V(f)|^q|\Omega_g|^2\,d\nu<\infty,
+\]
+where the second supremum is over real $|f|\le1$ supported in an
+interval of length $\ell$.
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the assertion for positive integers $q$, since the
+measures are probabilities. Suppose $f$ is supported on $[a,a+\ell]$.
+Put $X=V(f)$, $I=(a-1,a+\ell+1)$, and $b_n=g\mathbf1_{I_n}$ for
+integers $n\ge0$. The difference $b_{n+1}-b_n$ consists of two
+kernels of magnitude at most one, each supported in an interval of
+length one at distance $n$ from $I$. Each cutoff on their affine
+path has support in an interval of length at most $\ell+4+2n$.
+For a self-adjoint $A\in\A(I)$, apply \cref{prop:path} and sum
+\eqref{eq:cell-response} for the two kernels. By \cref{lem:rough} and
+$\sech u\le2e^{-u}$ for $u\ge0$, this gives
+\begin{equation}\label{eq:shell}
+ |(\omega_{b_{n+1}}-\omega_{b_n})(A)|
+ \le c_\ell(1+n)^p e^{-\gamma n}\|A\| .
+\end{equation}
+All constants here are independent of $a,g,f$.
+
+Use \eqref{eq:shell} on the positive operator
+$A_n=\min\{|X|^q,e^{\gamma n/2}\}$, whose spectral construction is
+local in $I$. At either endpoint of the path, replacing $A_n$
+by $|X|^q$ costs at most
+\[
+ e^{-\gamma n/2}\int |X|^{2q}|\Omega_{b_j}|^2\,d\nu
+ \le c_{\ell,q}(1+n)^{2qp}e^{-\gamma n/2},\qquad j=n,n+1,
+\]
+since the integral equals $\|X^q\Omega_{b_j}\|^2$, bounded by \cref{lem:rough}. Hence the successive changes of the
+$q$th absolute moment are bounded by a summable sequence independent
+of the outer cutoff. The initial interval has length $\ell+2$, so its
+moment is bounded by the same lemma. Finally $b_n=g$ for all sufficiently
+large $n$, since $g$ has compact essential support. Summation proves
+the assertion.
+\end{proof}
+
+\begin{theorem}\label{thm:comparison}
+Under the hypotheses of \cref{thm:moments}, fix $\ell>0$ and put
+$M_\ell=\sup_{g,f}\|V(f)\Omega_g\|$, with the same test class as
+in that theorem. If $g,g'\in\cut$ agree almost everywhere on $I_d$,
+then
+\begin{align}
+ \big\|(\omega_g-\omega_{g'})|_{\A(I)}\big\|
+ &\le \frac{4M_\ell}{\gamma}
+           \sum_{n\ge0}\sech\!\big(\gamma(d+n\ell)\big)\notag\\
+ &\le \frac{8M_\ell}{\gamma(1-e^{-\gamma\ell})}\,e^{-\gamma d}.
+ \label{eq:pair}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Partition each of the two half-lines outside $I_d$ into successive
+intervals of length $\ell$, disregarding endpoints. The restrictions
+of $v=g'-g$ to the $n$th intervals have essential support at distance
+at least $d+n\ell$ from $I$, with at most two nonzero pieces for
+each $n\ge0$. Only finitely many contribute. At every point of the
+affine path $g_s=g+sv$, $\|Q_{g_s}V(v_j)\Omega_{g_s}\|\le M_\ell$
+for each piece $v_j$. Substitute \eqref{eq:cell-response} in
+\eqref{eq:path-differential} and integrate to get the first bound of
+\eqref{eq:pair} on the self-adjoint unit ball. A hermitian functional
+has its full norm on that ball. Indeed, given a contraction, multiply
+it by a phase making the functional real on it, then take its
+self-adjoint part. The second bound is the sum of a geometric series.
+\end{proof}
+
+The same proof applies to a particular affine path with gap $\gamma$
+if, for some $\rho>0$, each of its pieces satisfies
+\[
+ \sup_{s,j}\|(\rho-iH_{g_s})^{-1}Q_{g_s}V(v_j)\Omega_{g_s}\|
+ \le M' .
+\]
+In both bounds of \eqref{eq:pair}, $M_\ell/\gamma$ can then be
+replaced by $M'\sqrt{1+(\rho/\gamma)^2}$, by the weighted estimate
+of \cref{lem:response}.
+
+\section{The vacuum representation}\label{sec:vacuum}
+
+\begin{proposition}\label{prop:vacuum-limit}
+Suppose that the plateaus of $g_n\in\plateaus$ eventually contain every
+bounded interval and that the states $\omega_{g_n}$ converge in norm on
+each $\A(I)$ to the restriction of a state $\omega$. Suppose also that
+$\ker H_{g_n}=\C\Omega_{g_n}$ and that
+$\spec H_{g_n}\subset\{0\}\cup[\gamma,\infty)$ for a common
+$\gamma>0$. Then $\omega$ is a locally normal pure ground state for
+$\alpha$. The canonical GNS time translations are strongly continuous.
+Their generator has a simple eigenvalue at zero and spectrum in
+$\{0\}\cup[\gamma,\infty)$.
+\end{proposition}
+
+\begin{proof}
+The local vector states belong to the norm-closed predual
+$\A(I)_*\subset\A(I)^*$, so their limit is normal. Fix $T>0$ and
+$B\in\A(I)$. For all
+large $n$ and $|t|\le T$, cutoff independence gives
+$\alpha_t(B)=\beta_t^{g_n}(B)\in\A(I_T)$. Since $H_{g_n}\Omega_{g_n}=0$,
+passage to the limit yields $\omega(\alpha_t(B))=\omega(B)$. Norm
+density gives invariance on $\A$.
+
+Write $(\pi,\mathcal H_\omega,\Omega)$ for the GNS triple. Invariance
+makes $U(t)\pi(B)\Omega=\pi(\alpha_t(B))\Omega$ an isometry on the
+cyclic subspace with inverse $U(-t)$. For local $B$, set
+$\xi_B=(\pi(B)-\omega(B))\Omega$ and $x_n=Q_{g_n}B\Omega_{g_n}$.
+The functions $F_n(t)=\langle x_n,e^{itH_{g_n}}x_n\rangle$ converge
+uniformly on $[-T,T]$ to
+\[
+ F(t)=\omega(B^*\alpha_t(B))-|\omega(B)|^2
+     =\langle\xi_B,U(t)\xi_B\rangle .
+\]
+Indeed on this interval $F_n(t)$ equals the same centered correlation
+in $\omega_{g_n}$, and $B^*\alpha_t(B)$ belongs to the ball of radius
+$\|B\|^2$ in $\A(I_T)$. Thus $F$ is continuous. The identity
+$\|(U(t)-1)\xi_B\|^2=2F(0)-2\operatorname{Re}F(t)$, cyclicity and
+$U(t)\Omega=\Omega$ give strong continuity. Write $U(t)=e^{itH_\omega}$.
+
+Given $\upsilon\in C_c^\infty((-\infty,\gamma))$, choose $f\in\mathcal S(\R)$
+with $\int f(t)e^{itE}\,dt=\upsilon(E)$. The measures of $x_n$ for
+$H_{g_n}$ are supported in $[\gamma,\infty)$, and
+$|F_n(t)|\le\|B\|^2$ everywhere. Spectral integration and dominated
+convergence give
+\[
+ \langle\xi_B,\upsilon(H_\omega)\xi_B\rangle
+   =\int f(t)F(t)\,dt=\lim_n\int f(t)F_n(t)\,dt=0.
+\]
+Taking nonnegative $\upsilon$ shows that the spectral measure of $\xi_B$
+is supported in $[\gamma,\infty)$. These centered local vectors are
+dense in $\Omega^\perp$, and $H_\omega\Omega=0$. This proves the
+spectral assertions.
+
+For $L\in\pi(\A)'$ and $B\in\A$, commutation gives
+\[
+ \langle L^*\Omega,U(t)\pi(B)\Omega\rangle
+   =\langle\Omega,\pi(\alpha_t(B))L\Omega\rangle
+   =\langle\pi(B)^*\Omega,U(-t)L\Omega\rangle .
+\]
+The two sides are Fourier transforms of finite measures supported on
+opposite closed half-lines. Fourier uniqueness makes their common measure
+concentrated at zero. Thus $U(-t)L\Omega=L\Omega$ by cyclicity, and the
+simple zero eigenvalue makes $L\Omega$ a scalar multiple of $\Omega$.
+Commuting $L$ through $\pi(\A)$ on the cyclic vector gives
+$\pi(\A)'=\C1$. Indeed any positive functional $\psi\le\omega$
+defines a positive contraction by the form
+$(\pi(B)\Omega,\pi(C)\Omega)\mapsto\psi(B^*C)$. The defining identity
+puts this contraction in the commutant. Hence $\psi$ is a scalar
+multiple of $\omega$, which proves purity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For any $d>0$ choose a smooth cutoff equal to one throughout $I_d$.
+All subsequent cutoffs have this property. The estimate in
+Theorem~\ref{thm:comparison} makes the net Cauchy in $\A(I)^*$.
+The resulting local limits are positive, normalized and compatible on
+nested intervals. They define a bounded positive functional on the union
+of the local algebras and hence a state $\omega_\infty$ on its norm
+closure. For fixed $g$ equal to one on $I_d$, passage to the limit in the
+pair estimate gives \eqref{eq:mainrate}. Applying
+Proposition~\ref{prop:vacuum-limit} to cutoffs equal to one on $(-n,n)$
+gives the purity and gap of $\omega_\infty$. Spatial translation carries
+the cutoff family onto itself in its plateau order, and conjugation by
+the free translation carries a cutoff vacuum state to its translated
+state. Taking local limits gives $\omega_\infty\circ\tau_a=\omega_\infty$.
+For even $P$ the field reflection $\theta$ preserves each finite-cutoff
+vacuum state by simplicity, so $\omega_\infty\circ\theta=\omega_\infty$.
+The cutoff gaps and interaction moments are given by Theorems~\ref{thm:gap}
+and~\ref{thm:moments}.
+\end{proof}
+
+The limiting state also satisfies spatial clustering at the gap exponent.
+Let $Y\in\A(I)$ and $A\in\A(J)$ be self-adjoint, and write
+$\operatorname{Var}_{\omega}(A)=\omega(A^2)-\omega(A)^2$.
+For any $y\in\R$ and $r=\dist(I,J+y)$ one has
+\[
+ \big|\omega_\infty(Y\tau_y(A))-
+             \omega_\infty(Y)\omega_\infty(A)\big|
+ \le e^{-\gamma r}
+ \sqrt{\operatorname{Var}_{\omega_\infty}(Y)
+       \operatorname{Var}_{\omega_\infty}(A)} .
+\]
+Indeed, take $X=Y$ with localization set $\overline I$, second operator
+$\tau_y(A)$ and $z=0$ in \eqref{eq:slit-cluster} at finite cutoff,
+using Cauchy--Schwarz when
+$r=0$. All expectations lie in a common bounded interval at fixed $y$,
+so local norm convergence and translation invariance give the inequality.
+
+For the quartic interaction $P(u)=u^4$ in the range of \cref{thm:main},
+take $g\in\plateaus$ equal to one on $[-3,3]$ and
+$g_n(x)=g(x/n)$. The shifted cutoff Hamiltonian in
+\cite[(1.10), p.~205]{GJ3} is $H_{g_n}$ for this choice. The averaged
+states of \cite[(2.3)--(2.5), p.~210]{GJ3} have the form
+$A\mapsto\int_{-1}^1 b(u)\,\omega_{g_n}(\tau_{nu}A)\,du$, with $b$
+a smooth probability density. For each observable this integrand is
+continuous by strong continuity of the free translations.
+Each translated cutoff is one throughout $[-2n,2n]$ for $|u|\le1$.
+For $I\subset[-R,R]$, \eqref{eq:mainrate} therefore bounds the local
+error of each translated state, and of the average, with $d=2n-R$
+when $2n\ge R$. In particular all weak-star limit points of these
+averages coincide with $\omega_\infty$.
+
+\begin{corollary}\label{cor:phase}
+Let $P$ be even, $m>0$ and $\lambda\ge0$. Suppose every locally
+normal ground state invariant under spatial translations and $\theta$
+is mixed. Then there is an
+increasing cofinal sequence $g_n\in\plateaus$ with
+$\inf(\spec H_{g_n}\setminus\{0\})\to0$, with $\inf\varnothing=+\infty$.
+The hypothesis holds, in particular, if every such invariant ground
+state is the midpoint of two distinct states.
+\end{corollary}
+
+\begin{proof}
+Suppose some tail $g\succcurlyeq g_0$ has a common gap $\delta>0$.
+Fix $I$, take $g\succcurlyeq g_0$, and choose nested smooth $0\le\chi_j\le1$ equal to one on $I_j$
+and zero outside $I_{j+1}$. For $j$ large enough that $I_j$ contains
+$\supp g_0$, every affine interpolation between
+$b_j=\chi_jg$ and $b_{j+1}=\chi_{j+1}g$ is one on the open plateau
+of $g_0$, hence has gap at least $\delta$. Its spatial support has length
+at most $|I|+2j+4$. The perturbation splits into two functions bounded
+by one, each supported in an interval of length two at distance at least
+$j$ from $I$. Lemma~\ref{lem:rough} bounds each corresponding interaction
+on the path vacuum by $C_I(1+j)^p$. Lemma~\ref{lem:response} and path
+integration give
+\[
+ \| (\omega_{b_{j+1}}-\omega_{b_j})|_{\A(I)}\|
+ \le C_{I,\delta}(1+j)^p e^{-\delta j}.
+\]
+Every compact $g$ eventually equals $b_j$. On a further tail where $g=1$
+on $I_{N+1}$, the truncation $b_N=\chi_N$ is common to all cutoffs.
+Summing the bound from $j=N$ proves local norm convergence, by the same
+compatibility argument as above. Convergence on this tail is convergence
+of the full net. Translations preserve its plateau order, and $\theta$
+preserves each cutoff state. The limit is therefore invariant under both
+symmetries.
+Proposition~\ref{prop:vacuum-limit}, applied to an exhausting sequence
+in the tail, makes it a locally normal pure ground state, a contradiction.
+Thus every tail contains cutoffs of arbitrarily small gap. At stage $n$
+choose a tail whose plateaus contain both $[-n,n]$ and the preceding
+cutoff's support, and choose a member with gap less than $1/n$. This
+sequence is increasing and cofinal.
+\end{proof}
+
+\section{Time-zero fields at spacetime cutoffs}\label{sec:euclidean}
+
+\subsection{Approximation by time averages}
+In this section lengths and energies are expressed at the reference mass
+$m_*$, as in \cref{sec:inputs}. Thus $\gamma$ denotes the clustering
+exponent in those coordinates.
+
+Write $W_\ell(v)=\int v(z){:}\Phi(z)^\ell{:}\,dz$ for a spacetime Wick
+power, and $\mathbb E_h$ for integration against $\mu_h$. For $v\in L^2$
+supported on a compact set $K$, Wick isometry and Young's inequality bound
+$\|W_\ell(v)\|_{L^2(\mu)}^2$ by $\ell!\|v\|_2^2\int_{K-K}G(z)^\ell\,dz$.
+Consequently these integrals and $U(v)$ extend from bounded kernels to this
+class. We use the unit-square lattice in the coordinates of the clustering theorem.
+For $F=\prod_{i=1}^{a}W_{\ell_i}(v_i)$ with
+$1\le\ell_i\le 2p$ and each $v_i$ supported in a unit square, the
+integrated form of \cite[Theorem~1.1.7, (1.1.5)--(1.1.10)]{GJS} gives
+\begin{equation}\label{eq:integrated-cluster}
+ \big|\Cov_{\mu_h}(F,U(w))\big|
+ \le C_a e^{-\gamma r}\|w\|_2\prod_{i=1}^a\|v_i\|_2 .
+\end{equation}
+Here $w$ is supported in one unit square separated from all the squares of
+$F$ by a horizontal or vertical strip of width $r>0$. The norms of the
+kernels are Lebesgue $L^2$ norms on spacetime. The estimate is used for
+all compactly supported $0\le h\le1$. For fixed $a$ the weights in the
+localization norm are bounded in terms of $a,p$ and the clustering constants,
+since the total degree is at most $2pa$. In the integrated form (1.1.6)
+the time variables of the factors are integrated independently. This is
+the convention on p.~595 of \cite{GJS} and in its application of the
+clustering theorem to products of spacetime-smeared fields in (1.1.12).
+Thus the kernel of $F$ has norm $\prod_i\|v_i\|_2$. Expansion of $P$
+gives the interaction partner.
+
+Fix an interval $I$ of length two. For real $f$ supported in $I$ with
+$|f|\le1$, put $Y(t)=J_tV(f)$. Fix a nonnegative smooth probability density $\varrho$
+supported in $[-1,1]$. Put $\varrho_\eta(t)=\eta^{-1}\varrho(t/\eta)$
+and $Y_\eta=U(\varrho_\eta\otimes f)$. Let $S$ be a rectangle
+of three consecutive unit squares in the row centered at time zero,
+covering $[-1/4,1/4]\times I$ up to null sets.
+
+\begin{lemma}\label{lem:free-time}
+Write $d=2p$ and let $P_d$ be the leading coefficient of $P$. For
+$0<\tau=|t|\le1/4$ one has
+\begin{equation}\label{eq:free-time-increment}
+ \|Y(t)-Y(0)\|_{L^2(\mu)}
+ \le C\|f\|_2\sqrt\tau\,(1+|\log\tau|)^{p-1/2} .
+\end{equation}
+For each fixed $f$,
+\begin{equation}\label{eq:free-asymptotic}
+ \lim_{\tau\downarrow0}
+ \frac{\|Y(\tau)-Y(0)\|_{L^2(\mu)}^2}{\tau(\log(1/\tau))^{d-1}}
+ =\lambda^2 P_d^2\,d\,d!\,(2\pi)^{1-d}\|f\|_2^2 .
+\end{equation}
+The identity $Y_\eta=\int\varrho_\eta(t)Y(t)\,dt$ holds in $L^2(\mu)$.
+For $\delta_\eta Y=Y_\eta-Y_{\eta/2}$ and $0<\eta\le1/4$,
+\begin{equation}\label{eq:free-time-difference}
+ \|Y_\eta-Y(0)\|_{L^2(\mu)}+\|\delta_\eta Y\|_{L^2(\mu)}
+ \le C\|f\|_2\sqrt\eta\,(1+|\log\eta|)^{p-1/2} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $C(r)=G(0,r)$ for $r>0$ and
+$A_f(v)=\int f(x+v)f(x)\,dx$. The squared free norm of the time increment
+of the $\ell$th Wick power smeared by $f$, $1\le\ell\le d$, is
+\[
+ 2\ell!\int_{\R} A_f(v)
+ \bigl(C(|v|)^\ell-C(\sqrt{v^2+\tau^2})^\ell\bigr)\,dv .
+\]
+This follows from Wick isometry for spatial mollifications. Their
+equal-time covariances converge in $L^\ell([-2,2])$ by local integrability
+of powers of the logarithm and continuity of translations. The covariance
+across a positive time separation is continuous. Both powers thus converge
+in $L^1$ on the difference interval of the support of $f$.
+
+Differentiating \eqref{eq:kernel} and substituting $w=r^2/(4u)$ gives
+\[
+ -2\pi r C'(r)=\int_0^\infty e^{-w-m^2r^2/(4w)}\,dw
+ \longrightarrow 1 \qquad(r\downarrow0).
+\]
+It follows that $C(r)/\log(1/r)\to(2\pi)^{-1}$. Put
+$L_\tau=\log(1/\tau)$. For $u\ne0$ define $r_-=|u|$,
+$r_+=\sqrt{1+u^2}$, and $\Lambda(u)=\log(r_+/r_-)$. Integration of the
+radial derivative gives
+\[
+ 0\le C(\tau r_-)-C(\tau r_+)\le\frac{\Lambda(u)}{2\pi}.
+\]
+The difference tends to this upper bound as $\tau\downarrow0$.
+After substituting $v=\tau u$, the difference of their $\ell$th powers
+divided by $L_\tau^{\ell-1}$ consequently tends to
+$\ell(2\pi)^{-\ell}\Lambda(u)$. For $0<|u|\le1$ it is bounded by
+$C_\ell(1+|\log|u||)^\ell$, using the logarithmic bound for $C$ and the
+difference-of-powers identity. For $|u|\ge1$ it is at most
+$C_\ell/u^2$, since $C(\tau|u|)\le C(\tau)$ and $\Lambda(u)\le1/(2u^2)$.
+Both bounds are integrable. Translation continuity in $L^2$ gives
+$A_f(\tau u)\to\|f\|_2^2$, and $|A_f(\tau u)|\le\|f\|_2^2$, also for
+signed $f$. Integration by parts gives
+$\int_{\R}\Lambda(u)\,du=2\int_0^\infty(1+u^2)^{-1}du=\pi$.
+Dominated convergence now gives the limit
+$\ell\,\ell!\,(2\pi)^{1-\ell}\|f\|_2^2$ for the squared norm divided by
+$\tau L_\tau^{\ell-1}$. The integrable bounds also give a uniform upper
+bound for this quotient. Different Wick degrees are orthogonal, so the
+leading coefficient yields \eqref{eq:free-asymptotic}, and summing the
+upper bounds gives \eqref{eq:free-time-increment}.
+
+To identify the temporal average, pair it degree by degree with Wick
+products of Schwartz-smeared fields. The Wick pairing formula and Fubini
+give the same integral of their covariance convolutions against
+$\varrho_\eta\otimes f$ as for $Y_\eta$. These products span a dense
+subspace of each homogeneous chaos. Minkowski's inequality and
+\eqref{eq:free-time-increment}, integrated with $t=\eta u$, give
+\eqref{eq:free-time-difference} since
+$|u|^{1/2}(1+|\log |u||)^{p-1/2}$ is integrable on $[-1,1]$.
+\end{proof}
+
+\begin{theorem}\label{thm:euclidean}
+Under \eqref{eq:integrated-cluster}, for every $0<s<\infty$ there is a
+finite $C_s$ such that, uniformly in $h$, $f$ and $0<\eta\le1/4$,
+\begin{equation}\label{eq:sharp-modulus}
+ \begin{aligned}
+ \|Y(0)\|_{L^s(\mu_h)}&\le C_s,\\
+ \|Y(0)-Y_\eta\|_{L^s(\mu_h)}
+ &\le C_s\sqrt\eta\,(1+|\log\eta|)^{3p-1/2}.
+ \end{aligned}
+\end{equation}
+For a fixed integer $a\ge1$ let $f_1,\ldots,f_a$ be real, supported in $I$,
+with $|f_i|\le1$. If $|w|\le1$ is supported in a unit square separated
+from $S$ by a horizontal or vertical strip of width $r>0$, then for each
+$0<c<1/(a+1)$,
+\begin{equation}\label{eq:euclidean-covariance}
+ \left|\Cov_{\mu_h}\left(\prod_{i=1}^{a}J_0V(f_i),U(w)\right)\right|
+ \le C_{a,c} e^{-c\gamma r} .
+\end{equation}
+In particular $Y(0)^2$ satisfies this bound for every $0<c<1/3$.
+The constants are uniform in the locations of $I$ and the square of $w$.
+\end{theorem}
+
+\begin{proof}
+For an integer $R\ge1$ let $B_R$ contain all squares within $R$ lattice
+steps of $S$ in the maximum norm of their indices, and set $b_R=h\mathbf1_{B_R}$.
+There are at most $C(1+R)^2$ such squares. By Lemma~\ref{lem:stability}
+the density $L_R=d\mu_{b_R}/d\mu$ has $\log\|L_R\|_2\le C\int b_R
+\le C'(1+R)^2$. It has unit $L^1$ norm. For $v_R=2+C''(1+R)^2$ with $C''$ large
+enough, interpolation gives $\|L_R\|_{v_R/(v_R-1)}\le\|L_R\|_2^{2/v_R}\le e^2$.
+The increment $\delta_\eta Y$ belongs to the sum of chaoses of orders at
+most $2p$. Since $\|f\|_2\le\sqrt2$, Gaussian hypercontractivity and
+\eqref{eq:free-time-difference} give for each positive integer $k$
+\begin{equation}\label{eq:box-time-difference}
+ \mathbb E_{b_R}|\delta_\eta Y|^{2k}
+ \le e^2(2kv_R-1)^{2kp}\|\delta_\eta Y\|_{L^2(\mu)}^{2k} .
+\end{equation}
+
+For an integrated product $F$ whose kernels have squares in $S$, the
+change in its mean on restoring the exterior satisfies
+\begin{equation}\label{eq:exterior-time}
+ |\mathbb E_h F-\mathbb E_{b_R} F|
+ \le C_a(1+R)e^{-\gamma R}\prod_i\|v_i\|_2.
+\end{equation}
+To see this, differentiate along $h_u=b_R+u(h-b_R)$ for
+$0\le u\le1$. The derivative is the negative sum of
+$\Cov_{\mu_{h_u}}(F,U(h\mathbf1_\Delta))$ over the
+exterior squares $\Delta$ meeting the cutoff. Differentiation under the
+integral follows from $e^{-U(h_\theta)}\le e^{-U(b_R)}+e^{-U(h)}$,
+finite-volume stability, and the finite Gaussian moments of $F$ and $U(h-b_R)$.
+At lattice distance $j>R$ from the rectangle $S$ there are at most $C(j+1)$
+squares. Each has an axial strip of width $j-1$ facing $S$ and
+$\|h\mathbf1_\Delta\|_2\le1$. Summing \eqref{eq:integrated-cluster} and
+integrating in $u$ proves \eqref{eq:exterior-time}.
+
+Since $\delta_\eta Y=U((\varrho_\eta-\varrho_{\eta/2})\otimes f)$,
+its $2k$th power expands into products of at most $2k$ spacetime integrals,
+each with its own integration variable. Splitting $f$ at the three unit
+columns makes their squares lie in $S$. The sum of product kernel norms,
+including coefficients, is at most $C_k\eta^{-k}$ by
+$\|\varrho_\eta-\varrho_{\eta/2}\|_2\le C\eta^{-1/2}$.
+Take $R=\max\{1,\lceil(2k+2)|\log\eta|/\gamma\rceil\}$.
+Equation~\eqref{eq:exterior-time} bounds the change in the $2k$th moment
+by $C_k(1+R)\eta^{k+2}$. Combining this with
+\eqref{eq:box-time-difference} yields
+\[
+ \|\delta_\eta Y\|_{L^{2k}(\mu_h)}
+ \le C_k\sqrt\eta\,(1+|\log\eta|)^{3p-1/2},
+\]
+since $v_R^p\le C_k(1+|\log\eta|)^{2p}$. For each fixed $h$, $Y_\delta\to Y(0)$ in
+$L^{2k}(\mu_h)$ as $\delta\downarrow0$, by $d\mu_h/d\mu\in L^2(\mu)$,
+\eqref{eq:free-time-difference} and hypercontractivity. Summing the increments
+at $2^{-j}\eta$ proves the second bound of \eqref{eq:sharp-modulus},
+since $\sum_{j\ge0}2^{-j/2}(1+j)^{3p-1/2}<\infty$. The mean of
+$Y_{1/4}^{2k}$ is uniformly bounded by \eqref{eq:exterior-time} at $R=1$
+and H\"older on the fixed box with its uniform density bound. This gives
+the first bound, and choosing $2k\ge s$ gives both bounds at order $s$.
+
+The same fixed-box comparison for $U(w)^2$, centered at its own square,
+gives $\sup_{h,w}\|U(w)\|_{L^2(\mu_h)}<\infty$. Its free moments on that
+box are uniformly bounded by the Wick isometry and hypercontractivity,
+since $|w|\le1$ and fixed powers of $G$ are integrable on a unit square.
+Write $Y_i=J_0V(f_i)$ and $Y_{i,\eta}=U(\varrho_\eta\otimes f_i)$.
+Telescoping the product difference and applying H\"older with each of its
+$a$ factors in $L^{2a}(\mu_h)$ gives, by \eqref{eq:sharp-modulus},
+\[
+ \left\|\prod_iY_i-\prod_iY_{i,\eta}\right\|_{L^2(\mu_h)}
+ \le C_a\sqrt\eta\,(1+|\log\eta|)^{3p-1/2}.
+\]
+Together with the $L^2$ bound on $U(w)$ this bounds the change in covariance.
+The sum of the product kernel norms for $\prod_iY_{i,\eta}$ is at most
+$C_a\eta^{-a/2}$ after splitting the $f_i$ at the unit columns. Consequently
+\eqref{eq:integrated-cluster} bounds its covariance by
+$C_a\eta^{-a/2}e^{-\gamma r}$. With $\eta=\tfrac14e^{-2\gamma r/(a+1)}$
+the sum of the two bounds is at most $C_a(1+\gamma r)^{3p-1/2}e^{-\gamma r/(a+1)}$,
+which gives \eqref{eq:euclidean-covariance}.
+\end{proof}
+
+\subsection{Local polynomial observables}
+
+The following argument uses temporal clustering for general compact spacetime
+cutoffs. Let each of two products of spatially smeared Wick powers be taken at a
+single time. Each factor has Wick degree at most $2p$ and a kernel $v_i$
+supported in one unit spatial column. If the localization squares of the two products
+are separated by a horizontal strip of width $s>0$, then
+\begin{equation}
+ \bigl|\Cov_{\mu_h}(F_1,F_2)\bigr|
+ \le C_N e^{-\gamma s}\prod_i\|v_i\|_2 ,
+ \label{eq:disk-temporal}
+\end{equation}
+where $N$ is the total degree and the constants are uniform in the cutoff
+and locations. This follows for product kernels at fixed times from
+\cite[Theorem~1.1.7 and (1.1.7)--(1.1.9)]{GJS}. At fixed $N$ the square
+weights in those norms are bounded in terms of $N$. The number of factors
+is unrestricted.
+
+Write $\mathsf L=-\Delta+m^2$ and let $\mathcal E=H^1(\R^2)$
+carry the energy inner product
+\[
+ \langle u,v\rangle_{\mathcal E}
+ =\int_{\R^2}(\nabla u\cdot\nabla v+m^2uv)\,dz
+\]
+on real functions. This is the Cameron--Martin space of $\mu$.
+
+\begin{lemma}\label{lem:disk-law}
+Let $0<\lambda<\lambda_1$, assume \eqref{eq:disk-temporal} at coupling
+$\lambda_1$, and put $\rho=\lambda_1/\lambda$. Fix a disk $D$ and
+write $h^-=h\mathbf1_{D^c}$. Under $\mu_{h^-}$ the field on $D$ is
+the sum of an independent free Dirichlet field $\Phi_D$ and a smooth
+massive harmonic field $\Psi$. On every compact $K\subset D$ all finite
+absolute moments of $\Psi(z)$ are bounded uniformly in $z\in K$ and $h$.
+At coupling $\lambda$ one also has
+\begin{equation}\label{eq:disk-refill}
+ \sup_h\left(
+  \left|\log\frac{Z(h)}{Z(h^-)}\right|+
+  \left\|\frac{d\mu_h}{d\mu_{h^-}}\right\|_{L^\rho(\mu_{h^-})}
+       \right)<\infty .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every measure at coupling $\lambda$ and cutoff $h$ is the measure at
+$\lambda_1$ and cutoff $(\lambda/\lambda_1)h$. Thus the clustering
+bound at $\lambda_1$ applies at both couplings.
+At either coupling we first bound the mean of one spacetime Wick power $W_k(w)$,
+$0\le k\le 2p$, for $|w|\le1$ supported in a unit lattice square.
+Restrict $h$ to the concentric three-by-three box, then restore its
+remaining squares in successive rings. On the fixed box the uniform
+$L^2(\mu)$ bound for its density from Lemma~\ref{lem:stability}, together
+with Wick isometry, bounds the mean. Along an affine
+change in a single square $S$ the derivative of the mean is
+$-\Cov(W_k(w),U(h\mathbf1_S))$. Differentiation follows by
+H\"older from finite Gaussian moments of the two Wick polynomials and the
+integrability of the endpoint weights to every finite power. Each square
+in ring $j\ge1$ has a horizontal or vertical separating strip of width $j$.
+Take the normal to that strip as time axis and slice each of the two integrals
+at its own time. Quarter-turns of both the fields and the cutoff preserve
+expectations, by radiality of $G$ and Wick approximation with a radial
+mollifier. For a degree-$k$ slice with kernel $v$, Wick isometry and Young's
+inequality give the squared free norm bound
+$k!\|v\|_2^2\int_{-1}^1G(0,x)^k\,dx$. Hypercontractivity then bounds its
+$L^4(\mu)$ norm by $C_k\|v\|_2$. For fixed $v$ the slice is continuous
+in time in $L^4$ by Wick isometry, dominated convergence with
+$G(t,x)\le G(0,x)$, and hypercontractivity. Approximation by simple
+tensor kernels thus gives strongly measurable slices for general $w$.
+They are integrable in free
+$L^4$, since $\int\|w(t,\cdot)\|_2\,dt\le\|w\|_2$. Their integrals agree
+with $W_k(w)$ by Gaussian Wick isometry, first for simple kernels and then
+by $L^2$ approximation. The cutoff density lies in $L^2(\mu)$, so Fubini
+also applies to the tilted covariance. By \eqref{eq:disk-temporal} each
+square costs at most $C e^{-\gamma j}$. The ring contains $8(j+1)$ squares,
+which proves
+\begin{equation}
+ \sup_{h,w}\left|\int W_k(w)\,d\mu_h\right|<\infty .
+ \label{eq:disk-cell-mean}
+\end{equation}
+The degree-zero case is deterministic.
+
+For a cutoff $b$ in $n$ unit squares, Lemma~\ref{lem:stability} gives
+$\log\|d\mu_b/d\mu\|_2\le Cn$. Interpolation with its unit $L^1$ norm gives
+\begin{equation}
+ \int|F|\,d\mu_b\le e^2\|F\|_{L^{q_n}(\mu)},
+ \qquad q_n=2+C(1+n),
+ \label{eq:disk-volume}
+\end{equation}
+after increasing $C$, since $\|d\mu_b/d\mu\|_{q_n/(q_n-1)}\le
+\|d\mu_b/d\mu\|_2^{2/q_n}$.
+
+For the given disk $D$, decompose the free Gaussian field as $\Phi=\Phi_D+\Psi$,
+where $\Phi_D$ is the Dirichlet Gaussian field and $(-\Delta+m^2)\Psi=0$ on $D$.
+Indeed, $\Phi(v)$ is the isonormal Gaussian variable indexed by
+$\mathsf L^{-1}v$ in $\mathcal E$. The projections onto $H^1_0(D)$
+(extended by zero) and its orthogonal complement give the two independent
+fields on the plane. The first is zero outside $D$, has the Dirichlet
+Green kernel $G_D$ as covariance inside $D$, and is
+independent of all exterior fields, which have zero first projection. The
+second annihilates $\mathsf L C_c^\infty(D)$. For a compact
+$K\subset D$, choose $\beta\in C_c^\infty(D)$ equal to one on a
+neighborhood of $K$. For $z$ in a smaller such neighborhood the kernels
+$k_z=\delta_z-\mathsf L(\beta G(\cdot-z))$ are smooth, supported on
+$\supp\nabla\beta$, and uniformly bounded there with all
+$z$-derivatives. Integration against a test function $v$ supported in
+that neighborhood gives $v-\mathsf L(\beta(G*v))$. Pairing with $\Psi$ therefore
+identifies $\Psi(z)$ with $\Psi(k_z)$ on $K$, giving a smooth version.
+Projection and the Fourier multiplier of $\mathsf L^{-1}$ bound the free variance
+of each $\Psi(\partial_z^\alpha k_z)$ by $m^{-2}\|\partial_z^\alpha k_z\|_2^2$. The action $U(h^-)$ is
+measurable with respect to the exterior field. To see this, first
+remove a collar of width $\delta$ about the circle and use mollifiers of
+radius less than $\delta$, then let $\delta$ decrease to zero in the Wick
+isometry. Thus under $\mu_{h^-}$ the Dirichlet component retains its free
+law and is independent of the complementary field.
+
+We claim that the moments of $\Psi(z)$ under $\mu_{h^-}$ are uniformly
+bounded on each fixed compact subset of $D$. Fix an even integer $a\ge2$. Begin
+with $h^-$ restricted to a fixed lattice box containing $D$ with a margin
+of at least three unit squares. Restore one square at a time in rings of
+$O(1+j)$ squares, keeping each interpolating cutoff in a box of side
+$O(1+j)$. For one square in ring $j$ choose the coordinate line through
+$z$ parallel to a separating strip of width at least $j$. On this line
+average the field against a nonnegative smooth kernel of mass one and
+radius $\eta<\eta_0\le1/4$, staying in a fixed compact subset of $D$. Denote the
+averages by $A_\eta=\Phi_D(v_\eta)+\Psi(v_\eta)$ and put
+$\sigma_\eta^2=\mathbb E_\mu[\Phi_D(v_\eta)^2]$. The decomposition follows
+by applying the two Gaussian projections to transverse mollifications,
+which converge in $L^2$ by the logarithmic covariance bound. Also
+$\sigma_\eta^2\le C(1+|\log\eta|)$ since $0\le G_D\le G$. Indeed $G_D$ is positive by the maximum principle,
+and $G-G_D$ with an interior pole is a smooth massive harmonic function
+with nonnegative boundary values on the disk.
+Define $T_\eta$ as the coefficient of $t^a/a!$ in
+$\exp(t A_\eta-t^2\sigma_\eta^2/2)$. Conditional on the complementary
+field, its mean is $\Psi(v_\eta)^a$ at every cleared cutoff. The free Gaussian
+bounds on $\Psi$ and its first derivatives and the difference-of-powers identity
+give $\|\Psi(v_\eta)^a-\Psi(z)^a\|_{L^q(\mu)}\le C_a\eta q^{a/2}$ for $q\ge2$.
+Thus by \eqref{eq:disk-volume} replacing the mean of $\Psi(z)^a$ by that of
+$T_\eta$ costs at most $C_a\eta(1+j)^a$ at either endpoint of this
+single-square comparison.
+
+Each ordinary power $A_\eta^l$ in $T_\eta$ is a product of $l\le a$
+linear fields at one time in the chosen coordinates. Split $v_\eta$ at the
+unit columns. The sum of its piecewise $L^2$ norms is at most
+$C\eta^{-1/2}$, since a fixed finite number of columns meet its support.
+The Hermite coefficients cost at most $C_a(1+|\log\eta|)^{a/2}$.
+Slicing the distant square interaction, \eqref{eq:disk-temporal} bounds
+the change of the mean of $T_\eta$ by
+\[
+ C_a e^{-\gamma j}\eta^{-a/2}(1+|\log\eta|)^{a/2} .
+\]
+Although the observation line may change from square to square, its
+conditional mean always approximates $\Psi(z)^a$. Taking
+$\eta=(\eta_0/2)e^{-\gamma j/(a+2)}$ makes the two error estimates summable
+over all squares. The initial fixed-box estimate follows from
+\eqref{eq:disk-volume} and the Gaussian moments of $\Psi(z)$. This proves
+\begin{equation}
+ \sup_{h,\,z\in K}\int |\Psi(z)|^a\,d\mu_{h^-}<\infty \qquad(K\Subset D).
+ \label{eq:disk-harmonic-moments}
+\end{equation}
+
+To restore the interaction in $D$, put $h_D=h\mathbf1_D$. For $0\le t\le\rho$ the
+measure with action $U(h^-+t h_D)$ is the cutoff measure at coupling
+$\rho\lambda$ and cutoff $(h^-+t h_D)/\rho$. Its logarithmic partition-function
+derivative is the mean of $-U(h_D)$. By \eqref{eq:disk-cell-mean} and a
+finite square covering of $D$, this derivative is uniformly bounded in
+$h$ and $t$. Integrating from zero to one bounds
+$|\log(Z(h)/Z(h^-))|$. Integrating also to $\rho$ gives
+\[
+ \left\|\frac{d\mu_h}{d\mu_{h^-}}\right\|_{L^\rho(\mu_{h^-})}
+ =\frac{Z(h^-)}{Z(h)}\left(\frac{Z(h^-+\rho h_D)}{Z(h^-)}\right)^{1/\rho}
+ \le C_\rho .
+\]
+The partition functions in this display are evaluated at coupling $\lambda$.
+\end{proof}
+
+For a bounded open set $O\subset\R^2$ and an integer $d\ge0$, let
+$\localchaos{d}(O)$ be the closure in $L^2(\mu)$ of the polynomials of
+total degree at most $d$ in finitely many $\Phi(v_i)$, $v_i\in C_c^\infty(O)$.
+
+\begin{theorem}\label{thm:euclidean-disk}
+Fix $\lambda=0$, or assume \eqref{eq:disk-temporal} at some
+$\lambda_1>\lambda>0$. For every bounded open $O\subset\R^2$, integer
+$d\ge0$, and $1\le s<\infty$ there are constants $0<c\le C<\infty$
+such that
+\begin{equation}\label{eq:disk-local-chaos}
+ c\|F\|_{L^2(\mu)}\le\|F\|_{L^s(\mu_h)}\le C\|F\|_{L^2(\mu)}
+\end{equation}
+for every $y\in\R^2$, $F\in\localchaos{d}(O+y)$ and compact spacetime
+cutoff $0\le h\le1$. In particular the comparison holds throughout
+$0\le\lambda<\lambda_*$ at the reference mass.
+\end{theorem}
+
+\begin{proof}
+For the upper bound at $\lambda=0$ use Gaussian hypercontractivity.
+Let $0<\lambda<\lambda_1$ and put $\rho=\lambda_1/\lambda$. By a
+translation in $\mathbb Z^2$ we may take the observation region inside
+$O+[0,1]^2$, since the translated cutoff is in the same class. Choose a
+disk $D$ containing the closure of this set in its interior and use the
+decomposition of \cref{lem:disk-law}, with $h^-=h\mathbf1_{D^c}$.
+Choose $\chi\in C_c^\infty(D)$ equal to one on a neighborhood of
+$\overline{O+[0,1]^2}$. On a product probability space take $(\Phi_D,\Psi)$ with law induced by
+$\mu_{h^-}$ and an independent copy
+$\Psi^{\mathrm f}$ of the complementary field under its free law. Then
+$\widehat\Phi=\Phi_D+\Psi^{\mathrm f}$ has law $\mu$. The smooth random function
+$u=\chi(\Psi-\Psi^{\mathrm f})$ belongs to $\mathcal E$.
+For every smooth solution $\mathsf Lw=0$ on $D$, testing this equation against
+$\chi^2 w$ gives
+\[
+ \|\chi w\|_{\mathcal E}^2=\int_D|\nabla\chi|^2|w|^2\,dz .
+\]
+Take $K=\supp\nabla\chi$ in \eqref{eq:disk-harmonic-moments}.
+Minkowski's inequality in $L^{q/2}$ and the free moments of
+$\Psi^{\mathrm f}$ give $\sup_h\|\,\|u\|_{\mathcal E}\,\|_{L^q}<\infty$
+for every $q\ge2$.
+
+Take first a cylindrical polynomial $F$ of degree at most $d$ as in the
+definition of $\localchaos{d}$. On its test functions, $\widehat\Phi+u$ agrees with
+$\Phi_D+\Psi$. In orthonormal coordinates on the span in $\mathcal E$ of
+$\mathsf L^{-1}v_i$, write $\nabla^jF(\widehat\Phi)$ for the tensor of ordinary $j$th derivatives.
+If $F_\ell$ is the orthogonal projection onto Gaussian chaos $\ell$,
+then differentiation of the normalized Hermite basis yields
+\[
+ \mathbb E\|\nabla^jF(\widehat\Phi)\|^2
+  =\sum_{\ell=j}^d \frac{\ell!}{(\ell-j)!}\|F_\ell\|_{L^2(\mu)}^2 .
+\]
+Indeed one differentiation lowers the Hermite index $n$ in a single
+coordinate with coefficient $\sqrt n$, and summing the squared tensor
+coordinates gives the displayed falling factorial. Each tensor coordinate
+has degree at most $d-j$. Hypercontractivity on each coordinate and
+Minkowski in $L^{q/2}$ applied to the sum of their squares give
+\[
+ \big\|\,\|\nabla^jF(\widehat\Phi)\|\,\big\|_{L^q}
+ \le(q-1)^{(d-j)/2}d^{j/2}\|F\|_{L^2(\mu)} \qquad(q\ge2,\ 1\le j\le d).
+\]
+Extend the derivative tensors by zero on the orthogonal complement of
+the coordinate span. Taylor's polynomial identity then evaluates
+$F(\widehat\Phi+u)$ by contracting them with $u^{\otimes j}/j!$. For any $b\ge2$, H\"older bounds the
+$L^b$ norm of each contraction by
+$\|\,\|\nabla^jF(\widehat\Phi)\|\,\|_{2b}\|\,\|u\|_{\mathcal E}\,\|_{2bj}^j/j!$.
+The term $F(\widehat\Phi)$ itself obeys the free hypercontractive bound. This proves
+$\|F\|_{L^b(\mu_{h^-})}\le C_{b,d,O}\|F\|_{L^2(\mu)}$. H\"older with
+the density bound \eqref{eq:disk-refill} and $b\ge s\rho/(\rho-1)$ gives
+the upper inequality of \eqref{eq:disk-local-chaos} for cylindrical polynomials. Passing to their free $L^2$ closure is
+valid since the bound makes the approximants Cauchy in $L^s(\mu_h)$ and
+$\mu_h\ll\mu$ identifies the limit.
+
+For the lower bound take a cylindrical $F$ with $\|F\|_{L^2(\mu)}=1$ and set
+$\mathcal B=\{|F|\ge1/2\}$. Since $1\le1/4+\|F\|_{L^4(\mu)}^2\mu(\mathcal B)^{1/2}$,
+the Paley--Zygmund bound and hypercontractivity give
+$\mu(\mathcal B)\ge\delta_d=(9/16)3^{-2d}$. This already proves the assertion
+at $\lambda=0$.
+
+For $\lambda>0$, keep the disk $D$ and the function $\chi$ used in the
+upper bound, and write $h_D=h\mathbf1_D$.
+Write $\mathbf P_u$ for the law of $\Phi_D+u$ with deterministic
+$u$ in the Dirichlet Cameron--Martin space $H_0^1(D)$, endowed with
+the energy norm $\|\cdot\|_{\mathcal E}$. On an orthonormal basis of the
+span of the Dirichlet potentials $G_D v_i$ of the tests of $F$, the
+change in law has density $\exp(\alpha\cdot x-|\alpha|^2/2)$ relative to standard
+Gaussian measure, with $|\alpha|\le\|u\|_{\mathcal E}$. This density and its
+reciprocal under the shifted law both have $L^2$ norm $e^{|\alpha|^2/2}$.
+Cauchy--Schwarz in the two directions gives
+\[
+ e^{-\|u\|_{\mathcal E}^2}\mathbf P_0(\mathcal B)^2\le\mathbf P_u(\mathcal B)
+ \le e^{\|u\|_{\mathcal E}^2/2}\mathbf P_0(\mathcal B)^{1/2} .
+\]
+On these test fields the free and cleared laws are mixtures of such shifts
+with $u=\chi\Psi^{\mathrm f}$ and $u=\chi\Psi$, respectively. By the
+energy identity and \eqref{eq:disk-harmonic-moments}, choose $R$ so the
+probability of $\|u\|_{\mathcal E}>R$ is at most $\delta_d/2$ in either
+mixture, uniformly in $h$. The upper shift bound gives
+$\delta_d\le\delta_d/2+e^{R^2/2}\mathbf P_0(\mathcal B)^{1/2}$. The lower shift
+bound on the energy ball then gives $\mu_{h^-}(\mathcal B)\ge b_0>0$ uniformly.
+
+Choose a bounded open $O'$ containing $\overline D$. The action $U(h_D)$
+belongs to $\localchaos{2p}(O')$ by spacetime mollification and
+approximation of the regularized integral by finite sums. Its free
+$L^2$ norm is bounded uniformly in $h$ by Wick isometry on $D$. Applying the upper bound already proved on $O'$ to the cutoff $h^-$, we obtain
+$\sup_h\int|U(h_D)|\,d\mu_{h^-}<\infty$. Hence there is a fixed $M$
+such that $\mu_{h^-}(\mathcal B\cap\{U(h_D)\le M\})\ge b_0/2$ by Markov's
+inequality. By \eqref{eq:disk-refill}, $Z(h^-)/Z(h)\ge c_0>0$. On this last event the density
+$d\mu_h/d\mu_{h^-}$ is at least $c_0e^{-M}$. It follows that
+$\|F\|_{L^s(\mu_h)}\ge (c_0e^{-M}b_0/2)^{1/s}/2$. Homogeneity and the upper bound extend the lower inequality to the
+entire local polynomial space.
+\end{proof}
+
+\begin{corollary}\label{cor:disk-time}
+Under the hypotheses of Theorem~\ref{thm:euclidean-disk}, put
+$Y(t)=J_t V(f)$ for real $|f|\le1$ supported in an interval of length two.
+For every $1\le s<\infty$ one has $\|Y(t)\|_{L^s(\mu_h)}\le C_s$ and
+\[
+ \|Y(t+v)-Y(t)\|_{L^s(\mu_h)}
+ \le C_s\|f\|_2\sqrt{|v|}\,(1+|\log |v||)^{p-1/2},\qquad 0<|v|\le1/4 .
+\]
+The constants are uniform in $h,f,t$. Averaging $Y(t+v)$ against the
+density $\varrho_\eta(v)$ gives the same upper bound with
+$|v|$ replaced by $\eta$. If $\lambda>0$ and $f$ is fixed and nonzero in
+$L^2$, then for all sufficiently small $|v|$ there is a matching bound
+from below, uniformly in $h$ and $t$,
+\[
+ \|Y(t+v)-Y(t)\|_{L^s(\mu_h)}
+ \ge c_s\|f\|_2\sqrt{|v|}\,(\log(1/|v|))^{p-1/2}.
+\]
+\end{corollary}
+
+\begin{proof}
+The slices for $|v|\le1/4$ belong to $\localchaos{2p}$ of a single
+translated rectangle with fixed side lengths. Indeed spatial mollification
+approximates each slice in free $L^2$ by Wick isometry. The resulting
+integral is a limit of finite sums because translating the spatial
+mollifier is continuous in every finite Gaussian $L^q$. Each linear
+smeared field at fixed time is, in turn, the free $L^q$ limit of fields
+with a smooth temporal mollifier by mean-square continuity and Gaussianity.
+All test supports can be kept in the same open rectangle. Apply
+\eqref{eq:disk-local-chaos} to the slice and to the difference of the
+two slices. The free bounds follow from \eqref{eq:kernel} and
+\eqref{eq:free-time-increment}.
+The same comparison and \eqref{eq:free-time-difference} give the
+upper bound for the average. For fixed nonzero $f$ and $\lambda>0$, the
+limit in \eqref{eq:free-asymptotic} is positive. The lower inequality in \eqref{eq:disk-local-chaos} applied to the
+increment gives the stated lower bound.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Fredenhagen} K.~Fredenhagen, A remark on the cluster theorem,
+\href{https://doi.org/10.1007/BF01213409}{\emph{Comm. Math. Phys.}} \textbf{97} (1985), 461--463.
+
+\bibitem{GJ1} J.~Glimm and A.~Jaffe, A $\lambda\varphi^4$ quantum field theory
+without cutoffs. I, \href{https://doi.org/10.1103/PhysRev.176.1945}{\emph{Phys. Rev.}} \textbf{176} (1968), 1945--1951.
+
+\bibitem{GJ3} J.~Glimm and A.~Jaffe, The $\lambda(\varphi^4)_2$ quantum field
+theory without cutoffs. III. The physical vacuum, \href{https://doi.org/10.1007/BF02392335}{\emph{Acta Math.}}
+\textbf{125} (1970), 203--267.
+
+\bibitem{GJS} J.~Glimm, A.~Jaffe, and T.~Spencer, The Wightman axioms and
+particle structure in the $\mathcal P(\phi)_2$ quantum field model,
+\href{https://doi.org/10.2307/1970959}{\emph{Ann. of Math.}} (2) \textbf{100} (1974), 585--632.
+
+\bibitem{GRS75} F.~Guerra, L.~Rosen, and B.~Simon, The $P(\phi)_2$
+Euclidean quantum field theory as classical statistical mechanics. I,
+\href{https://doi.org/10.2307/1970988}{\emph{Ann. of Math.}} (2) \textbf{101} (1975), 111--189.
+
+\bibitem{GRS75II} F.~Guerra, L.~Rosen, and B.~Simon, The $P(\phi)_2$
+Euclidean quantum field theory as classical statistical mechanics. II,
+\href{https://doi.org/10.2307/1970989}{\emph{Ann. of Math.}} (2) \textbf{101} (1975), 191--259.
+
+\bibitem{Newman} C.~M.~Newman, The construction of stationary two-dimensional
+Markoff fields with an application to quantum field theory, \href{https://doi.org/10.1016/0022-1236(73)90029-3}{\emph{J. Funct.
+Anal.}} \textbf{14} (1973), 44--61.
+
+\bibitem{RS1} M.~Reed and B.~Simon, \emph{Methods of Modern Mathematical
+Physics. I. Functional Analysis}, revised and enlarged edition, Academic
+Press, New York, 1980.
+
+\bibitem{Simon} B.~Simon, \emph{The $P(\Phi)_2$ Euclidean (Quantum) Field
+Theory}, Princeton Series in Physics, Princeton University Press,
+Princeton, NJ, 1974.
+
+\end{thebibliography}
+\end{document}
