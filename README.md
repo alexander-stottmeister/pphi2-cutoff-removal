@@ -6,11 +6,14 @@ algebra. This is a research record, not a published paper.
 
 **Part I, 7 December 2026.** The journal manuscript derives the weak-coupling Euclidean clustering estimate from the massive free field. For every fixed fraction κ below one and sufficiently small λ/m², the cutoff gaps are at least κm and the local vacuum error at distance d is at most C exp(−κmd). A separate Gaussian calculation gives the exact cutoff gap m for quadratic interactions at every coupling. The 5 December manuscript and its numbered audits below document the proof using Glimm–Jaffe–Spencer. [Journal manuscript](part_i/journal.pdf) · [LaTeX source](part_i/journal.tex) · [Proof and scope](part_i/README.md)
 
+**Consequences for the project, 7 December 2026.** The quadratic cutoff error now has matching upper and lower bounds on the full local observable algebra. In the homogeneous quadratic theory every locally normal ground state is a mixture of static field displacements of the vacuum. Spatial translation invariance selects the vacuum. In Part II the matched quartic lattice vacua converge in trace norm on every fixed coarse algebra of a fixed torus. For free and homogeneous quadratic fields, the lattice spacing and volume can also be taken to their limits together on a fixed set of physical coarse sites. The interacting comparison between a growing torus and the line remains open. [Companion manuscript](companion/cutoffs-and-resolution.pdf) · [LaTeX source](companion/cutoffs-and-resolution.tex)
+
 ## What this is: an AI-assisted, experimental open-science project
 
 This repository is an **experiment in open science, and the work in it is AI-assisted.**
-The manuscript, the working notes and the audit documents were drafted by the author
-working with Anthropic's Claude as an interactive assistant, and the entire working
+The original manuscript, working notes and audits were drafted by the author
+working with Anthropic's Claude. OpenAI Codex and a mathematical council of agents
+contributed the December journal manuscript and companion. The working
 method — every phase, gate and adversarial round, including the rounds that found errors
 in earlier rounds' repairs — is published alongside the result rather than discarded.
 That is the experiment: the record of how the proof was arrived at is part of what is
@@ -116,17 +119,17 @@ and the attribution sentences inside Theorems 12.2 and D.4). Gate record: `part_
 
 Here m₁ is the common lower bound on excitation energies and M bounds the interaction on any interval of length two applied to the cutoff ground vector. The estimate holds uniformly over bounded local measurements of norm at most one. The limit is locally normal, translation invariant, invariant under field sign for even P, and a ground state for the cutoff-free dynamics. The state is pure. In its vacuum representation the time-translation generator has a simple zero-energy eigenvalue with the same gap lower bound. [Theorem 12.2](part_i/main.pdf) · [Constants](docs/notation.md)
 
-At fixed cutoff, slab smoothing and the temporal clustering estimate of GJS Theorem 1.1.7 give the common excitation gap. The gap and finite propagation then suppress changes in bounded local observables when a distant shell of interaction is added. Finite-volume moment bounds and truncation allow the same comparison to yield uniform moments of the sharp-time interaction. Theorem 12.2 uses the temporal clustering input for all five conclusions.
+In the 5 December proof, at fixed cutoff, slab smoothing and the temporal clustering estimate of GJS Theorem 1.1.7 give the common excitation gap. The gap and finite propagation then suppress changes in bounded local observables when a distant shell of interaction is added. Finite-volume moment bounds and truncation allow the same comparison to yield uniform moments of the sharp-time interaction. Theorem 12.2 uses the temporal clustering input for all five conclusions.
 
 Appendix D also treats cutoffs that vary in space and time. Theorem D.5 and Corollary D.6 use time-integrated fields to obtain a uniform sharp-time second moment and a weaker exponential estimate for the particular interaction covariance used in D.4. Theorem D.7 gives an independent proof of the moment by clearing and restoring the interaction in a disk. It needs single-time groups at all compact spacetime cutoffs and at a nearby weak coupling. The original D.4 constant M_B and the source issue for general transverse sharp-time monomials are separate. [Imports and remaining source questions](docs/imports.md)
 
 **Open audit item C5.** No second human reader has yet checked the GJS page images
-against the transcriptions in §2. The itemized checklist is
+against the transcriptions in §2 of the 5 December edition. The journal proof derives clustering independently. The itemized checklist is
 `part_i/C5_reading_record.md`; all thirteen verdict fields are still blank. The checklist covers the transcriptions from the GJS paper. The normalization of the equal-time field and the identification of the interacting Wick powers are among the source readings documented in §2.4 and Appendix E. [Reading record](part_i/C5_reading_record.md)
 
-**Part II** studies a separate limit in lattice resolution. The preparatory scoping note records the original gate (II.11). The V4 assembly states an identified fixed-coarse result under its hypotheses. The Part I proof is independent of this limit. [Part II record](part_ii/README.md) · [V4 assembly](part_ii/v4_assembly.tex)
+**Part II.** At fixed torus size and fixed coarse scale, V4 identifies the full lattice sequence with the pullback of its continuum quartic ground state. The companion strengthens this to convergence uniformly over all bounded coarse measurements of norm at most one. A finest-scale momentum observable still gives a discrepancy of at least 0.0752 in the free model when the test varies with the lattice. [Part II record](part_ii/README.md) · [V4 assembly](part_ii/v4_assembly.pdf) · [Companion](companion/cutoffs-and-resolution.pdf)
 
-The optimal decay exponent, uniqueness among all locally normal ground states, and extension of the main result beyond weak coupling remain open. For an even interaction satisfying the two-phase classification and order-parameter assumptions B3 and B4, Corollary 13.4 proves that the cutoff gaps tend to zero along an increasing sequence whose plateaux exhaust the line.
+**Phase and rate questions.** The optimal local rate for general nonlinear interactions, uniqueness within a specified physical class, and extension to stronger couplings for nonlinear interactions remain open. For a quadratic interaction the sharp rate is determined at every nonnegative coupling, and the unrestricted locally normal ground states are classified. For even interactions satisfying the two-phase classification and order-parameter assumptions B3 and B4, the gap-collapse statement of Corollary 13.4 remains conditional. For every polynomial in the finite-cutoff construction, the infimum of the gaps on any smooth plateau tail equals its infimum over all compact cutoffs. [Quadratic checkpoint](m2/README.md) · [Proofs](companion/cutoffs-and-resolution.pdf)
 
 ## Five illustrations of the proof
 
@@ -146,7 +149,7 @@ evidence.
   <img alt="Dependency graph of Part I: assumptions A1-A8 above, the spine of results below, with every statement whose proof chain reaches A8, the GJS package, shaded." src="docs/figures/imports-dag.svg">
 </picture>
 
-The figure links statements through references in the manuscript. Shading indicates that the reference chain reaches A8. A chain can include the proof of an alternative estimate or a historical remark. The temporal clustering input suffices for the main proof. [Result inventory](docs/results.md) · [Imports](docs/imports.md)
+The figure links statements through references in the 5 December manuscript. Shading indicates that the reference chain reaches A8. A chain can include the proof of an alternative estimate or a historical remark. The temporal clustering input suffices for the main proof. [Result inventory](docs/results.md) · [Imports](docs/imports.md)
 
 ### The exponential and fixed-filter estimates
 
@@ -192,6 +195,7 @@ below by one γ for the whole cutoff class.
 | document | | what it is |
 |---|---|---|
 | [`part_i/journal.pdf`](part_i/journal.pdf) | 32 pp | Standalone Part I manuscript with the white-noise proof of clustering and the quadratic calculation |
+| [`companion/cutoffs-and-resolution.pdf`](companion/cutoffs-and-resolution.pdf) | 19 pp | Cutoff continuity and spectra, sharp quadratic rates and ground states, fixed-coarse trace norm, and the Gaussian joint limit |
 | [`part_i/main.pdf`](part_i/main.pdf) | 144 pp | Theorem 12.2 and its proofs, including the exponential rate, the limiting vacuum and the alternative spacetime estimates in Appendix D |
 | [`part_ii/gate_II11_scoping.pdf`](part_ii/gate_II11_scoping.pdf) | 11 pp | the original scoping of the fixed-coarse Part II limit, before the V4 assembly |
 | [`companion/companion.pdf`](companion/companion.pdf) | 20 pp | **a reader's companion:** what is proved, under what, and why; it explains the record and proves nothing new. It is the edition of 7 November 2026 and describes the record of that date (110 pp, commit f213cc8): its page and statement numbers refer to that build. Only a dated notice of 23 November 2026 in the box on its first page mentions Appendix E and that the record of that date restricts Corollary 12.3, which the companion states without restriction, to P(ξ) = ξ⁴ and to cutoffs 0 ≤ g ≤ 1 of GJ3. The companion also repeats three sentences of the record of 7 November that the record of 23 November corrects: "(B1)–(B4) are all load-bearing" (§8.1; (B2) is not used), "no mathematical dependence in either direction" (§8.2; Part II re-uses an argument of Appendix C) and "not exponential" (§§6, 8.1; for λ > 0 only) |
@@ -220,8 +224,8 @@ are interactive: the five pictures above and three more.
 | path | what it is |
 |---|---|
 | `part_i/` | document of record, its `README.md` with gates G0–G6 and step maps, and the C5 reading record |
-| `part_ii/` | the open programme, gate (II.11) scoping, phases V0–V4 |
-| `companion/` | the reader's companion (20 pp), its sections and figures, and the council of agents that wrote it (`companion/council/`) |
+| `part_ii/` | the fixed-torus lattice construction and phases V0–V4, with the current scope in its README |
+| `companion/` | the research note on cutoffs and resolution, the historical reader's companion (20 pp), its sections and figures, and the council of agents that wrote it (`companion/council/`) |
 | `ugjs/` | the plan that removed the hypothesis U_GJS from Theorem 12.2 (`ugjs/PLAN.md`; Phases 0′ and 0 executed on 31 October–2 November 2026, commit 4166883), the comparison note of its Phases A and B (`ugjs/comparison.tex` with `ugjs/parts/`, 72 pp, built with `pdflatex` twice from `ugjs/`; drafted by the council on 2 November 2026 and audited in four rounds, `ugjs/council/v1-*.md`, `v2-report.md`), integrated on 7 November 2026 as Appendix D of `part_i/main.tex` (the note is kept as the audited pre-integration text; its conditions on the V3 repairs and on the time-zero Wick powers were discharged at integration), and the council of agents that wrote both (`ugjs/council/`); since 24 November 2026 also the Route T note for Phase C3 (`ugjs/route_t/route_t.tex`, 33 pp, with the drafter's and the auditors' reports in `ugjs/council/route-t-*.md`; not integrated into the record) |
 | `m0/`–`m6/` | historical working drafts, superseded by `part_i/main.tex` and kept for provenance |
 | `audit_2026/` | citation screenshot dossier and the 2026 critical proof audit |
@@ -294,7 +298,9 @@ SOURCE_DATE_EPOCH=1795392000 FORCE_SOURCE_DATE=1 pdflatex main.tex   # x3
 
 That November PDF was built with pdfTeX 1.40.29 (TeX Live 2026). The current epoch and engine are identified in the [Part I build record](part_i/README.md).
 
-The reader's companion builds from its own folder with pdfTeX plus TikZ and pgfplots
+Build the standalone project-wide results with `latexmk -pdf cutoffs-and-resolution.tex` in `companion/`.
+
+The historical reader's companion builds from its own folder with pdfTeX plus TikZ and pgfplots
 (its figures are drawn, never rasterised); `make_bib.py` first copies the bibliography
 entries it cites from `part_i/main.tex`:
 

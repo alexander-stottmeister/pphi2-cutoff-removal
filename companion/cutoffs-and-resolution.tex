@@ -1,0 +1,1177 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathfrak A}
+\newcommand{\W}{\mathfrak W}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\spec}{\operatorname{spec}}
+\hypersetup{pdftitle={Spatial cutoffs and lattice resolution in the P(phi)2 model},
+pdfsubject={Consequences of continuum clustering and finite-resolution vacuum convergence},
+pdfkeywords={spatial cutoff, quadratic field, vacuum state, trace norm, lattice approximation}}
+\title[Spatial cutoffs and lattice resolution]{Spatial cutoffs and lattice resolution in the $P(\varphi)_2$ model}
+\date{7 December 2026}
+\subjclass[2020]{Primary 81T08. Secondary 81T25, 82B21}
+\keywords{Spatial cutoff, vacuum state, quadratic interaction, canonical commutation relations, lattice approximation}
+\begin{document}
+\begin{abstract}
+We derive a spatially weighted continuity bound for local Euclidean
+expectations from weak-coupling clustering on the plane. For a
+centered quadratic interaction we determine the sharp order of the
+spatial cutoff error in the norm of the full local observable
+algebra. A nonzero linear term changes that order through the mean
+of the field. We classify the locally normal ground states of the
+homogeneous quadratic dynamics. For the finite-torus lattice construction, convergence
+of the characteristic functions to a regular state implies trace-norm
+convergence on every fixed finite collection of coarse modes. For
+homogeneous Gaussian theories we bound the error as the lattice is
+refined and the torus grows simultaneously.
+\end{abstract}
+\maketitle
+
+There are two distinct limits in the construction of the vacuum.
+For the spatial cutoff limit on the line, the profile equals one on an increasing region
+around a fixed observation interval. At fixed torus size, a lattice
+is refined while the observation modes are held fixed. The continuum
+result applies to real semibounded polynomials at weak coupling
+\cite[Theorems~1.1 and~2.1]{I}. The finite-resolution result applies to
+the homogeneous Wick-quartic torus Hamiltonian at the parameters of
+\cite[Theorems~6.2 and~6.4]{V4}. We first give consequences for each
+limit with its own boundary conditions, and then compare them.
+
+Throughout, $m>0$ denotes the bare mass. On the line $\A(I)$ is
+the von Neumann algebra in the free time-zero representation generated
+by the canonical position and momentum Weyls with real smooth data
+supported in the bounded open interval $I$. Let $\A$ be the norm
+closure of the union of these local algebras. For compact measurable
+$0\le g\le1$, $H_g$ denotes the spatially cut off Hamiltonian with
+its lowest energy subtracted and $\omega_g$ its ground-vector
+state. Write $\omega_\infty$ for the locally normal limit selected by
+cutoffs with expanding plateaus. A state difference on $\A(I)$ is
+measured by the supremum of its absolute value on the operator unit
+ball.
+
+\section{Continuity in the spacetime cutoff}
+
+Use the mass-one coordinates of \cite[Section~2]{I}.
+Let $Q_i=i+[-1/2,1/2)^2$, $i\in\mathbb Z^2$. The measure $\mu_h$
+has density proportional to $e^{-U(h)}$ relative to the free Gaussian
+field of covariance $(-\Delta+1)^{-1}$. Its interaction is
+\[
+ U(h)=\lambda\int h(z){:}P(\Phi(z)){:}\,dz .
+\]
+Here
+$P(u)=\sum_{a=0}^{2p}P_a u^a$, $P_{2p}>0$, and $0\le h\le1$ is
+compactly supported and measurable. A local monomial $F(v)$ is an
+integral of a product of Wick powers of total degree $n$ against a
+joint $L^2$ kernel $v$. Each variable is integrated on a unit square
+or on a segment of length at most one in its closure. Let $K$ be
+the finite set of centers of the assigned squares, and set
+$d(i,K)=\min_{k\in K}|i-k|$.
+
+\begin{theorem}\label{th:profiles}
+Fix $0<\kappa<1$ and $0\le\lambda<\varepsilon_{P,\kappa}$ as in
+\cite[Theorem~2.1]{I}. For any two compact cutoffs $h_0,h_1$,
+\begin{equation}\label{e:profiles}
+ \big|\mathbb E_{h_1}F(v)-\mathbb E_{h_0}F(v)\big|
+ \le C_{n,P,\kappa}\lambda\|v\|_2
+       \sum_{i\in\mathbb Z^2}e^{-\kappa d(i,K)}
+                           \|h_1-h_0\|_{L^2(Q_i)} .
+\end{equation}
+The expectation extends uniquely and continuously to all measurable
+profiles $0\le h\le1$ with the $L^2_{\rm loc}$ topology. Write
+$S(F)$ for the value at $h=1$. If $R\ge0$ and $h=1$ on every $Q_i$ with
+$d(i,K)<R$, then
+\begin{equation}\label{e:profile-rate}
+ |\mathbb E_h F(v)-S(F)|
+ \le C_{n,P,\kappa}\lambda\|v\|_2 |K|(1+R)e^{-\kappa R}.
+\end{equation}
+The connected two-monomial estimate of \cite[Theorem~2.1]{I}
+persists at the limit.
+\end{theorem}
+
+\begin{proof}
+Set $h_s=(1-s)h_0+sh_1$, $b=h_1-h_0$. Differentiation of the
+normalized expectation gives
+\[
+ \frac{d}{ds}\mathbb E_{h_s}F=-\Cov_{h_s}(F,U(b)).
+\]
+For fixed endpoints the difference quotients before normalization
+are dominated by $|U(b)|(1+|F|)(e^{-U(h_0)}+e^{-U(h_1)})$.
+This is integrable by finite-volume exponential integrability
+\cite[Lemma~3.2]{I}, H\"older's inequality and the finite Gaussian
+moments of the Wick integrals. The partition function is positive
+throughout the compact path. Split $U(b)$ into squares and Wick
+degrees. Its constant term has zero covariance. On square $i$, the
+$a$th remaining term has one variable, kernel $b\mathbf1_{Q_i}$
+and coefficient $\lambda P_a$. The cited two-monomial bound and
+integration over $s\in[0,1]$ give \eqref{e:profiles}.
+
+The weight in \eqref{e:profiles} is summable. The $L^2$ norm of the
+profile difference on each cell is at most one. Truncating the cell
+sum and then taking a local $L^2$ limit proves continuity and the
+Cauchy property, also for nets. Compact profiles are dense by
+truncation. There are at most $C(j+1)$ lattice centers in the shell
+$j\le |i-k|<j+1$, by comparison with the area of its enlargement by
+a unit square. Summing the shells from $\lfloor R\rfloor$ at each
+$k\in K$ gives \eqref{e:profile-rate}. Products of two local
+monomials are themselves monomials with tensor product kernels.
+Taking the limit in their expectations and in the two individual
+expectations proves the last assertion.
+\end{proof}
+
+For a physical mass $m>0$ the rescaling $z'=mz$ gives coupling
+$\lambda/m^2$ and multiplies distances by $m$. For $0<\eta<\kappa$,
+its radial factor satisfies
+$(1+R)e^{-\kappa R}\le C_{\kappa,\eta}e^{-\eta R}$. Thus any prescribed physical rate below $m$ is available
+after choosing a sufficiently small coupling. The Wick
+ordering is transported with the covariance under this change of units.
+The classical Euclidean cutoff comparison for spacetime products
+is given in \cite[(1.1.11)--(1.1.12)]{GJS}.
+
+\begin{corollary}\label{c:timezero}
+For a monomial on a single horizontal time slice, $S(F)$ is its
+expectation in the line vacuum of \cite[Theorem~1.1]{I}. Finite families of linear
+fields smeared with the square or segment tests above have limiting
+joint distributions along every compact cutoff exhaustion with
+$h\to1$ in $L^2_{\rm loc}$. On a time slice
+these distributions are those of the same vacuum.
+\end{corollary}
+
+\begin{proof}
+It suffices first to work at time zero. For
+$b_{T,g}=\mathbf1_{[-T,T]}\otimes g$, the time-zero marginal has
+density $|e^{-TH_g}1|^2/\|e^{-TH_g}1\|_2^2$ relative to the
+free slice law. This follows by the single-slice transfer formula
+on bounded cylinders. At fixed $g$ the densities converge in $L^1$
+to $|\Omega_g|^2$ by the simple positive ground state and $L^2$
+convergence of the end vectors. A one-monomial bound applied to
+$F\overline F$ bounds the second moment uniformly over the slabs.
+Testing with bounded truncations, then removing them, therefore
+transfers the expectation to the cutoff vacuum. Choose $g_R$ whose
+plateau contains the spatial support and an $R+2$ buffer on either
+side. For $T\ge R+2$ the error in \eqref{e:profile-rate} is uniform
+in $T$ for these centered slices. Let $T\to\infty$, then $R\to\infty$.
+The bounded truncations of $F$ are in the local field algebra of
+any slightly larger interval, by the local Wick approximation.
+The cutoff-uniform second moment passes to the locally normal
+vacuum by truncation, so its local norm convergence also identifies
+the limiting expectation of $F$.
+
+To check the assertion about distributions, use the characteristic
+function of each real linear combination $X$ of the tests. In the
+white-noise representation of \cite[Section~2]{I}, write $X=\sum_j X_j$
+according to the noise squares. For squares more than three cell units from
+the test supports, the explicit convolution kernel
+$e^{-|z|}/(2\pi|z|)$ gives
+$\|X_j\|_8\le C_X e^{-d(j,K)}$. Indeed on the source square this
+kernel is bounded by $C e^{-d(j,K)}$ times a constant independent
+of the square, and each compact $L^2$ test is $L^1$. Writing $X_{\rm near}$ for the sum over the remaining nearby squares,
+the finite difference of the insertion $e^{iX}$ on a remote set $S$ is
+\[
+ e^{iX_{\rm near}}\prod_{j\in S}(e^{iX_j}-1).
+\]
+Independence gives an $L^8$ bound of
+$C_X^{|S|}\exp(-\sum_{j\in S}d(j,K))$. In the site sum of the
+proof of \cite[Theorem~2.1]{I} this insertion costs at most a fixed
+multiple of $\prod_j(1+C'_X e^{-(1-\kappa)d(j,K)})<\infty$.
+Reducing its scalar source radius absorbs this cost. The unmarked
+estimates and the connected-series proof are the same, yielding
+\eqref{e:profiles} for this insertion with a constant depending on
+the tests. The finite noise sums converge to $X$ in free $L^2$ by orthogonality.
+The exponentials converge in every finite free $L^p$ by boundedness,
+so finite-volume stability also transfers their normalized
+expectations to the full noise limit.
+For a fixed finite collection of real fields $X_1,\ldots,X_b$,
+the one-monomial bound applied to their pairwise products gives
+$\sup_h\mathbb E_h|\sum t_iX_i|^2\le C_X|t|^2$.
+Thus the limiting joint characteristic function is continuous at the origin. The continuity theorem for
+characteristic functions gives the joint distribution. For sharp-time
+tests its identification follows from the same slab argument, now
+with the bounded observable $e^{iX}$. Translating the cutoff and all
+tests together treats every common time slice.
+\end{proof}
+\section{Spectra of compact cutoffs and plateau tails}
+
+\begin{proposition}\label{prop:cutoff-spectrum}
+Fix $m>0$, $\lambda\ge0$, and a real polynomial $P$ of even degree at
+least two with positive leading coefficient. Use the cutoff construction
+of \cite[Section~1.2]{I}, with compact measurable $0\le g\le1$ in
+$\mathcal C$ and smooth cutoffs with nonempty open plateau in
+$\mathcal G$. Write $b\succeq g_0$ when the open plateau of $b$ contains
+that of $g_0$, and set $\Delta(g)=\inf(\sigma(H_g)\setminus\{0\})$.
+Then $[m,\infty)\subset\sigma_{\rm ess}(H_g)$ for every $g\in\mathcal C$,
+and for every $g_0\in\mathcal G$,
+\[
+ \inf_{b\in\mathcal G:\,b\succeq g_0}\Delta(b)
+   =\inf_{g\in\mathcal C}\Delta(g)\le m.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $h_{T,b}=\mathbf1_{[-T,T]}\otimes b$,
+$\psi_{a,b}=e^{-aH_b}1$, $c_b=\langle\Omega_b,1\rangle>0$, and
+$Q_b=1-|\Omega_b\rangle\langle\Omega_b|$. With
+$\tau=m^{-1}\log5$, the bound in the proof of
+\cite[Lemma~3.3]{I} is $\|e^{-\tau H_b}\|_{2\to4}\le
+\exp(\tau c_5\|b\|_1)$, where $c_5$ is from
+\cite[Lemma~3.2]{I}. Thus on any family with bounded $\|b\|_1$
+these smoothing norms and $\|\Omega_b\|_4$ are bounded.
+Interpolation, $1=\|\Omega_b\|_2\le c_b^{1/3}\|\Omega_b\|_4^{2/3}$,
+bounds $c_b$ away from zero. If the family has a common gap
+$\delta>0$, then for $a\ge\tau$ the spectral theorem gives
+\[
+ \|\psi_{a,b}-c_b\Omega_b\|_4\le
+ \|e^{-\tau H_b}\|_{2\to4}\,e^{-\delta(a-\tau)}.
+\]
+At a single fixed $b$, simplicity suffices for $L^2$ convergence,
+which smoothing promotes to $L^4$ convergence.
+
+For a real polynomial $F$ of finitely many compact smooth
+sharp-time field smears, write $F_s$ for its value at time $s$.
+For $T>t/2$ and $a=T-t/2$, the slab formulas in the proof of
+\cite[Theorem~3.4]{I} give the expectation of $F_{-t/2}F_{t/2}$ under
+$\mu_{h_{T,b}}$ as
+$\langle F\psi_{a,b},e^{-tH_b}F\psi_{a,b}\rangle/\|\psi_{T,b}\|_2^2$.
+The formula for $F_0$ uses $\langle\psi_{T,b},F\psi_{T,b}\rangle$
+in the numerator. The case $t=0$ gives the second moment. By H\"older,
+$\|F(\psi_{a,b}-c_b\Omega_b)\|_2\le
+\|F\|_4\|\psi_{a,b}-c_b\Omega_b\|_4$. The other end vectors are
+bounded in $L^4$ for $a\ge\tau$ by smoothing, the intervening semigroup
+is a contraction, and $\|\psi_{T,b}\|_2^2\ge c_b^2$.
+The slab expectations therefore converge to their vacuum values
+uniformly on the above family at each fixed $t\ge0$. At fixed $b$ the
+same convergence is uniform in spatial translates of $F$, whose
+free $L^4$ norms agree.
+
+Free spatial translations mix in $L^2$ of the Euclidean law and of
+its time-zero marginal. Indeed the massive covariance in
+\cite[Section~1.1]{I} gives cross-covariances tending to zero for
+two finite sets of compact test smears under relative translation.
+Gaussian characteristic functions give factorization for bounded
+Weyl cylinders. Their span is dense by uniqueness of the
+finite-dimensional Fourier transforms and generation of the field
+sigma-algebra by the smears. Density and Cauchy--Schwarz give mixing
+for $L^2$ functions. Fixed-slab Boltzmann factors, also when multiplied
+by the stated insertions, belong to $L^2$ by
+\cite[Lemma~3.2]{I}, H\"older and free Gaussian moments.
+
+For the plateau assertion, let $\delta>0$ be a common gap on the tail
+of $g_0$ and take $g\in\mathcal C$ smooth. For large $R$ the summands in
+$b_R=g+g_0(\cdot-R)$ have disjoint supports. Translating $b_R$ back
+puts it in the chosen tail, so $\Delta(b_R)\ge\delta$ by
+\cite[Proposition~3.1]{I}, and $\|b_R\|_1=\|g\|_1+\|g_0\|_1$.
+At fixed $T$, linearity of the action factors its Boltzmann weight
+into the factor for $g$ and the translated factor for $g_0$.
+Mixing cancels the distant factor in the normalized expectations as
+$R\to\infty$. The uniform slab comparison then transfers the centered
+vacuum bound from $b_R$ to $g$, giving, with $\zeta=Q_gF\Omega_g$,
+\[
+ \langle\zeta,e^{-tH_g}\zeta\rangle\le e^{-\delta t}\|\zeta\|^2
+ \qquad(t\ge0).
+\]
+For measurable $g$, smooth by compactly supported probability
+mollifiers of radii tending to zero. The resulting cutoffs $g_j$ lie
+in $[0,1]$, have a common compact support bound, and converge almost
+everywhere. At each $T$ Wick isometry gives convergence of the slab
+interactions in $L^2$. The squared $L^2$ difference is a finite sum of
+integrals of two profile differences against powers of the covariance,
+which are locally integrable by \cite[(1.1), Section~1.2]{I}.
+Dominated convergence applies on the fixed compact product. The weights
+converge in probability and are bounded in $L^{2q}$ for every finite
+$q\ge1$ by \cite[Lemma~3.2]{I}, so converge in $L^q$. The normalized
+slab expectations converge by H\"older, and the uniform slab
+comparison for $g_j$ passes the displayed bound to $g$.
+The centered vectors span densely in $\Omega_g^\perp$ by the polynomial
+density argument of \cite[Theorem~3.4]{I}. For any $E<\delta$ their
+spectral mass on $[0,E]$ is bounded by
+$e^{-(\delta-E)t}\|\zeta\|^2$, hence vanishes. Thus every positive tail
+gap lower bound holds on $\mathcal C$. Since the tail lies in
+$\mathcal C$, its gap infimum is at least the global infimum. If the
+tail infimum is zero, both are zero. Taking $g=0$ gives the ceiling $m$.
+
+For the essential spectrum, fix $g$ and a nonzero real
+$f\in C_c^\infty(\mathbb R)$. Set
+$\xi_R=Q_g\varphi(f(\cdot-R))\Omega_g$. Mixing at fixed slab size and
+the uniform-in-translate slab comparison show that
+$\langle\xi_R,e^{-tH_g}\xi_R\rangle$ tends to the free one-particle
+correlation for $f$ for every $t\ge0$, including the variance at zero.
+Testing integer $t$ and using polynomial approximation on $[0,1]$
+with variable $e^{-E}$ gives weak convergence of these finite spectral
+measures on $[0,\infty]$. The limiting measure is the pushforward of
+$|\widehat f(k)|^2\,dk/(2\sqrt{k^2+m^2})$ under
+$k\mapsto\sqrt{k^2+m^2}$ by \cite[Section~1.1]{I}, with unitary
+Fourier transform. Its support is $[m,\infty)$ because $\widehat f$
+is entire and nonzero.
+The vectors $\xi_R$ are bounded by H\"older. Before applying $Q_g$,
+test the field vectors against $\overline v\Omega_g\in L^2(\nu)$ for
+$v\in L^4(\nu)$. Time-zero mixing and the zero free mean give weak
+convergence to zero on this dense test class, hence on $L^2(\nu)$.
+Applying $Q_g$ preserves the weak limit. Each neighborhood of any point
+of $[m,\infty)$ therefore has a spectral projection of infinite rank.
+Indeed a nonnegative
+continuous test supported there has positive limiting integral, and
+a finite-rank projection sends a bounded weakly null sequence to
+zero in norm. This proves the inclusion.
+\end{proof}
+\section{The quadratic spatial cutoff}
+\label{sec:quadratic-comparison}
+
+Use the canonical normalization of \cite{I}. For
+\(P(y)=P_2y^2+P_1y+P_0\) with \(P_2>0\), set
+\[
+ \begin{gathered}
+ q=2\lambda P_2,\qquad j=\lambda P_1,\qquad \mu=\sqrt{m^2+q},\\
+ A_g=-\partial_x^2+m^2+qg,\qquad B=-\partial_x^2+\mu^2.
+ \end{gathered}
+\]
+The coefficient of the Wick square in the Hamiltonian is \(q/2\).
+The coupling inside the squared mass in \cite[Sections~1 and~3]{M2} is \(q\).
+The compact-cutoff gap is exactly \(m\) for all these couplings
+\cite[Proposition~3.5]{I}.
+Let \(W(f,h)=\exp(i(\varphi(f)+\Pi(h)))\). For a real function \(a\) and a
+strictly positive one-particle squared energy \(A\), write
+\[
+ \mathcal G(A,a;f,h)=
+ \exp\!\left(i\langle a,f\rangle-\frac14
+  \big(\langle f,A^{-1/2}f\rangle+\langle h,A^{1/2}h\rangle\big)\right).
+\]
+Pairings with positive powers of \(A\) are quadratic-form pairings.
+
+\begin{proposition}\label{prop:quadratic-comparison}
+For every coupling \(\lambda\geq 0\), the compact-cutoff vacuum and its
+full plateau limit have characteristic functions
+\[
+ \begin{aligned}
+ \omega_g(W(f,h))&=\mathcal G(A_g,a_g;f,h), & a_g&=-jA_g^{-1}g,\\
+ \omega_\infty(W(f,h))&=\mathcal G(B,a_\infty;f,h), & a_\infty&=-j/\mu^2.
+ \end{aligned}
+\]
+Let \(I\) be any bounded open interval and assume that \(g=1\) almost
+everywhere on \(I_d=\{x:\operatorname{dist}(x,I)<d\}\), with \(d\geq 1\).
+There is a constant \(C\), depending only on \(m,q\), such that
+\begin{equation}\label{eq:quadratic-norm-rate}
+ \| (\omega_g-\omega_\infty)|_{\A(I)}\|
+ \leq C\bigl(|j|e^{-\mu d}+d^{-1/2}e^{-2\mu d}\bigr).
+\end{equation}
+For \(q>0\), the rate \(d^{-1/2}e^{-2\mu d}\) for \(j=0\) and the
+rate \(e^{-\mu d}\) for \(j\ne0\) have matching lower bounds, with the actual plateau distance
+\(d_R=R-\sup_{x\in I}|x|\), for the
+step cutoffs \(g_R=\mathbf1_{[-R,R]}\) and any fixed nonempty observation interval
+\(I\), using one fixed position Weyl operator in \(I\).
+\end{proposition}
+
+\begin{proof}
+\emph{Identification.}
+Apply the Gaussian slab formula of \cite[Proposition~3.5]{I}
+with \(b_{T,g}=\mathbf1_{[-T,T]}\otimes g\). It gives covariance
+\((-\Delta+m^2+qb_{T,g})^{-1}\) and mean equal to this resolvent on
+\(-jb_{T,g}\). Let \(G_{T,g}\) denote its kernel. The heat-kernel
+Feynman--Kac formula gives \(0\leq G_{T,g}(z,z')\leq
+G_m(z-z')\), where \(G_m\) is the free massive Green kernel on the
+plane and \(\int G_m=m^{-2}\). It also gives convergence for
+\(z\ne z'\) to the kernel with potential \(qg(x)\), by bounded
+convergence in the heat kernel followed by domination in the heat-time
+integral. Apply dominated convergence to the slab mean against a fixed
+compact time-zero test function. For the limiting kernel the heat
+semigroup separates in time and space. Integrating out the time
+variable leaves the spatial Green kernel \(A_g^{-1}\). Hence the
+mean of the time-zero ground-state law is \(a_g=-jA_g^{-1}g\).
+Its covariance is \(C_g=(2A_g^{1/2})^{-1}\), by the two-slice
+formula in \cite[Prop.~3.5]{I}.
+
+The phase of the ground vector is fixed by positivity. This also
+determines the momentum characteristic function. In the Gaussian realization the canonical
+momentum exponential is the positive weighted pullback of a translation:
+for law \(\nu\) it sends \(u(v)\) to
+\((d\nu_{-h}/d\nu(v))^{1/2}u(v+h)\), where \(\nu_{-h}\) is the law
+of \(v-h\). Indeed the Cameron--Martin formula gives the
+infinitesimal generator \(D_h-L_h/2\) of these pullbacks, where
+\(D_h\) is the directional derivative and \(L_h\) is the
+centered Cameron--Martin functional of the free law. On free Gaussian Wick
+polynomials the annihilation operator in \(\Pi(h)\) acts as
+\(D_h/\sqrt2\), and the sum of creation and annihilation acts as
+\(L_h/\sqrt2\). Thus this generator is \(i\Pi(h)\) on the
+canonical field core. Multiplication by the strictly positive ground vector conjugates
+the formula to the time-zero ground-state law, with the same positive
+square root by the chain rule. If that law has mean \(a\) and covariance
+\(C\), write \(L_h\) for the real centered Gaussian Cameron--Martin
+functional with variance \(\|C^{-1/2}h\|^2\) and covariance
+\(\mathbb E[(v(f)-\langle a,f\rangle)L_h]=\langle f,h\rangle\).
+The symmetric Weyl product
+\(e^{i\varphi(f)/2}e^{i\Pi(h)}e^{i\varphi(f)/2}\) has expectation
+\[
+ \begin{aligned}
+ &\mathbb E\!\left[\exp\!\left(i(v(f)+\langle f,h\rangle/2)
+       -L_h/2-\|C^{-1/2}h\|^2/4\right)\right]\\
+ &\qquad=\exp\!\left(i\langle a,f\rangle-\tfrac12\langle f,Cf\rangle
+                       -\tfrac18\|C^{-1/2}h\|^2\right).
+ \end{aligned}
+\]
+Taking \(C=C_g\) proves the stated formula for \(\omega_g\).
+
+On bounded functions the resolvent identity for the means reads
+\begin{equation}\label{eq:quadratic-mean}
+ a_g-a_\infty=\frac{jm^2}{\mu^2} A_g^{-1}(1-g).
+\end{equation}
+Indeed \(A_g(a_g-a_\infty)=(jm^2/\mu^2)(1-g)\), and the positive
+Green kernel defines its bounded solution. Uniqueness among bounded
+solutions follows by the maximum principle. On \([-R,R]\) a solution
+of the homogeneous equation bounded by \(K\) is dominated in absolute
+value by \(K\cosh(mx)/\cosh(mR)\), and \(R\to\infty\).
+Strong convergence of the bounded multiplication potentials along the
+plateau net gives strong resolvent convergence \(A_g\to B\).
+The integral formulas below give strong convergence to zero of the differences of
+\(\pm1/2\) powers, dominated by \(qs^{\pm1/2}(m^2+s)^{-2}\).
+In \eqref{eq:quadratic-mean}, \(A_g^{-1}(x,z)\leq
+(2m)^{-1}e^{-m|x-z|}\) gives local convergence of the means. Thus the
+characteristic function of the limit in \cite[Prop.~3.5]{I} is
+\(\mathcal G(B,a_\infty;f,h)\). Local normality determines its
+extension from these Weyls to each \(\A(I)\).
+
+\emph{Covariance estimates.}
+Put \(u=1-g\), \(A_\tau=B-\tau qu\), and
+\(R_\tau(s)=(A_\tau+s)^{-1}\) for \(0\leq\tau\leq1\). Differentiating
+this resolvent in \(\tau\) and using the fractional-power formula gives
+\begin{align}
+ D_\varphi&=A_g^{-1/2}-B^{-1/2}
+ =\frac q\pi\int_0^1\!d\tau\int_0^\infty\!ds\,s^{-1/2}
+       R_\tau(s)uR_\tau(s),\label{eq:quadratic-cov-phi}\\
+ D_\Pi&=B^{1/2}-A_g^{1/2}
+ =\frac q\pi\int_0^1\!d\tau\int_0^\infty\!ds\,s^{1/2}
+       R_\tau(s)uR_\tau(s).\label{eq:quadratic-cov-pi}
+\end{align}
+Both integrals converge in operator norm by \(\|R_\tau(s)\|\leq
+(m^2+s)^{-1}\). The second gives the bounded difference of the
+square roots, initially evaluated on their common form core.
+
+Write \(I_d=(a,b)\), \(\kappa_0=(m^2+s)^{1/2}\), and
+\(\kappa=(\mu^2+s)^{1/2}\). For \(z\notin I_d\), the Green kernel
+\(R_\tau(s)(x,z)\), as a function of \(x\in I_d\), solves the constant
+homogeneous equation \((-\partial_x^2+\kappa^2)R=0\). At \(x=a,b\)
+its value is bounded by \((2\kappa_0)^{-1}e^{-\kappa_0
+\operatorname{dist}(z,I_d)}\) using Feynman--Kac domination. This bound holds at the endpoints
+also for measurable cutoffs, since the form resolvent maps \(H^{-1}\) to
+\(H^1\), and \(x\mapsto\delta_x\) is continuous into \(H^{-1}\).
+The Green kernel is therefore continuous and inherits the almost
+everywhere bound. The exact
+solution in \((a,b)\) interpolates the two boundary values with weights
+\[
+ \frac{\sinh(\kappa(b-x))}{\sinh(\kappa(b-a))},\qquad
+ \frac{\sinh(\kappa(x-a))}{\sinh(\kappa(b-a))},
+\]
+respectively. These
+weights are bounded by \(C e^{-\kappa(x-a)}\) and
+\(C e^{-\kappa(b-x)}\), and their derivatives by \(2\kappa\) times
+these bounds. Here the denominator factor \(1-e^{-2\kappa(b-a)}\)
+is bounded below by \(1-e^{-4\mu}\).
+
+Choose a smooth \(\chi\) equal to one on \(I\) with support in
+\(I_{1/2}\) and with uniformly bounded derivative, using ramps of fixed
+width at the two ends of \(I\). With \(D=d-1/2\),
+\[
+ \int_{I_{1/2}}(e^{-\kappa(x-a)}+e^{-\kappa(b-x)})^2\,dx
+ \leq 2\kappa^{-1}e^{-2\kappa D}.
+\]
+Consequently, for \(k=0,1\),
+\begin{equation}\label{eq:quadratic-kernel-cost}
+ \|\chi R_\tau(s)(\cdot,z)\|_{H^k}^2
+ \leq \frac{C(1+\kappa^2)^k}{\kappa\kappa_0^2}
+ e^{-2\kappa D-2\kappa_0\operatorname{dist}(z,I_d)}.
+\end{equation}
+The integral over \(z\notin I_d\) supplies a factor \(1/\kappa_0\).
+For the remaining \(s\)-integral set \(t=\kappa-\mu\), so that
+\(s=t(2\mu+t)\). For \(s^\alpha\) with \(\alpha=\pm1/2\), the
+resulting weight outside \(e^{-2\mu D-2tD}\) is at most
+\(Ct^\alpha(1+t)^K\) for a fixed \(K\). Rescaling \(t\) by \(D^{-1}\)
+and using \(D\geq1/2\) bounds its integral by
+\(C D^{-1-\alpha}e^{-2\mu D}\). The constants are independent of \(I\).
+
+\emph{From covariance to local norm.}
+Assume first that the two states being compared have the same mean on \(I\).
+There are centered real Gaussian random functions \(U_\varphi\) in
+\(H^1\) and \(U_\Pi\) in \(L^2\), both supported in
+\(\operatorname{supp}\chi\), whose \(L^2\) covariance forms are
+\(\chi D_\varphi\chi/2\) and \(\chi D_\Pi\chi/2\). To construct them,
+use the kernels \(\chi R_\tau(s)(\cdot,z)\) from the two
+resolvent integrals, with parameter measure
+\[
+ (q/2\pi)s^\alpha u(z)\,d\tau\,ds\,dz .
+\] Integration against these
+kernels defines Hilbert--Schmidt operators from the corresponding
+parameter \(L^2\) spaces to \(H^1\) or \(L^2\), by
+\eqref{eq:quadratic-kernel-cost}. Applying each operator to an
+isonormal Gaussian series constructs the random function. The sum of
+squared norms of the kernel vectors is its expected squared norm. The
+preceding integral estimates therefore give
+\begin{equation}\label{eq:quadratic-noise-cost}
+ \mathbb E\|U_\varphi\|_{H^1}^2\leq Cd^{-1/2}e^{-2\mu d},\qquad
+ \mathbb E\|U_\Pi\|_2^2\leq Cd^{-3/2}e^{-2\mu d}.
+\end{equation}
+Conjugating \(\omega_\infty\) by \(e^{i\Pi(U_\varphi)}\) and averaging
+adds \(D_\varphi\) to its position quadratic form on \(I\).
+Conjugating the cutoff state by \(e^{i\varphi(U_\Pi)}\) and averaging
+adds \(D_\Pi\) to its momentum quadratic form on \(I\). Thus the
+resulting states agree on all local Weyls. The displacements are in a
+common larger local algebra, by compactly supported smooth approximation
+in the canonical field norms and strong continuity. Strong continuity of the displacements gives norm continuity of the
+displaced vector functionals. Their averages in the local predual are
+normal, so agreement extends to \(\A(I)\).
+
+For a self-adjoint generator \(X\) with centered Gaussian spectral law
+in a unit vector \(\Omega\), the difference between the symmetric average
+of the two displacements \(e^{\pm iX}\) and the original vector state
+has norm at most \((1+\sqrt3)\operatorname{Var}_\Omega(X)\). Indeed,
+the second derivative of \(\langle e^{itX}\Omega,Ae^{itX}\Omega\rangle\)
+has absolute value at most
+\(2(\|X^2\Omega\|+\|X\Omega\|^2)\|A\|\). Averaging the Taylor
+formulas at \(t=\pm1\) cancels the first derivatives, and the Gaussian
+second and fourth moments give the stated bound. Subtracting a scalar
+from a generator has no effect on conjugation. This argument applies in
+a normal GNS representation of the larger local algebra. Symmetry of
+the random functions permits applying the bound before averaging.
+The variances of \(\Pi(U_\varphi)\) in the full state and
+\(\varphi(U_\Pi)\) in the cutoff state are bounded by
+\(C\|U_\varphi\|_{H^1}^2\) and \(\|U_\Pi\|_2^2/(2m)\), respectively.
+The triangle inequality and \eqref{eq:quadratic-noise-cost} now give
+\eqref{eq:quadratic-norm-rate} when the means match.
+
+For general \(j\), first displace the cutoff mean to \(a_\infty\) on
+\(I\) by the momentum smearing \(\chi(a_\infty-a_g)\).
+The cost in state norm is at most twice the standard deviation of this
+momentum generator, by the first derivative of the same vector-state
+formula. It is at most \(C\|\chi(a_\infty-a_g)\|_{H^1}\) by the
+covariance bound \(A_g^{1/2}\leq B^{1/2}\). Integrating the two
+endpoint exponential bounds and their first derivatives at \(s=0\)
+against \(u(z)\) in \eqref{eq:quadratic-mean} gives
+\(\|\chi(a_\infty-a_g)\|_{H^1}\leq C|j|e^{-\mu d}\). In this last
+step the \(z\)-integral of \(e^{-m\operatorname{dist}(z,I_d)}\) is
+\(2/m\), and the square of the remaining sum of endpoint exponentials
+is integrated as in \eqref{eq:quadratic-kernel-cost}. The displacement
+preserves the cutoff covariance. This proves \eqref{eq:quadratic-norm-rate}.
+
+\emph{Matching lower bounds.}
+For the step \(g_R\), let \(\rho=(\kappa-\kappa_0)/(\kappa+\kappa_0)\).
+For \(x,y\in[-R,R]\), matching the solutions decaying at the two
+exterior infinities gives the exact difference
+\begin{equation}\label{eq:quadratic-reflection-kernel}
+ \begin{aligned}
+ &\bigl((A_{g_R}+s)^{-1}-(B+s)^{-1}\bigr)(x,y)\\
+ &\qquad=
+ \frac{\rho e^{-2\kappa R}\cosh(\kappa(x+y))
+       +\rho^2e^{-4\kappa R}\cosh(\kappa(x-y))}
+      {\kappa(1-\rho^2e^{-4\kappa R})}.
+ \end{aligned}
+\end{equation}
+The two solutions inside are
+\[
+ e^{\kappa(x+R)}+\rho e^{-\kappa(x+R)},\qquad
+ e^{\kappa(R-x)}+\rho e^{-\kappa(R-x)} .
+\]
+They have logarithmic derivatives
+\(\kappa_0\) at \(-R\) and \(-\kappa_0\) at \(R\). Their positive
+Wronskian is \(2\kappa(e^{2\kappa R}-\rho^2e^{-2\kappa R})\).
+Multiplication and subtraction of the free kernel at mass \(\mu\)
+yields \eqref{eq:quadratic-reflection-kernel}.
+
+Fix nonzero \(f\geq0\) in \(C_c^\infty(I)\). Integrating this difference
+against \(f(x)f(y)\) and \(s^\alpha\,ds/\pi\) gives the asymptotic
+\(c_\alpha(f)R^{-1-\alpha}e^{-2\mu R}\), for \(\alpha=\pm1/2\), where
+\[
+ c_\alpha(f)=\frac{\Gamma(1+\alpha)\mu^\alpha}{\pi}
+  \frac{\mu-m}{\mu+m}\int f(x)f(y)\cosh(\mu(x+y))\,dx\,dy>0.
+\]
+To obtain the coefficient, substitute \(t=\kappa-\mu\) as above,
+then rescale \(t=v/R\). The first term converges under the integral
+with an integrable majorant of the form \(Cv^\alpha(1+v)^Ke^{-v}\)
+for sufficiently large \(R\), since \(f\) has fixed compact support.
+The second term is exponentially smaller by the same estimate.
+For \(j=0\), the norm-one test \(W(f,0)\) gives an asymptotic difference
+of \(\tfrac14 e^{-\langle f,B^{-1/2}f\rangle/4}\) times the
+\(\alpha=-1/2\) covariance difference. Since \(d=R-\sup_{x\in I}|x|\), this is the
+claimed lower bound for the centered state.
+
+For \(j\neq0\), the bounded even solution of the matching problem for
+\eqref{eq:quadratic-mean} is, inside \([-R,R]\),
+\[
+ a_{g_R}(x)-a_\infty=
+ \frac{jm/\mu^2}{\mu\sinh(\mu R)+m\cosh(\mu R)}\cosh(\mu x).
+\]
+At \(R\), its value and derivative match the exterior solution
+\(j/\mu^2+C_0e^{-m(x-R)}\). After removing the full-state phase on
+\(W(f,0)\), the imaginary part of the expectation difference is the
+positive cutoff Gaussian amplitude times
+\(\sin\langle a_{g_R}-a_\infty,f\rangle\). Its absolute value is
+asymptotic to a positive constant times \(e^{-\mu R}\), giving the
+claimed lower bound.
+\end{proof}
+For centered quadratic interactions one can also compare two compact
+cutoffs $g,g'$ which agree on $I_d$ with an arbitrary common value
+there. Write $V(f)=\lambda\int f(x){:}P(\varphi(x)){:}\,dx$ and
+$M_\ell=\sup_{b,f}\|V(f)\Omega_b\|$ over all compact cutoffs $b$ and
+$|f|\le1$ supported in an interval of length $\ell$.
+This number is finite by \cite[Proposition~3.5 and Theorem~5.1]{I}.
+The centered Gaussian ground vector $\Omega_b$ and $V(f)$ are even
+under field reflection. In the Gaussian realization the reflection
+acts as $(-1)^n$ on chaos $n$. The excited component of $V(f)\Omega_b$
+therefore belongs to the sum of the even chaoses of order at least two, of energy
+at least $2m$ under the second-quantized cutoff Hamiltonian. For any bounded local self-adjoint observable
+$A$, its cross spectral measure with this vector consequently has
+support in $[2m,\infty)$. The time average in \cite[Lemma~4.2]{I}
+bounds the response matrix element by
+$M_\ell\|A\|/[2m\cosh(2mr)]$ at separation $r$, since the multiplier
+on that support is
+$\cos(r\sqrt{E^2-4m^2})/\cosh(2mr)$ and $1/E\le1/(2m)$.
+The affine-path derivative in \cite[Proposition~4.1]{I} has a factor
+of two. Summing over the two length-$\ell$ cells at distances
+at least $d+n\ell$, $n\ge0$, gives
+\[
+ \|(\omega_g-\omega_{g'})|_{\A(I)}\|
+ \le \frac{4M_\ell}{2m}\sum_{n\ge0}
+                 \frac1{\cosh(2m(d+n\ell))}.
+\]
+This estimate concerns agreement on an interval.
+Proposition~\ref{prop:quadratic-comparison} uses the specified value
+one on the interval to obtain the sharp homogeneous-mass rate.
+\subsection{Locally normal ground states of the homogeneous quadratic theory}
+\label{sec:quadratic-ground-classification}
+
+Use \(\mu,a_\infty\) from Proposition~\ref{prop:quadratic-comparison}.
+Here \(W(f,h)\) uses \(\varphi(f)-a_\infty\int f\) and \(\Pi(h)\).
+Write \(e=B^{1/2}\) and denote the homogeneous vacuum by \(\omega_\mu\).
+A ground state is an invariant state on \(\A\) whose canonical GNS time
+translations are strongly continuous with nonnegative generator \cite{I}.
+
+The homogeneous dynamics takes \(W(v)\) to \(W(S_t v)\), where
+\(v=(f,h)\) is compact smooth real data and
+\[
+ S_t(f,h)=
+ \bigl(\cos(te)f-e\sin(te)h,\ e^{-1}\sin(te)f+\cos(te)h\bigr).
+\]
+In cutoff Gaussian coordinates the Hamiltonian is \(d\Gamma(A_g^{1/2})\)
+\cite[Prop.~3.5]{I}, and the Gaussian shift formula gives the corresponding
+one-particle action on Weyls centered by \(a_g\). For a smooth cutoff
+with plateau containing the propagation region, finite propagation
+for the wave equation gives the displayed flow. Since
+\(B(a_g-a_\infty)=0\) on the plateau and \(\partial_t f_t=-Bh_t\),
+integration by parts gives \(\langle a_g-a_\infty,f_t-f\rangle=0\).
+Thus replacing \(a_g\) by \(a_\infty\) introduces no time phase. Normality
+extends the Weyl identity to the local algebras.
+
+\begin{proposition}\label{prop:quadratic-ground-classification}
+Let \(\sigma_{a,b}\) be the field displacement by \(s_{a,b}(x)=
+ae^{\mu x}+be^{-\mu x}\), for \(a,b\in\mathbb R\).
+Every locally normal ground state is a unique probability mixture of
+\(\omega_\mu\circ\sigma_{a,b}\). The displaced vacua are pure, are
+pairwise disjoint, and have GNS gap \(\mu\). Only \(\omega_\mu\) is
+spatially translation invariant among these mixtures.
+\end{proposition}
+
+\begin{proof}
+The displacement multiplies \(W(f,h)\) by \(e^{i\langle s_{a,b},f\rangle}\).
+A smooth compact momentum smearing equal to \(s_{a,b}\) on the observation
+interval implements it by conjugation. The conjugations agree on overlaps
+by the CCR and normality, defining an automorphism of \(\A\).
+Since \(Bs_{a,b}=0\), integration by parts shows that
+\(\langle s_{a,b},f_t\rangle\) is constant. Thus the displacement commutes
+with the dynamics.
+
+In the GNS representation of a locally normal state, vectors
+\(\pi(C)\Omega\) with \(C\) local induce normal functionals on every
+local algebra, by embedding \(C\) and the algebra in a larger interval.
+Density and norm closure of the local preduals imply local normality of
+the representation. Kaplansky density then makes the Weyl orbit cyclic.
+The vacuum's GNS is thus the massive Fock representation. Compact data
+are dense in the one-particle norm, so these Weyls act irreducibly.
+The time generator is \(d\Gamma(e)\), with gap \(\mu\).
+Commuting displacements preserve these properties.
+
+For a locally normal ground state \(\omega\), define
+\(k(f,h)=e^{-1/2}f+i e^{1/2}h\) and
+\(\chi(v)=\omega(W(v))/\omega_\mu(W(v))\).
+Then \(k(S_t v)=e^{ite}kv\). For compact data \(u,v\), put
+\[
+ F_\omega(t)=\omega\bigl(W(u)\alpha_t(W(v))\bigr),\qquad
+ G_\omega(t)=\omega\bigl(\alpha_t(W(v))W(u)\bigr).
+\]
+The spectral condition gives bounded analytic extensions to the upper
+and lower half-planes, continuous to the boundary. The vacuum functions
+with inner products linear in the second argument are
+\[
+ F_\mu(t)=c e^{-\langle ku,e^{ite}kv\rangle/2},\qquad
+ G_\mu(t)=c e^{-\langle kv,e^{-ite}ku\rangle/2},
+\]
+where \(c=e^{-(\|ku\|^2+\|kv\|^2)/4}\). Their reciprocals are bounded
+since the respective semigroups are contractions. The CCR identify
+both quotients \(F_\omega/F_\mu\) and \(G_\omega/G_\mu\) on the real axis
+with \(\chi(u+S_t v)\). Morera's and Liouville's theorems make the glued
+function constant. Taking \(u=w-v\), replacing \(v\) by \(v/t\)
+in the resulting invariance under \((S_t-1)v\), and passing to \(t=0\)
+gives \(\chi(w+Lv)=\chi(w)\), where \(L(f,h)=(-Bh,f)\).
+Indeed, the difference quotient converges in the one-particle norm,
+and finite propagation keeps all these data in a fixed bounded
+interval for small \(t\). The one-particle norms for bare and homogeneous
+mass are equivalent, so local normality gives the required continuity.
+
+Write \(\ell_\pm(f)=\int e^{\pm\mu x}f(x)\,dx\).
+The range of \(L\) is the common kernel of the two moments on the
+first component, by integration by parts and the formula for \(B^{-1}f\).
+Indeed, its convolution kernel \(e^{-\mu|x|}/(2\mu)\) makes \(B^{-1}f\)
+vanish off the convex hull of \(\operatorname{supp}f\) when both moments
+vanish. Thus \(\chi(f,h)=\psi(\ell_+(f),\ell_-(f))\). A right inverse using
+two fixed compact smears gives continuity of \(\psi\) by local normality.
+
+For \(p\in\mathbb R^2\), let \(J_Rp\) be the linear combination of
+\(\eta(\cdot-R)\) and \(\eta(\cdot+R)\) with moment pair \(p\), for a
+fixed nonnegative nonzero compact smooth \(\eta\). The two-by-two
+moment matrix has entries given by \(\ell_\pm(\eta)\) times
+\(e^{\pm\mu R}\) or \(e^{\mp\mu R}\), and its inverse is
+\(O(e^{-\mu R})\). Thus \(\|e^{-1/2}J_Rp\|\to0\).
+The functions \(p\mapsto\omega(W(J_Rp,0))\) are positive definite by
+the Abelian position Weyl relations and tend pointwise to \(\psi(p)\).
+Bochner's theorem gives the unique probability measure on
+\(\mathbb R^2\), hence the mixture on Weyls. The local displacement
+unitaries depend strongly continuously on \((a,b)\), so the displaced
+states are integrable in the local preduals. Normality then extends the
+identity to all local algebras, and density gives it on \(\A\).
+
+Conversely, a probability mixture is locally normal and invariant.
+Its correlations \(\omega(C^*\alpha_t(C))\) are continuous by dominated
+convergence. Measurability for \(C\in\A\) follows by local norm
+approximation. Hence the canonical GNS group is strongly continuous.
+Testing these correlations with Schwartz functions whose transforms
+\(\int e^{itE}f(t)\,dt\) are supported in \(E<0\) gives zero for each
+displacement and thus for the mixture. The generator is nonnegative.
+
+Translations rescale the moments by \(e^{\mu y}\) and \(e^{-\mu y}\).
+Fourier uniqueness gives the same dilation invariance for the mixing
+measure of a translation-invariant state. Each marginal's tail outside
+any positive radius equals its tail at arbitrarily large radii, hence
+the measure is \(\delta_{(0,0)}\). In the displaced Fock realizations
+\(W(J_Rp,0)\) converges strongly to the scalar \(e^{i(ap_++bp_-)}\).
+For distinct parameter pairs the limits differ for some \(p\), so no
+nonzero intertwiner exists.
+\end{proof}
+\section{Norm convergence at fixed coarse resolution}
+
+\begin{theorem}\label{th:fixed}
+Fix $L,m>0$ and $\lambda\ge0$. Use the homogeneous Wick-quartic
+model on $\mathbb T_L=\R/(2L\mathbb Z)$ with the lattice-matched
+continuum convention $(a,b)=(0,0)$ of \cite[Section~1]{V4}.
+For a coarse scale $M$, let $\alpha_M^N$ be the $D4$ refinement
+to the fine lattice and $\beta_M$ the continuum torus embedding. Write $\rho_{N,M}=\omega_{N,L,\lambda,1}\circ\alpha_M^N$ and
+$\rho_{\infty,M}=\omega^{\rm ct}_{L,\lambda}\circ\beta_M$. In the irreducible
+Schr\"odinger representation of the finite-dimensional coarse canonical
+commutation relations, these states have unique normal extensions with
+trace-one density operators $D_{N,M}$ and $D_{\infty,M}$. They satisfy
+\[
+ \lim_{N\to\infty}\|D_{N,M}-D_{\infty,M}\|_1=0,
+ \qquad
+ \lim_{N\to\infty}\|\rho_{N,M}-\rho_{\infty,M}\|_{\mathfrak W_{M,L}^*}=0.
+\]
+The first convergence is equivalently uniform convergence on the operator
+unit ball of the coarse Schr\"odinger von Neumann algebra.
+\end{theorem}
+
+\begin{proof}
+Choose real linear canonical coordinates $z=(a,b)\in\mathbb R^{2d}$ for the
+coarse symplectic space, where $d=|\Lambda_M|$. For example, take
+$a=\sqrt{\varepsilon_M}\,q$ and $b=\sqrt{\varepsilon_M}\,p$ in \cite[(1.7)]{model}. Thus $\sigma(z,z')=a\cdot b'-b\cdot a'$. On
+$\mathcal H_M=L^2(\mathbb R^d)$ the Weyl operators act by
+\[
+ (W(a,b)u)(x)=e^{ia\cdot(x+b/2)}u(x+b).
+\]
+The lattice pullbacks are regular representations of these commutation
+relations, since their symplectic embeddings are linear and the target
+Weyl operators act in finite-dimensional Schr\"odinger representations.
+The continuum pullback is regular as well. The embedding has image in
+$H^{-1/2}(\mathbb T_L)\oplus iH^{1/2}(\mathbb T_L)$ by \cite[Theorem~7.1]{V3}, and
+the Fock Weyl operators are strongly continuous in the one-particle norm.
+The Stone--von Neumann theorem in its multiplicity form \cite[Chapter~1]{Folland} identifies each
+of the pulled-back representations with $W(\cdot)\otimes 1$ on
+$\mathcal H_M\otimes\mathcal K$, with a possibly different multiplicity
+space $\mathcal K$ for each pullback. Taking the partial trace of the
+corresponding rank-one vector density over $\mathcal K$ gives the asserted
+positive trace-one operators. The Schr\"odinger Weyl operators act
+irreducibly and generate $B(\mathcal H_M)$ as a von Neumann algebra. Hence
+a normal extension to $B(\mathcal H_M)$ is unique.
+
+Suppress $M$ and set $\chi_j(z)=\operatorname{Tr}(D_jW(z))$, for
+$j=N,\infty$. Theorem~6.2 of \cite{V4} gives $\chi_N(z)\to\chi_\infty(z)$ for each
+$z$. Set $v(x)=\pi^{-d/4}e^{-|x|^2/2}$. The rank-one projection onto $v$
+is the weak operator integral
+\[
+ P_v=(2\pi)^{-d}\int_{\mathbb R^{2d}}e^{-|z|^2/4}W(z)\,dz.
+\]
+Indeed, inserting the Schr\"odinger formula and writing $y=x+b$, the
+Gaussian integral in $a$ gives the kernel
+$\pi^{-d/2}\exp(-|x+y|^2/4-|y-x|^2/4)=v(x)\overline{v(y)}$.
+Both sides are bounded, so the calculation on compactly supported smooth
+vectors determines the operator. Multiplying by $W(u)$ on the left and
+$W(w)^*$ on the right, the Weyl relations express
+$|W(u)v\rangle\langle W(w)v|$ as a weak integral of $W(u+z-w)$ with the
+same Gaussian weight times a phase of modulus one. These integrals can
+be paired against any trace-class operator by trace-norm approximation
+with finite-rank operators and the integrable majorant. Since $|\chi_j(z)|\leq 1$, dominated convergence gives
+\[
+ \operatorname{Tr}\bigl((D_N-D_\infty)|W(u)v\rangle\langle W(w)v|\bigr)
+ \longrightarrow 0.
+\]
+The span of the coherent vectors is dense. Orthogonality to all
+$W(a,0)v$ would make the Fourier transform of the $L^1$ function
+$\overline{f}\,v$ vanish, so $f=0$. Finite linear combinations of the
+indicated rank-one operators are therefore operator-norm dense in the
+compact operators. The bound $\|D_N-D_\infty\|_1\leq 2$ extends convergence
+of the pairings to every compact operator.
+
+Let $P$ be an orthogonal projection and $D$ a positive trace-one
+operator. The Hilbert--Schmidt inequality gives
+\[
+ \begin{aligned}
+ \|D-PDP\|_1
+ &\leq \|(1-P)D^{1/2}\|_2\|D^{1/2}\|_2
+      +\|PD^{1/2}\|_2\|D^{1/2}(1-P)\|_2\\
+ &\leq 2\sqrt{1-\operatorname{Tr}(PD)}.
+ \end{aligned}
+\]
+For finite-rank $P$, convergence on compact operators implies
+$\operatorname{Tr}(PD_N)\to\operatorname{Tr}(PD_\infty)$ and
+$\|P(D_N-D_\infty)P\|_1\to0$, the latter by convergence of the finitely
+many matrix entries. For every $\delta>0$ take $P$ finite rank with
+$1-\operatorname{Tr}(PD_\infty)<\delta$. The triangle inequality and the
+preceding bound give
+$\limsup_N\|D_N-D_\infty\|_1\leq 4\sqrt\delta$. Let $\delta$ decrease to
+zero. Trace-class duality identifies the trace norm with the supremum
+over the unit ball of $B(\mathcal H_M)$. In particular the supremum over
+the coarse Weyl algebra is at most this norm. In fact the two norms
+agree by Kaplansky density in the Schr\"odinger representation and the
+quotient norm property for its image.
+\end{proof}
+
+At fixed $L$ the same finite-torus construction gives
+$E_1(N)-E_0(N)\to\gamma_L>0$ for the matched quartic Hamiltonians
+\cite[Theorem~5.2]{V4}. Theorem~\ref{th:fixed} gives a qualitative
+limit on the entire operator unit ball at fixed $M$. At moving finest
+resolution, every fixed interval with interior admits finest-scale momentum Weyls in the free
+model for which the lattice and continuum expectations differ by
+at least
+\[
+ e^{-\sqrt{2+\sqrt2}/4}-e^{-3\pi/16}=0.0752053795\ldots
+\]
+in the limit inferior \cite[display~(R)]{diagonal}. The formula
+holds for any fixed positive homogeneous mass. A constant field mean
+leaves momentum Weyls unchanged.
+\subsection{Gaussian rates on a fixed set of physical sites}
+\label{sec:free-joint}
+
+\begin{theorem}\label{th:gauss-joint}
+Let $m>0$ and $\lambda=0$. Fix $M$ and a physical coarse spacing
+$\varepsilon=\varepsilon_M$. At fixed $L$, the free states on the whole coarse
+algebra in the model sheet converge to the continuum torus pullback in
+coarse density-matrix trace norm at rate $O(2^{-\theta r})$, where
+$r=N-M$, $\eta=2-\log_2 3$ and $\theta=2\eta/(5+\eta)$.
+
+For the joint limit fix a nonempty finite set $X\subset\varepsilon\mathbb Z$,
+and take tori of period $2L$ with $L=2^s\varepsilon$, $s\ge M$, so that
+$\varepsilon_0=2^M\varepsilon$ stays fixed. On sufficiently large such tori
+regard $X$ as a subset of the coarse lattice. Denote the free lattice
+vacuum restricted through $\alpha_M^{M+r}$ to these sites by $D_{r,L,X}$,
+and the line free vacuum pulled back through the unperiodized $D4$ map
+on $X$ by $D_{\mathbb R,X}$. Here $D$ denotes the density operator in the
+canonical finite-mode Schr\"odinger representation. Put
+$w=\operatorname{diam}(X+[0,3\varepsilon])$, $s_L=2L-w$. There is a constant
+$C=C(m,\varepsilon,X)$ such that for all large enough $L$ and all $r\ge 0$,
+\[
+ \|D_{r,L,X}-D_{\mathbb R,X}\|_1
+ \le C\bigl(2^{-\theta r}+s_L^{-1/2}e^{-m s_L}\bigr).
+\]
+In particular $r\to\infty$ and $L\to\infty$ may be taken jointly, with
+no restriction on their relative growth.
+\end{theorem}
+
+\begin{proof}
+The lattice, symplectic form and $D4$ maps are those of \cite{model},
+(1.1)--(1.8) and (2.6)--(2.16). With $d=|X|$, use the canonical variables
+$z=(\sqrt\varepsilon q,\sqrt\varepsilon p)\in\mathbb R^{2d}$ for real $q,p$
+supported on $X$. For $f=q,p$ put
+\[
+ A_f(k)=\varepsilon\sum_{x\in X} f(x)e^{-ikx}.
+\] Write $P_r$ for the $D4$ filter product of \cite{free}, (1.2),
+$P_\infty=\widehat\phi$, and put $\varepsilon_N=2^{-r}\varepsilon$,
+$\gamma_N(k)=(m^2+4\varepsilon_N^{-2}\sin^2(\varepsilon_Nk/2))^{1/2}$ and
+$\gamma(k)=(m^2+k^2)^{1/2}$. The finite-band and continuum integrands are
+\[
+ g_j(k;z)=|P_j(\varepsilon k)|^2
+        \bigl(\gamma_j(k)^{-1}|A_q(k)|^2+\gamma_j(k)|A_p(k)|^2\bigr),
+ \qquad j=r,\infty,
+\]
+where $\gamma_r=\gamma_N$ and $\gamma_\infty=\gamma$. The lattice characteristic
+function is $e^{-Q_{r,L}(z)/4}$ with
+\[
+ Q_{r,L}(z)=\frac1{2L}\sum_{k\in\Gamma_N}g_r(k;z),\qquad
+ \Gamma_N=\frac{\pi}{L}\{-L/\varepsilon_N,\ldots,L/\varepsilon_N-1\}.
+\]
+This is \cite{free}, (1.3)--(1.5), or the amplitude normalization of
+\cite{V4}, Section~2. The continuum torus form $Q_{\infty,L}$ has the same
+sum over all $k\in (\pi/L)\mathbb Z$, with $g_\infty$ in place of $g_r$.
+On the line the smearing functions are $\sum_{x\in X}f(x)\phi((\cdot-x)/\varepsilon)$
+with Fourier transform $P_\infty(\varepsilon k)A_f(k)$. They have support
+in $X+[0,3\varepsilon]$ and their orthonormal-translate normalization
+preserves the coarse symplectic form. The filter bound below places the
+position and momentum data in $H^{-1/2}(\mathbb R)$ and $H^{1/2}(\mathbb R)$,
+respectively. The line Fock vacuum therefore gives the form
+$Q_{\mathbb R}(z)=(2\pi)^{-1}\int_{\mathbb R}g_\infty(k;z)\,dk$.
+
+All estimates that follow are uniform for $|z|\le1$ and sufficiently
+large $L$, with $m,\varepsilon,X$ fixed. The $A_f$ and their derivatives
+are uniformly bounded. By \cite{free}, Lemmas~2.1--2.2 and 3.1, the
+filter bound $|P_j(\varepsilon k)|^2\le C(1+\varepsilon|k|)^{-2-\eta}$
+(on $\Gamma_N$ for $j=r$) and $m\le\gamma_N\le\gamma\le m+|k|$ give
+\[
+ |g_j(k;z)|\le C(1+|k|)^{-1-\eta}.
+\]
+For $K_r=\varepsilon^{-1}2^{2r/(5+\eta)}$, $[-K_r,K_r]$ lies strictly inside
+the fine Brillouin zone. On this interval the filter-square error is at
+most $C4^{-r}(\varepsilon k)^2$, while the dispersion error is at most
+$\varepsilon_N^2 k^4/(24m)$. Using $\gamma_N,\gamma\ge m$ to compare the
+inverse weights gives $|g_r-g_\infty|\le C4^{-r}(1+|k|)^4$. With momentum
+spacing $\Delta=\pi/L$, the weighted sum of the low-mode bound is at most
+$C4^{-r}(1+K_r)^5$, by counting at most $1+2K_r/\Delta$ terms. The two high-mode
+sums are at most $C(1+K_r)^{-\eta}$ by monotone integral comparison. Thus
+$|Q_{r,L}-Q_{\infty,L}|\le C2^{-\theta r}$, with constant independent of
+$L$ for fixed $X$. For the full coarse lattice at fixed $L$, the same
+quadratic-form bound is (4.7) of \cite{free}. Its bound is uniform for
+canonical $|z|\le1$ since only finitely many coarse Fourier coefficients enter.
+
+The resolvent kernel on the line for $-\partial_x^2+m^2+t$ is
+$(2k_t)^{-1}e^{-k_t|x-y|}$ with $k_t=\sqrt{m^2+t}$. Its periodic
+kernel is the sum of its translates by $2Ln$, as follows either
+from the periodic Green equation or from its Fourier coefficients.
+For two points of the fixed support, the sum of the nonzero images is
+bounded by
+\[
+   \frac{e^{-k_t s_L}}{k_t(1-e^{-2k_t L})}.
+\]
+For compact smooth smears, use the fractional-power resolvent
+formulas in \eqref{eq:quadratic-cov-phi}--\eqref{eq:quadratic-cov-pi}
+before interpolation. In the inverse square root the image kernel has
+weight $t^{-1/2}/\pi$. For the positive square root the local
+identity terms cancel, leaving weight $-t^{1/2}/\pi$.
+For $\alpha=\pm1/2$, substitute $v=k_t-m$ in the absolute bound.
+The integral, for $s_L\ge1$ and sufficiently large $L$, is at most
+\[
+ C e^{-m s_L}\int_0^\infty [v(2m+v)]^\alpha e^{-v s_L}\,dv
+ \le C_m s_L^{-1-\alpha} e^{-m s_L}.
+\]
+The smearing costs the square of its $L^1$ norm, bounded uniformly
+for $|z|\le1$. Approximate the compact $D4$ smears by smooth
+mollifications. The periodizations converge on the torus in the
+required $H^{\pm1/2}$ norm by Fourier multiplication, as on the
+line. The image integrals converge by $L^1$ approximation with
+bounded supports whose diameters tend to $w$. Thus
+$|Q_{\infty,L}-Q_{\mathbb R}|\le C s_L^{-1/2}e^{-m s_L}$.
+
+We pass from covariance forms to density operators. Write each covariance form as $z^T C_jz$.
+All the states are centered regular Gaussian states on finite-dimensional
+CCR, hence have the normal Schr\"odinger densities described above.
+Set $\delta=\|C_1-C_2\|_{\rm op}$ and
+$C_*=(C_1+C_2+\delta I)/2$. For the standard real symplectic matrix $J$,
+average each density over conjugations by $W(u)$ with $u$ centered Gaussian
+of covariance $J(C_*-C_j)J^T/2$. This matrix is positive semidefinite.
+The Weyl relations multiply the characteristic function by
+$\exp[-z^T(C_*-C_j)z/4]$, so the two averaged densities are equal by
+uniqueness of the normal state with that characteristic function.
+
+To estimate the averaging error let $W(u)=e^{iY}$ and let $D$ be a centered
+Gaussian density with covariance $C$. Its spectral distribution for $Y$
+has variance $v=u^TCu/2$ and fourth moment $3v^2$. Expanding both
+$W(u)DW(u)^*$ and $W(u)^*DW(u)$ about $I$ shows that their symmetric
+average differs from $D$ in trace norm by at most
+\[
+ 2\|(\cos Y-I)D^{1/2}\|_2+\|(e^{iY}-I)D^{1/2}\|_2^2
+ \le (\sqrt3+1)v.
+\]
+Here the two linear terms use Hilbert--Schmidt Cauchy--Schwarz and the
+quadratic terms are positive trace-class operators. The last inequality
+uses $|1-\cos y|\le y^2/2$ and $|e^{iy}-1|\le |y|$.
+Symmetry of the averaging law and the triangle inequality consequently
+ give
+\[
+ \|D_1-D_2\|_1
+ \le \frac{d(\sqrt3+1)}2\max_j\|C_j\|_{\rm op}\,\delta,
+\]
+since $\sum_{j=1}^2\operatorname{Tr}(C_*-C_j)=2d\delta$.
+The averaging integrals exist in trace class by strong Weyl continuity
+and finite-rank approximation. Both the covariance norms and the error
+bound in quadratic form are uniform for unit $z$, so the preceding
+estimates give the asserted trace-norm rates. The same bounds hold for
+the norms of the restrictions to the coarse Weyl algebra.
+\end{proof}
+
+In the homogeneous quadratic model of
+Proposition~\ref{prop:quadratic-comparison} the same estimates hold
+with $m$ replaced by $\mu$, including when $j\ne0$. Indeed,
+the lattice potential contains $(m^2+q)x^2/2+jx$ at each site.
+Subtracting the equilibrium mean $a_\infty=-j/\mu^2$ removes the
+linear term, leaves the difference kinetic energy unchanged, and
+changes Wick ordering only by a scalar in this quadratic Hamiltonian.
+The continuum completion of the square gives the same mean and
+squared energy. The $D4$ refinement mask has sum $\sqrt2$ and the
+scaling function has integral one \cite[Section~2]{model}. Hence
+$\varepsilon_N\sum q_N=\varepsilon\sum q=\int q_\infty(x)\,dx$
+for the refined and continuum position tests, because each refinement doubles
+the sum of the amplitudes and halves the spacing. The three
+characteristic functions have the same phase
+$\exp(i a_\infty\varepsilon\sum q)$.
+Their densities differ from their centered versions by a common
+unitary displacement on the finite set of modes, which preserves
+trace norm.
+\section{From periodic to line observables}\label{sec:interface}
+
+Fix a physical coarse spacing $b>0$, a finite set of its sites $X$,
+and a bounded interval $I$ that contains the supports of the
+associated line scaling functions in its interior. Denote the
+finite-mode algebra by $\W(X)$. Write
+$\beta_X^{\R}$ for its continuum embedding on the line and
+$\beta_{X,L}$ for its periodization on the circle of length $2L$.
+Use the compatible tori $L=2^s b$ with $s\ge M$, where $M$
+is the fixed coarse label, and take $L$ large enough that these
+supports lie in $(-L,L)$. The compactly supported $D4$ functions belong to
+$H^{1/2}(\R)$ by the envelope in \cite[(2.12)]{free}. Compact
+mollification converges in this norm and in $H^{-1/2}$ with support
+still in $I$. Strong continuity of the Fock Weyl operators then gives
+$\beta_X^{\R}(\W(X))\subset\A(I)$, with the normalization of
+\cite[Sections~1--2]{model}.
+
+Take the quartic $P(y)=y^4$, $0<\kappa<1$, and
+$0\le\lambda/m^2<\varepsilon_{P,\kappa}$ for the line theorem. Let
+$g_L$ be any compact spatial cutoff equal to one throughout $I_{d_L}$.
+Use the lattice and continuum torus vacua of
+Theorem~\ref{th:fixed}. In the dual norm of $\W(X)$ put
+\begin{align*}
+ E_X(N,L)&=\|\omega_{N,L,\lambda,1}\circ\alpha_X^N
+              -\omega^{\rm ct}_{L,\lambda}\circ\beta_{X,L}\|,\\
+ B_X(L,g_L)&=\|\omega^{\rm ct}_{L,\lambda}\circ\beta_{X,L}
+              -\omega_{g_L}\circ\beta_X^{\R}\|.
+\end{align*}
+Here $\alpha_X^N$ is coarse-to-fine refinement restricted to $X$.
+Contractivity under pullback, the triangle inequality, and
+\cite[Theorem~1.1]{I} give
+\begin{equation}\label{e:bridge}
+ \|\omega_{N,L,\lambda,1}\circ\alpha_X^N-
+             \omega_\infty\circ\beta_X^{\R}\|
+ \le E_X(N,L)+ B_X(L,g_L)+C_{\rm vac}e^{-\kappa m d_L}.
+\end{equation}
+For a fixed $L$ the first term tends to zero as the lattice is
+refined. A bound
+$B_X(L,g_L)\to0$ for a choice $d_L\to\infty$ would give the
+iterated limit. A bound on $E_X(N,L)$ that tends to zero along
+simultaneously growing volumes and resolutions would then give the
+corresponding joint limit. The second term compares distinct boundary
+conditions and their Wick-ordering conventions. The planar clustering
+estimate compares interactions over one fixed free covariance. An
+estimate on $B_X$ for the interacting quartic field is a separate
+boundary comparison.
+
+Uniformity of local Gaussian estimates can be checked directly. On the
+infinite nearest-neighbour lattice $\R\times\epsilon\mathbb Z$ use
+measure $dt\,\epsilon\sum_x$. Here $\Delta_\epsilon$ denotes the
+spatial second difference divided by $\epsilon^2$.
+Let $K_\epsilon$ be the convolution kernel of
+$(-\partial_t^2-\Delta_\epsilon+m^2)^{-1/2}$, and $K_{\epsilon,\rho}$
+its heat representation restricted to heat times $u\ge\rho^2$.
+For $0<\rho\le1$,
+\begin{equation}\label{e:uv}
+ \|K_\epsilon-K_{\epsilon,\rho}\|_{4/3}\le C\rho^{1/2},
+ \quad
+ \|K_\epsilon*K_\epsilon-
+             K_{\epsilon,\rho}*K_{\epsilon,\rho}\|_2
+       \le C_m\rho^{1/2}.
+\end{equation}
+The normalized spatial heat kernel has supremum bounded by
+\[
+ (2\pi)^{-1}\int_{-\pi/\epsilon}^{\pi/\epsilon}
+ e^{-4u k^2/\pi^2}\,dk\le C u^{-1/2},
+\]
+since
+$4\epsilon^{-2}\sin^2(\epsilon k/2)\ge 4k^2/\pi^2$ in this band.
+Multiplication by the temporal heat kernel gives supremum $C/u$.
+The product is nonnegative with mass one, so its $L^{4/3}$ norm
+is at most $Cu^{-1/4}$. Integrating against
+$e^{-m^2u}du/\sqrt{\pi u}$ gives the first bound and
+$\|K_\epsilon\|_{4/3}\le C_m$. Young's convolution inequality
+applied to the difference of the two convolution squares gives
+the second bound. The constants are independent of the mesh.
+This controls the ultraviolet error in a single free covariance.
+For momentum observables a source $p(x)\delta'_0(t)$ has at every
+nonzero spatial Fourier coefficient of $p$ a squared $H^{-1}$ norm
+containing a positive constant times
+$\sum_n\nu_n^2/(\nu_n^2+k^2+m^2)=\infty$, where $\nu_n$ are the
+temporal circle frequencies \cite[Lemma~2.1]{gate}.
+The periodic construction represents such a Weyl insertion by
+a prescribed jump in the field \cite[Theorem~5.4]{V1}.
+
+Finally, at fixed inverse temperature $t>0$ the free torus
+Hamiltonian $H_{0,L}$, with ground energy zero, satisfies
+\begin{equation}\label{e:volume}
+ \Tr e^{-tH_{0,L}}-1
+ \ge \bigl(1+2\lfloor mL/\pi\rfloor\bigr)e^{-\sqrt 2 mt}.
+\end{equation}
+Each momentum $k=\pi j/L$ with $|k|\le m$ contributes an orthogonal
+one-particle vector of energy at most $\sqrt2 m$. The resulting
+global excited trace grows with $L$ even though the gap is exactly
+$m$. The fixed-volume thermal argument of
+\cite[Lemma~6.1]{V4} therefore needs a local estimate or separate
+volume control to serve in \eqref{e:bridge}. Convergence of real-time dynamics would require estimates for evolved
+observables as well.
+\begin{thebibliography}{10}
+\bibitem{Folland} G.~B. Folland, \emph{Harmonic Analysis in Phase
+Space}, Annals of Mathematics Studies, vol.~122, Princeton University
+Press, Princeton, NJ, 1989.
+\bibitem{GJS} J.~Glimm, A.~Jaffe, and T.~Spencer, The Wightman axioms
+and particle structure in the $\mathcal P(\phi)_2$ quantum field model,
+\href{https://doi.org/10.2307/1970959}{\emph{Ann. of Math.}} (2)
+\textbf{100} (1974), 585--632.
+\bibitem{I} A.~Stottmeister, \emph{Exponential local convergence of the
+$P(\varphi)_2$ vacuum at weak coupling}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/a5974f2/part_i/journal.pdf}{manuscript}.
+\bibitem{M2} \emph{M2: The falsifiable checkpoint. Which mass sets the
+rate of $\omega_g\to\omega_\infty$?}, project note,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/a5974f2/m2/m2.tex}{source}.
+\bibitem{model} \emph{Part II finite-scale model sheet}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/a5974f2/part_ii/lamport_part_ii_model_sheet.pdf}{project note}.
+\bibitem{free} \emph{Part II free fixed-coarse rate}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/a5974f2/part_ii/lamport_part_ii_free_fixed_coarse_rate.pdf}{project note}.
+\bibitem{diagonal} \emph{The quadratic OAR model obstructs diagonal
+local state-norm convergence}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/a5974f2/part_ii/lamport_part_ii_quadratic_obstruction.tex}{project note}.
+\bibitem{gate} \emph{Gate (II.11): Scoping pass}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/a5974f2/part_ii/gate_II11_scoping.pdf}{project note}.
+\bibitem{V1} \emph{Gate (II.11), phase V1: Trace representations with a
+marked slice, the free thermal Weyl functionals, and the thermal
+fixed-coarse rate}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/a5974f2/part_ii/v1_thermal_representations.pdf}{project note}.
+\bibitem{V3} \emph{Gate (II.11), phase V3: The continuum torus package},
+2026, \href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/a5974f2/part_ii/v3_continuum_package.pdf}{project note}.
+\bibitem{V4} \emph{Gate (II.11), phase V4: Fixed-$t$ convergence,
+partition functions and the derived gap}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/a5974f2/part_ii/v4_assembly.pdf}{project note}.
+\end{thebibliography}
+\end{document}

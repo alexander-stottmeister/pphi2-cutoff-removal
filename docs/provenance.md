@@ -30,6 +30,8 @@ The two structured reconstructions follow Lamport's hierarchical proof format.
 
 ## Corrections history
 
+- **7 December 2026.** The standalone Part I manuscript derives weak-coupling clustering by an expansion in independent white-noise cells. A six-member council examined its consequences for the Hamiltonian and lattice constructions. The companion proves a compact-cutoff spectral bound, sharp quadratic rates, the homogeneous quadratic ground-state classification, fixed-coarse trace-norm convergence, and the Gaussian joint limit. The earlier quadratic uniqueness claim and the fixed-volume scope of the quartic result are documented at their project entry points. Two independent builds produced the same 19-page PDF. [Part I](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_i/journal.pdf) · [Companion](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/companion/cutoffs-and-resolution.pdf) · [Status](status.md)
+
 - **5 December 2026.** The revised main proof derives a common energy gap from
   parallel clustering. Comparing cutoffs on successively larger intervals gives the
   uniform sharp-time interaction moment. Appendix D retains the earlier proof using

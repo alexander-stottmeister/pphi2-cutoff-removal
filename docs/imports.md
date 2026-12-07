@@ -2,11 +2,17 @@
 title: Imports
 ---
 
-# The standing imports A1–A8
+# Proof inputs and historical imports
 
-The journal manuscript derives its weak-coupling input in Theorem 2.1, using independent restrictions of Gaussian white noise to lattice squares. Its finite-volume spectral argument uses Feynman–Kac–Nelson transfer. The GJS entries in the inventory below describe the 5 December manuscript. The journal proof covers its temporal and transverse applications with degree-dependent constants. [Current results](status.md)
+## The 7 December journal manuscript
 
-The weak-coupling input for Theorem 12.2 is exponential clustering across a strip parallel to the time-zero line. The proof uses the estimate for two sharp-time observables at separate times to derive a cutoff-uniform energy gap. It obtains the sharp-time interaction moment from that gap and finite-volume estimates. Appendix D also treats cutoffs that vary in both space and time. The human source checklist C5 remains open. [Status](status.md) · [Result inventory](results.md)
+Theorem 2.1 derives weak-coupling clustering using independent restrictions of massive Gaussian white noise to unit squares. It supplies degree-dependent bounds for Wick products integrated over squares and line segments. The construction of the cutoff Hamiltonian, Gaussian hypercontractivity, Feynman–Kac–Nelson transfer, stability and free finite propagation enter the Hamiltonian proof at their stated scopes. The theorem supplies the clustering input used to prove Theorem 1.1 and the companion’s Euclidean comparison. [Journal manuscript](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_i/journal.pdf) · [Cutoffs and resolution](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/companion/cutoffs-and-resolution.pdf)
+
+Part II’s V4 proof uses separate finite-torus thermal and spectral estimates. For a fixed torus and coarse scale, the companion’s norm upgrade uses the regularity of the identified continuum vacuum and finite-dimensional Weyl inversion. The lattice-to-line comparison with growing torus size requires its own volume and resolution estimates. [Part II status](status.md#part-ii-and-the-fixed-coarse-torus-limit)
+
+## The standing imports A1–A8 in the 5 December manuscript
+
+The weak-coupling input for Theorem 12.2 is the Glimm–Jaffe–Spencer (GJS) estimate across a strip parallel to the time-zero line. The proof uses two sharp-time observables at separate times to derive a cutoff-uniform gap. It obtains the sharp-time interaction moment from that gap and finite-volume estimates. Appendix D also treats cutoffs varying in both space and time. The C5 checklist tracks the pending second human reading of this edition’s GJS transcriptions and source identifications. The journal uses its own clustering theorem. [Source reading status](status.md#open-audit-item-c5) · [Result inventory](results.md)
 
 | | assumption | what it supplies |
 |---|---|---|
@@ -27,7 +33,7 @@ The source states Theorem 1.1.7 for two localized monomials separated by a strip
 
 In the 5 December proof the two sharp-time observables used for the gap are separated in time. Their strip already has the required orientation. Fixed-cutoff slab smoothing gives the moments and density needed to pass the estimate to the ground-state semigroup. Local comparison of successive spatial shells then yields uniform sharp-time moments in the cutoff *ground states*. This proves all five conclusions using the temporal clustering input.
 
-The temporal clustering exponent and its weak-coupling regime remain classical inputs. A reader tracing the source proof will find a one-point estimate at the same cutoff on p. 597, a statement about cutoffs tending to one on p. 595, and a reference to uniformity in the space cutoff on p. 629. For the gap alone, Part I also gives a derivation from Theorem 1.1.11, (1.1.16), applied to the two observables and then with the second observable replaced by the identity. At each fixed spatial cutoff the slab limit supplies the needed one-point moment. Its value may depend on the cutoff because only the temporal decay exponent has to be common. This derivation uses the uniformity of (1.1.16) for product slabs and sharp-time insertions. The GJS quotations and identification of its fields with those in Part I await a second human reading. [GJS publication](https://annals.math.princeton.edu/1974/100-3/p04) · [Source readings and checklist](status.md#open-audit-item-c5)
+The 5 December proof takes the temporal clustering exponent and its weak-coupling regime from GJS. A reader tracing the source proof will find a one-point estimate at the same cutoff on p. 597, a statement about cutoffs tending to one on p. 595, and a reference to uniformity in the space cutoff on p. 629. For the gap alone, the historical manuscript also gives a derivation from Theorem 1.1.11, (1.1.16), applied to the two observables and then with the second observable replaced by the identity. At each fixed spatial cutoff the slab limit supplies the needed one-point moment. Its value may depend on the cutoff because only the temporal decay exponent has to be common. This derivation uses the uniformity of (1.1.16) for product slabs and sharp-time insertions. [GJS publication](https://annals.math.princeton.edu/1974/100-3/p04) · [Source readings and checklist](status.md#open-audit-item-c5)
 
 ### Cutoffs that vary in space and time
 
@@ -47,7 +53,7 @@ The separate November Route T note derives conclusions (1)–(4) using a resolve
 
 ## Reading the sources yourself
 
-Every transcribed display in the manuscript carries a `% src:` comment naming its
+Every transcribed display in the 5 December manuscript carries a `% src:` comment naming its
 origin, and each citation is matched to a page image in the dossiers, except GJ3 p. 205, GJ71 p. 255 and Rosen70 p. 158, cited since 23 November 2026 (`part_i/README.md`, gate GA, G4). The page images
 are third-party copyrighted material and are not redistributed here; see
 [provenance](provenance.md) for how to regenerate them from your own copies.

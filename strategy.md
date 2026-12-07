@@ -1,10 +1,18 @@
 # Removal of the spatial cutoff in $P(\varphi)_2$ — research strategy
 
+## Results as of 7 December 2026
+
+The continuum weak-coupling theorem derives its clustering estimate from the free massive field. On the line, all compact Wick expectations have cutoff-independent limits under local L² exhaustion. Every compact cutoff has essential spectrum containing the interval from the bare mass upwards. The exact local error for a homogeneous quadratic plateau is governed by twice the homogeneous mass for the centered field and by the homogeneous mass when the linear coefficient is nonzero. Static solutions of the massive wave equation classify the extra locally normal quadratic ground states. [Part I](part_i/journal.pdf) · [Results and proofs](companion/cutoffs-and-resolution.pdf)
+
+For the matched quartic at fixed torus size and fixed coarse resolution, gate (II.11) is closed and the reduced density matrices converge in trace norm. A joint lattice-to-line limit with no relation between lattice spacing and volume is proved for homogeneous Gaussian theories on finitely many fixed physical coarse sites. For the quartic theory the remaining volume comparison and its uniformity in lattice spacing are given precisely in the companion. A uniform estimate on moving finest-scale observables fails already in the free model. [Part II](part_ii/README.md) · [Project status](docs/status.md)
+
+## Original programme and dated research log
+
 **Target.** Convergence of the Hamiltonian finite-volume ground states $\omega_g$, on the
 quasi-local algebra, to the (unique up to criticality) infinite-volume vacuum — with rates,
 and uniformly in the wavelet resolution.
 
-**Status of the target.** Open. Established by a forward-citation pass (OpenAlex, 8 seed papers
+**Status at the time of the original survey.** Open. Established by a forward-citation pass (OpenAlex, 8 seed papers
 — GJ II/III/IV, GRS 1972, GRS 1975 I+II, GJS 1974, Nelson's Erice lectures — 299 unique
 post-1990 citing works). Nothing in the forward cone states or proves it. The closest items are
 Rodriguez Zarate–Thiemann, *Hamiltonian renormalisation VIII* (2025), which is explicitly

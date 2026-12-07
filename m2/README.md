@@ -1,0 +1,5 @@
+# Quadratic spatial cutoffs
+
+The historical M2 note asks which mass governs the error measured in a bounded interval. The current proof gives matching bounds in the norm of the **entire local observable algebra**. If the compact cutoff equals one throughout a buffer of width `d`, and μ is the homogeneous mass, the centered error is at most `C d^(−1/2) exp(−2μd)`. With a nonzero linear coefficient the leading bound is `C exp(−μd)`. For a positive quadratic coupling, symmetric step cutoffs attain the respective orders on a single fixed local position Weyl observable. The compact-cutoff Hamiltonian has gap equal to the bare mass. [Proofs](../companion/cutoffs-and-resolution.pdf)
+
+The uniqueness lemma in §2 of the historical note is false with local normality as its only spatial hypothesis. The static shifts `a exp(μx) + b exp(−μx)` yield distinct pure locally normal ground states. Every locally normal ground state of the homogeneous quadratic dynamics is a unique probability mixture of these shifts of the homogeneous vacuum. Spatial translation invariance selects the vacuum. [Classification](../companion/cutoffs-and-resolution.pdf) · [Historical note](m2.tex)

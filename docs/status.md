@@ -4,20 +4,26 @@ title: Status
 
 # Status
 
-What is proved, what is conditional, and what is open. Nothing on this page is a
-summary of intent: each line names the statement or the gate it comes from.
+Current results and the dated proof and audit record.
 
 ## Part I journal manuscript, 7 December 2026
 
-Theorem 2.1 derives weak-coupling clustering uniformly for compact measurable spacetime cutoffs. Theorem 1.1 gives a cutoff gap of at least κm and local vacuum convergence at rate κm for any fixed 0 < κ < 1 and sufficiently small λ/m². Proposition 3.5 gives the exact cutoff gap m for quadratic interactions at all couplings. The proof of the general polynomial result in `part_i/journal.tex` uses its own connected expansion. [Proof dependencies](imports.md)
+Theorem 2.1 derives weak-coupling clustering uniformly for compact measurable spacetime cutoffs. Theorem 1.1 gives a cutoff gap of at least κm and a local vacuum error bounded by C exp(−κmd) for any fixed 0 < κ < 1 and sufficiently small λ/m², where m is the bare mass and d is the spatial plateau buffer. The line vacuum is pure and locally normal, and its own time-translation generator has a simple zero eigenvalue and gap at least κm. Proposition 3.5 gives the exact compact-cutoff gap m for quadratic interactions at all couplings. The general polynomial proof uses the journal’s connected expansion. [Journal manuscript](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_i/journal.pdf) · [Proof dependencies](imports.md)
+
+## Consequences of the cutoff and resolution results
+
+- **Euclidean thermodynamic limit.** The weighted comparison derived from Theorem 2.1 gives cutoff-independent limits of compactly supported Wick expectations under local L² convergence of the spacetime profiles to one. A plateau buffer of physical width d gives an error bounded by a constant times `(1 + md) exp(−κmd)`. Slab transfer identifies the sharp-time Wick expectations and the joint laws of compactly smeared fields on a fixed time slice with those of the line vacuum. [Cutoffs and resolution](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/companion/cutoffs-and-resolution.pdf)
+- **Finite-cutoff spectra.** Every compact-cutoff Hamiltonian has essential spectrum containing $[m,\infty)$ at every nonnegative coupling in the construction. The infimum of the gaps over any smooth plateau tail equals the infimum over all compact cutoffs. The journal’s weak-coupling bound therefore gives $\kappa m\le\Delta(g)\le m$ for each compact cutoff in its range. [Companion, Proposition 2.1](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/companion/cutoffs-and-resolution.pdf)
+- **Sharp quadratic cutoff rates.** Write P(y) = P₂y² + P₁y + P₀ and μ = √(m² + 2λP₂). The full local algebra norm error is bounded by a constant times `d^(−1/2) exp(−2μd)` when P₁ = 0 and by a constant times `exp(−μd)` when λP₁ ≠ 0. For positive coupling, step cutoffs attain the corresponding orders on a fixed nonempty observation interval. The exponent κm in the general polynomial theorem remains a lower bound on the decay rate. [Cutoffs and resolution](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/companion/cutoffs-and-resolution.pdf)
+- **Ground-state uniqueness.** In the homogeneous quadratic theory, shifting the field by a nonzero static solution s(x) = a exp(μx) + b exp(−μx) gives a distinct pure, locally normal ground state with gap μ. These shifts commute with the time evolution and are locally implemented by Weyl unitaries. The companion classifies the locally normal quadratic ground states as mixtures of these displacements and proves uniqueness within the spatially translation-invariant class. The corresponding classification for nonquadratic interactions remains open. [Cutoffs and resolution](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/companion/cutoffs-and-resolution.pdf)
 
 ## Part I revision of 5 December 2026
 
-**Theorem 12.2.** At weak coupling, the error on a fixed local algebra is bounded by a constant times exp(−m₁d), where m₁ is the common lower bound on excitation energies and d is the distance to the cutoff. The associated vacuum is pure. Its time-translation generator has a simple eigenvalue at zero and the same lower bound on its excitation energies. The optimal error exponent and the classification of other locally normal ground states remain open. [Rate formula](notation.md)
+**Theorem 12.2.** At weak coupling, the error on a fixed local algebra is bounded by a constant times exp(−m₁d), where m₁ is the common lower bound on excitation energies and d is the distance to the cutoff. The associated vacuum is pure. Its time-translation generator has a simple eigenvalue at zero and the same lower bound on its excitation energies. [Rate formula](notation.md)
 
 The proof of the gap uses GJS clustering between sharp-time observables separated in time. Finite-volume smoothing supplies the moment and density arguments for each cutoff. The gap then bounds the influence of a distant shell of interaction. Summation over shells gives uniform local moments of every finite order for cutoff ground states. This resolves the transverse-dependence issue for every conclusion of the main theorem.
 
-For general spacetime cutoffs, Theorem D.5 and Corollary D.6 use time-integrated clustering to obtain a uniform sharp-time second moment and a weaker exponential estimate for its covariance with a distant interaction square. Theorem D.7 proves the moment independently by clearing and restoring the interaction in a disk. Its temporal clustering input ranges over all compact spacetime cutoffs and includes a nearby weak coupling. The original D.4 constant M_B still uses A8(iv)-T. The historical proof for general transverse sharp-time monomials and the second human reading of its quotations remain open. [Imports and remaining source questions](imports.md)
+For general spacetime cutoffs, Theorem D.5 and Corollary D.6 use time-integrated clustering to obtain a uniform sharp-time second moment and a weaker exponential estimate for its covariance with a distant interaction square. Theorem D.7 proves the moment independently by clearing and restoring the interaction in a disk. Its temporal clustering input ranges over all compact spacetime cutoffs and includes a nearby weak coupling. The original D.4 constant M_B uses A8(iv)-T. The scope of the GJS rotation argument and the second human reading remain questions about this edition’s source imports. [Imports and remaining source questions](imports.md)
 
 The revision also specifies how to extend Feynman–Kac–Nelson slab formulas to the needed unbounded observables, proves the spectral-filter integral on individual vectors, and corrects the strip assignments and physical-coordinate moment bound in Appendix D.
 
@@ -102,13 +108,10 @@ corrected:
   each γ; the page range of the reference [MMST] is 299–360 (it read 1299–1367).
 
 A third fresh agent re-checked every change (`ugjs/council/v6-repairs-check.md`): no critical or
-major point. Two of its minor points are open: the summaries of the rate's constants in the
+major point. The audit left two minor points open. The summaries of the rate's constants in the
 abstract and the title-page notice leave out V_* and the filter, and the record does not state
-that V_* equals its explicit bound; and the proof of Corollary 12.3 gives no source for
-identifying the translation automorphisms of the third Glimm–Jaffe paper with its own. Not
-changed: §14's sentence that the interacting limit of Part II "remains open", which
-`part_ii/README.md` both repeats (ll. 148, 206) and contradicts (ll. 238–239: gate (II.11)
-closed); this is for the author to settle. The record is dated 23 November 2026 and has 127 pages. No label changed
+that V_* equals its explicit bound. The proof of Corollary 12.3 gives no source for
+identifying the translation automorphisms of the third Glimm–Jaffe paper with its own. The November audit also left stale remarks in §14 and the Part II notes about the interacting limit. V4 gives the current fixed-coarse status. The record is dated 23 November 2026 and has 127 pages. No label changed
 its number; thirteen statement environments changed their text (Corollary 12.3, Hypothesis 13.1,
 Propositions 12.1 and E.5, Lemmas 9.1 and 9.3, Assumptions A1, A5 and A8, Remarks 13.3 and N.46,
 and the attribution sentences inside Theorems 12.2 and D.4). Gate record: `part_i/README.md`,
@@ -116,7 +119,7 @@ and the attribution sentences inside Theorems 12.2 and D.4). Gate record: `part_
 
 ## Earlier Part I revisions
 
-The following entries describe the proofs and audits at their respective dates. In the 7–23 November versions the uniform local moment used Theorem D.4 and its transverse instance of GJS Theorem 1.1.7. The December revision gives an independent proof for the main theorem.
+The following entries describe the proofs and audits at their respective dates. In the 7–23 November versions the uniform local moment used Theorem D.4 and its transverse instance of GJS Theorem 1.1.7. The 5 December proof derives the uniform moment by spatial shell comparison from the temporal clustering input. The 7 December journal derives its own clustering estimate.
 
 How the record got here:
 
@@ -130,7 +133,7 @@ In the pass of 7 November three defects of the record were repaired (Appendix B,
 
 The plan, the council that wrote Appendix D and its four audit rounds are in [`ugjs/`](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/ugjs/PLAN.md). See [imports](imports.md).
 
-Of the numbered statements, the [result inventory](results.md) marks which reach A8 through their own `\ref` chain. Since 31 October 2026 that index records dependence on the GJS package, every item of which is a printed statement, and not a conditional status. The index is mechanical: it counts forward references and misses a dependence stated in prose only (the standing hypothesis (G_γ) of §§8–10, which Theorem 7.8 supplies), so it is not a verdict on any single proof.
+For the 5 December manuscript, the result inventory marks which numbered statements reach A8 through their `\ref` chain. Its mechanical search includes forward references. It omits prose dependencies such as the standing hypothesis (G_γ) of §§8–10, which Theorem 7.8 supplies. [Result inventory](results.md)
 
 ### Gate record (Part I)
 
@@ -160,29 +163,31 @@ The full records, including the findings G6 raised and their dispositions, are i
 ## Open audit item C5
 
 **No second human reader has yet checked the GJS page images against the
-transcriptions in §2.** The itemized checklist is
+transcriptions in §2 of the 5 December manuscript.** The itemized checklist is
 [`part_i/C5_reading_record.md`](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_i/C5_reading_record.md); all thirteen verdict fields
 are blank. C5 covers the GJS pages only: the transcriptions from the other sources of A1–A7
 and Appendix E (Simon's book and the Glimm–Jaffe papers among them) have no human checklist,
 and on record only agents have compared them with the page images
 ([`part_i/README.md`](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_i/README.md)).
 
-C5 records transcription fidelity. Items 1–4 cover the cutoff class, observable norms and clustering statement. Items 10–11, 9(c) and 12(a),(c) include source-object identifications and material on the transverse rotation. The mathematical distinction between the temporal and transverse cases, and the role of the older time-integrated proof, are described in [imports](imports.md).
+C5 records transcription fidelity. Items 1–4 cover the cutoff class, observable norms and clustering statement. Items 10–11, 9(c) and 12(a),(c) include source-object identifications and material on the transverse rotation. The 7 December journal proves its clustering input in Theorem 2.1 and states its construction, Gaussian, and Feynman–Kac–Nelson inputs separately. Human verification of the journal and companion is part of the wider review of the record. [Imports](imports.md)
 
 ## Part II and the fixed-coarse torus limit
 
-Part II studies a separate limit in lattice resolution on a fixed torus. Its original scoping pass identified convergence on each coarse Weyl observable as gate (II.11). The V4 assembly subsequently records an identified full-sequence limit at fixed coarse resolution under its stated imports and parameter hypotheses. [Original scoping note](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_ii/gate_II11_scoping.pdf) · [V4 assembly](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_ii/v4_assembly.tex)
+Part II studies lattice refinement for the homogeneous Wick-quartic model on a fixed torus. V4 Theorems 6.2 and 6.4 close gate (II.11), identifying the full-sequence limit on each fixed coarse Weyl algebra with the regular continuum torus vacuum at the stated parameters. The companion shows that the coarse density matrices converge in trace norm, equivalently in the norm of the restricted states on that algebra. Both the coarse scale and torus size are fixed. [V4 assembly](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_ii/v4_assembly.tex) · [Cutoffs and resolution](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/companion/cutoffs-and-resolution.pdf)
 
 | claim | status |
 |---|---|
-| finest-scale diagonal norm convergence | **disproved** |
+| finest-scale diagonal norm convergence | **disproved** by a free high-frequency counterexample |
 | exact finite-torus interacting model and ground state | **constructed** |
-| interacting fixed-coarse projective cluster state along a cofinal subnet | **proved unconditionally** |
+| interacting fixed-coarse projective cluster state along a cofinal subnet | earlier compactness result, strengthened by V4’s full-sequence identification |
 | MMST free fixed-coarse / projective convergence | proved in the source, **strengthened here** to an explicit D4 power rate |
 | exact free gap, group-velocity bound, Wick logarithm | **proved** in the Lamport note |
 | Battle–Federbush as a source for OAR-uniform CE1/CE2 | **not available** — the cited note treats different phase-cell variables |
-| full-sequence interacting convergence and identification at fixed coarse resolution | V4 identifies the limit with the pullback of the continuum torus ground state at its stated parameters |
-| interacting scale-uniform gap, local second moment, Lieb–Robinson | **open** |
+| fixed-torus interacting gap along lattice refinement | converges to the strictly positive continuum torus gap by V4 Theorem 5.2 |
+| full-sequence interacting convergence in norm at fixed coarse resolution | **proved** for each fixed torus and coarse scale by the companion |
+| interacting gap and local interaction moment uniform in the torus size and spatial cutoff profile | **open** for the lattice comparison |
+| interacting Lieb–Robinson bound uniform in resolution and joint volume–resolution limit to the line | **open** |
 | the cited Nachtergaele–Raz–Schlein–Sims theorem | **inapplicable** to the Wick quartic: it assumes V′ ∈ L¹(ℝ) |
 | the former path (1−s)H_N + sH | **undefined** without a common Hilbert-space/form realization; removed from the corrected program |
 

@@ -1,5 +1,9 @@
 # Route T: a note for Phase C3 of `../PLAN.md`
 
+**7 December 2026.** The journal derives its clustering estimate from the massive Gaussian field. The 5 December Part I uses the classical temporal estimate, then derives the sharp-time interaction moment from the common gap and finite-volume bounds. C5 records the source readings of that earlier approach. Both Part I editions give the compact time-average comparison at the full gap exponent. [Journal manuscript](../../part_i/journal.pdf) · [C5 reading record](../../part_i/C5_reading_record.md) · [Cutoffs and resolution](../../companion/cutoffs-and-resolution.pdf)
+
+Route T supplies an alternative weighted moment under its own source assumptions. For ρ > 0, write M for the supremum of ‖(ρ − iH_g)⁻¹Q_gV(f)Ω_g‖ over perturbations supported in cells of length ℓ. The sharp-time bound M_ℓ gives M ≤ M_ℓ/ρ. Route T’s own estimate applies to its length-two cells at ρ = λ₀ ≥ 1 in working coordinates. The cases P1–P4 concern fixed localized pairs. Bounds for finite sums include the sum of the kernel-dependent constants for the localized pairs.
+
 **5 December 2026.** This note describes an alternative to the November proof.
 The revised Part I derives the sharp-time interaction moment by comparing cutoffs
 on growing intervals. It proves local convergence at the gap exponent and purity of the

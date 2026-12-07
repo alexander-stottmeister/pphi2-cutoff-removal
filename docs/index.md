@@ -8,7 +8,7 @@ Documentation for a Hamiltonian proof that the net of spatially cutoff P(φ)₂ 
 states converges in norm on every local algebra. This is a research record, not a
 published paper.
 
-> **7 December 2026.** The journal manuscript gives an independent weak-coupling proof of the clustering estimate, a cutoff gap lower bound approaching the free mass, and an exact calculation for quadratic interactions. [Current results](status.md)
+> **7 December 2026.** The journal manuscript derives weak-coupling Euclidean clustering and uses it to prove exponential local convergence on the line. The companion proves a weighted comparison of spacetime cutoffs, sharp local norm rates for quadratic interactions, and trace-norm convergence at fixed coarse resolution on a finite torus. [Current results](status.md) · [Cutoffs and resolution](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/companion/cutoffs-and-resolution.pdf)
 >
 > **5 December 2026.** Theorem 12.2 gives exponential convergence and a pure, gapped limiting vacuum. All five conclusions use the time-separated case of the classical clustering theorem. Appendix D also gives two proofs of a uniform sharp-time moment for general spacetime cutoffs, and a weaker exponential estimate for the particular transverse covariance used in D.4. Their source assumptions are stated separately. [Proof and source dependencies](imports.md)
 >
@@ -20,39 +20,38 @@ published paper.
 > **24 November 2026.** An audit of 23 November restricted Corollary 12.3 to cutoffs
 > 0 ≤ g ≤ 1 and P(ξ) = ξ⁴; Theorem 12.2 is unchanged in substance. See [status](status.md).
 >
-> Nothing here has been refereed; audit item C5 is open; the work is AI-assisted and
-> human verification of it is ongoing. Treat every statement as a claim under active
-> verification. See [status](status.md).
+> This AI-assisted research record is undergoing human verification. Audit item C5 covers the historical GJS source readings in the 5 December manuscript. [Review status](status.md#open-audit-item-c5)
 
 ## The result
 
-For the spatially cutoff P(φ)₂ Hamiltonian H(g) with ground state Ω_g, and ω_g the
-induced state on the time-zero quasi-local algebra A, in the Glimm–Jaffe–Spencer
-weak-coupling region 0 ≤ λ/m₀² < ε_P the **full net** (ω_g) — no subnets, no space
-averaging — converges in norm on every local algebra A(O),
+Let ω_g be the ground state of the spatially cutoff P(φ)₂ Hamiltonian. For each fixed 0 < κ < 1 and sufficiently small λ/m², where m is the bare mass, the **full net** converges in norm on every local algebra A(O).
 
 ```latex
 \lim_{g\in\mathcal G}\ \bigl\|(\omega_g-\omega_\infty)|_{\mathfrak A(O)}\bigr\| = 0 ,
 ```
 
-with error bounded by D exp(−m₁d). Here d is the distance from O to the edge of the plateau and m₁ is the uniform gap lower bound in working coordinates. The limit is locally normal, translation invariant, invariant under the field-sign symmetry for even P, and a pure ground state of the Glimm–Jaffe dynamics. In its own representation the ground vector is unique up to scalar multiples and the excitation gap is at least m₁. Uniqueness among all locally normal ground states and the optimal decay exponent remain open. [Constants and units](notation.md)
+The error is at most C exp(−κmd) when the cutoff equals one up to distance d around O. The limiting state is locally normal, translation invariant, pure, and invariant under field sign when P is even. Its time-translation generator has a simple eigenvalue at zero and a gap of at least κm. The optimal decay exponent for the general polynomial problem remains open. [Journal manuscript](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_i/journal.pdf)
+
+For quadratic interactions with homogeneous mass μ = √(m² + 2λP₂), the companion proves the sharp local norm order `d^(−1/2) exp(−2μd)` in the centered case and `exp(−μd)` with a nonzero linear term, with matching lower bounds for step cutoffs at positive coupling. In the homogeneous quadratic theory, static field displacements give distinct pure, locally normal ground states with gap μ. The spatially translation-invariant ground state is unique within the locally normal class. [Cutoffs and resolution](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/companion/cutoffs-and-resolution.pdf)
+
+At fixed torus size, Part II identifies the full lattice refinement limit on each fixed coarse Weyl algebra with the regular continuum torus vacuum. The companion upgrades this limit to trace norm for the corresponding coarse density matrices. An obstruction in the free theory rules out the finest-scale diagonal analogue. [Part II status](status.md#part-ii-and-the-fixed-coarse-torus-limit)
 
 ## Where to go
 
 | | |
 |---|---|
 | [Status](status.md) | what is proved, what is conditional, what is open, and the gate record |
-| [Results](results.md) | every numbered statement, with dependencies — generated from the manuscript |
-| [Imports](imports.md) | A1–A8, their sources, A8(iv)-T, and what U_GJS was |
+| [Results](results.md) | numbered statements and dependencies in the 5 December manuscript |
+| [Imports](imports.md) | proof inputs for the journal and the historical A1–A8 inventory |
 | [Definitions](definitions.md) | the model, the three cutoff classes, the plateau net |
 | [Notation](notation.md) | the frozen notation table |
 | [Provenance](provenance.md) | gates, corrections history, the citation dossiers |
 | [Figures](interactive/index.html) | eight interactive illustrations of the main results |
 
-The manuscript itself is [`part_i/main.pdf`](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_i/main.pdf).
+The two Part I editions are the [journal manuscript](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_i/journal.pdf) and the [5 December manuscript](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_i/main.pdf).
 
 ## The shape of the proof
 
-At fixed spatial cutoff the Feynman–Kac–Nelson slab formula and free hypercontractivity give enough integrability to pass the temporal clustering estimate to the ground state. Its decay exponent gives a common lower bound on excitation energies. One can then enlarge a cutoff by one shell and estimate the effect on a distant bounded observable. The bound decays exponentially with distance, while the initial moment bounds grow only polynomially with the size of the interval. Summing the changes and truncating the local interaction gives a uniform sharp-time moment for every spatial cutoff.
+The journal derives Euclidean clustering from a connected expansion of the field built from massive Gaussian white noise. At fixed spatial cutoff, the Feynman–Kac–Nelson slab formula and free hypercontractivity transfer temporal clustering to the ground-state semigroup. Its decay exponent gives a common lower bound on excitation energies. Adding spatial shells then bounds the change in bounded local observables exponentially in the shell distance. Summing the changes and truncating the local interaction gives uniform sharp-time moments.
 
-Along an affine path between two cutoffs, the gap, this moment bound, and finite propagation give an exponential bound on the change of any bounded local measurement. Completeness of each local dual space produces the limiting state. The spectral measures of centered local observables retain the gap in the limit, which gives a simple vacuum and purity in its representation. The fixed-filter argument illustrated in the figures gives a second, super-polynomial bound. [Imports](imports.md) · [Status](status.md)
+Along an affine path between two cutoffs, the gap, this moment bound, and finite propagation give an exponential bound on the change of any bounded local measurement. Completeness of each local dual space produces the limiting state. The spectral measures of centered local observables retain the gap in the limit, which gives a simple vacuum and purity in its representation. The figures also illustrate the 5 December manuscript’s fixed-filter bound. [Imports](imports.md) · [Status](status.md)
