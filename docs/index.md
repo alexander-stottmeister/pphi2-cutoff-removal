@@ -8,6 +8,8 @@ Documentation for a Hamiltonian proof that the net of spatially cutoff P(φ)₂ 
 states converges in norm on every local algebra. This is a research record, not a
 published paper.
 
+> **7 December 2026.** The journal manuscript gives an independent weak-coupling proof of the clustering estimate, a cutoff gap lower bound approaching the free mass, and an exact calculation for quadratic interactions. [Current results](status.md)
+>
 > **5 December 2026.** Theorem 12.2 gives exponential convergence and a pure, gapped limiting vacuum. All five conclusions use the time-separated case of the classical clustering theorem. Appendix D also gives two proofs of a uniform sharp-time moment for general spacetime cutoffs, and a weaker exponential estimate for the particular transverse covariance used in D.4. Their source assumptions are stated separately. [Proof and source dependencies](imports.md)
 >
 > **21 November 2026.** An audit of 9 November found the record's free-field layer (momentum

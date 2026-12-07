@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
-\usepackage{microtype}
+\usepackage[expansion=false]{microtype}
 \usepackage[hidelinks]{hyperref}
 \usepackage[nameinlink,noabbrev,capitalise]{cleveref}
 
@@ -48,20 +48,22 @@ local algebra, spectral gap, Euclidean clustering}
 \begin{document}
 \begin{abstract}
 For a semibounded polynomial interaction in two spacetime dimensions
-at weak coupling, we prove that the ground states of the spatially
-cutoff Hamiltonians converge in norm on each local algebra of canonical
-observables. If the cutoff equals one up to distance $d$ from the
-observation interval, the error is at most $C e^{-\gamma d}$, where
-$\gamma$ is the common lower bound on the energy gaps obtained from
-temporal Euclidean clustering. The constant is independent of the
-observation interval and of the shape of the cutoff. The limiting
-state is pure and locally normal, and its vacuum representation retains
-the gap. The proof combines a local response formula with bounds for all
-finite moments of the time-zero interaction. For cutoffs varying in
-space and time we also estimate time-smearing errors and mixed correlations of sharp-time and
-spacetime Wick polynomials. A local comparison of Gaussian and
-interacting polynomial norms uses temporal clustering at a slightly
-larger coupling.
+at weak coupling, the ground states of the spatially cutoff
+Hamiltonians converge in norm on each local algebra of canonical
+observables. For any $0<\kappa<1$ and sufficiently small
+$\lambda/m^2$, the error is at most $C e^{-\kappa m d}$ when the
+cutoff equals one up to distance $d$ from the observation interval.
+The bound is uniform in the interval and the cutoff. The limiting
+state is pure and locally normal, and its vacuum representation
+has an energy gap of at least $\kappa m$. For quadratic interactions
+the cutoff gap equals $m$ at every coupling. We derive the underlying
+Euclidean decay estimate from the representation of the massive
+Gaussian field as a convolution of white noise. It holds for every
+compact measurable spacetime cutoff between zero and one and for
+products of sharp-time and spacetime Wick powers with joint
+$L^2$ kernels. Local comparison of Gaussian and interacting
+polynomial norms also yields sharp time-smearing estimates.
+
 \end{abstract}
 \maketitle
 
@@ -91,6 +93,19 @@ a surrounding interval can change arbitrarily. We estimate the norm of
 the difference of the two states in terms of the width of this surrounding
 region. This gives a limit for the full family of spatial cutoffs and a
 rate measured in the same units as the energy gap.
+
+Our Euclidean argument starts with the convolution kernel of
+$(-\Delta+m^2)^{-1/2}$. The noise in disjoint squares is independent.
+We keep the noise in a fixed neighborhood of an interaction square
+and expand its dependence on the remaining squares by finite
+differences. The exponential tail of the kernel pays for the
+distances to all squares in each difference. This gives a connected
+expansion with a decay rate arbitrarily close to the free mass as
+the coupling decreases. The same expansion treats fields on time
+slices and fields integrated in spacetime. For a quadratic interaction
+the ground-state process is Gaussian. Direct calculation then gives
+the exact cutoff gap $m$ and the local convergence bound at every
+coupling.
 
 \subsection{The fields and the local algebras}
 Fix $m>0$. On the Euclidean plane $z=(t,x)$ let $\Phi$ be the
@@ -147,7 +162,6 @@ measurable kernels of compact essential support set
  U(w)=\lambda\int_{\R^2}w(z){:}P(\Phi(z)){:}\,dz .
  \label{eq:actions}
 \end{equation}
-The Euclidean action has the normalization of \cite[(1.8), p.~589]{GJS}.
 Both random variables belong to finite sums of Gaussian chaoses.
 For instance one can mollify the field, Wick order with its mollified
 variance $v$ using the generating function $\exp(ty-t^2v/2)$,
@@ -198,9 +212,12 @@ state when the time translations in its cyclic Gelfand--Naimark--Segal
 (GNS) representation are strongly continuous with nonnegative generator.
 
 \begin{theorem}\label{thm:main}
-For every $P$ as above there is $\varepsilon_P>0$ such that, if
-$0\le\lambda/m^2<\varepsilon_P$, there are $\gamma>0$, $C_{\rm vac}<\infty$
-and a state $\omega_\infty$ on $\A$ with the following properties.
+Fix $P$ as above and $0<\kappa<1$. There is
+$\varepsilon_{P,\kappa}>0$ such that, if
+$0\le\lambda/m^2<\varepsilon_{P,\kappa}$, the following assertions
+hold with $\gamma=\kappa m$, a constant $C_{\rm vac}<\infty$ and a
+state $\omega_\infty$ on $\A$.
+
 The full net $(\omega_g)_{g\in\plateaus}$ converges in norm on each
 $\A(I)$ to $\omega_\infty$. For any $g\in\cut$ equal to one
 almost everywhere on $I_d$, $d\ge0$,
@@ -224,9 +241,18 @@ For even $P$, $\omega_\infty\circ\theta=\omega_\infty$.
 \end{theorem}
 
 The estimate compares the restrictions as bounded functionals on the
-entire local von Neumann algebra. In particular its constant is uniform
-over the local unit ball. Temporal Euclidean clustering first gives a common gap at each fixed
-spatial cutoff. The derivative of a vacuum expectation along a path of
+entire local von Neumann algebra. For fixed $m$ and $P$ its spectral
+consequence can be expressed by writing
+$\Delta(g)=\inf(\spec H_g\setminus\{0\})$, with $\inf\varnothing=+\infty$.
+Then
+\begin{equation}\label{eq:free-gap-limit}
+ \lim_{\lambda/m^2\downarrow0}\ \inf_{g\in\cut}\frac{\Delta(g)}{m}=1 .
+\end{equation}
+Indeed, every $\kappa<1$ in the theorem gives the corresponding
+lower bound and $g=0$ has free gap $m$.
+
+Temporal Euclidean clustering gives the common gap for the cutoff
+Hamiltonians. The derivative of a vacuum expectation along a path of
 cutoffs involves the reduced inverse of the Hamiltonian. For a change
 localized at distance $r$, finite propagation lets us average this
 inverse over times in $[-r,r]$, gaining a factor $1/\cosh(\gamma r)$.
@@ -234,62 +260,634 @@ Bounds on local moments then allow the response to be summed over the
 two sides of the observation interval. \Cref{thm:comparison} gives
 $C_{\rm vac}$ in terms of a single local second moment.
 
-\section{Temporal clustering and finite propagation}\label{sec:inputs}
+\section{Euclidean clustering from white noise}\label{sec:inputs}
 
-\subsection{The Euclidean clustering estimate}
-Use Euclidean coordinates in which the localization squares of
-Glimm--Jaffe--Spencer have side one and centers in $\mathbb Z^2$.
-The normalized Euclidean laws for $P$ coincide with those for the monic
-polynomial $(P-P(0))/P_{2p}$ at coupling $\lambda P_{2p}$, since the
-actions differ by the constant $\lambda P(0)\int h$. With this rescaling
-absorbed in the coupling threshold, the clustering theorem applies at a
-fixed sufficiently large bare
-mass $m_*$ and all sufficiently small $0<\lambda<\lambda_*$, with
-an upper bound on the individual Wick degrees chosen greater than $2p$
-\cite[pp.~593--594, Thm.~1.1.7 and (1.1.10), pp.~600, 629]{GJS}.
-It bounds the absolute connected expectation of two localized monomials
-by the product of their localization norms times $C e^{-\gamma_* r}$
-for a separating strip of width $r$. The exponent and prefactor are uniform over all compact spacetime
-cutoffs $0\le h\le1$. For a fixed number of factors of
-fixed degrees the localization norms in (1.1.7)--(1.1.9) of that paper
-are bounded by a constant times the $L^2$ norms of their localized
-kernels. In those norms each occupied square contributes
-$K^{2n}n!$, where $n$ counts the field powers in that square and
-$K$ is fixed. Their product is bounded in terms of the total degree.
-There is no bound on the number of factors in a monomial.
-
-Here is the consequence for the Hamiltonian. For any spatial cutoff $g$
-write $b_{T,g}=\mathbf1_{[-T,T]}\otimes g$. If $F$ is a real
-polynomial in finitely many linear fields smeared with real
-$C_c^\infty(\R)$ functions, then for all sufficiently large $t$
-and $T>t/2$,
-\begin{equation}\label{eq:temporal}
- \left|\Cov_{\mu_{b_{T,g}}}(J_{-t/2}F,J_{t/2}F)\right|
- \le C_F e^{-\gamma t}.
+We work in units in which $m=1$. Let
+$Q_i=i+[-\tfrac12,\tfrac12)^2$, $i\in\mathbb Z^2$. Distances
+between centers are Euclidean. For a finite list of cells
+$Q_{i_1},\ldots,Q_{i_r}$, take each $E_b$ to be the indicated square
+with area measure or a straight segment of length at most one in
+its closure with arclength measure. Given positive integers
+$\ell_1,\ldots,\ell_r$ and $v\in L^2(\prod_b E_b)$, consider the
+localized Wick monomial
+\begin{equation}\label{eq:local-monomial}
+ F(v)=\int v(z_1,\ldots,z_r)\prod_{b=1}^r {:}\Phi(z_b)^{\ell_b}{:}
+            \,d z_1\cdots d z_r .
 \end{equation}
-Here and below covariance of real random variables is the expectation
-of their product minus the product of their expectations. At the reference mass
-$m_*$, split each spatial smearing at the finitely many lattice columns
-it meets. Every term of either polynomial is then a product of linear
-factors in a single time row. Two such groups at times $\pm t/2$
-are separated by a horizontal strip of width at least $t-2$. The
-kernel of each term is a tensor product, with $L^2$ norm independent
-of these times. Summing the finitely many clustering bounds proves
-\eqref{eq:temporal} with $\gamma=\gamma_*$.
-Terms constant on either side have zero covariance.
+The integration uses product measure, also when the cells or
+segments coincide. The Wick limits are constructed below. Call
+$K=\{i_b:1\le b\le r\}$ its set of centers and
+$N=\sum_b\ell_b$ its total degree. We write
+$d(K_1,K_2)=\min_{i\in K_1,\,j\in K_2}|i-j|$ and use the bilinear
+covariance $\Cov(X,Y)=\mathbb E(XY)-\mathbb E(X)\mathbb E(Y)$.
 
-For an arbitrary mass $m>0$, put $s=m/m_*$. Change variables
-$z'=sz$ in the covariance and the action. The heat kernel gives
-$G_m(z)=G_{m_*}(sz)$. Thus $\Phi_m(z)$ has the law of
-$\Phi_{m_*}(sz)$ as a distribution, and transporting the mollifiers in
-the Wick limits preserves all powers. The new cutoff is $h(z'/s)$,
-the coupling is $\lambda/s^2$, and time separations are multiplied
-by $s$. A spatial test function becomes $s^{-1}f(\cdot/s)$.
-Consequently $\varepsilon_P=\lambda_*/m_*^2$ is admissible and
-\eqref{eq:temporal} holds with $\gamma=s\gamma_*$, where $\gamma_*$
-is taken at the rescaled coupling. At $\lambda=0$ the spectrum on
-the nonvacuum free sectors starts at $m$. The free two-slice
-semigroup gives \eqref{eq:temporal} with $\gamma=m$.
+\begin{theorem}\label{thm:clustering}
+Fix $m=1$, $P$ as in \eqref{eq:actions}, and $0<\kappa<1$. There
+is $\varepsilon_{P,\kappa}>0$ such that, for
+$0\le\lambda<\varepsilon_{P,\kappa}$ and every measurable, compactly
+supported $0\le h\le1$, the following estimates hold. For monomials
+$F_b(v_b)$ with center sets $K_b$ and total degrees $N_b$,
+\begin{align}
+ |\mathbb E_{\mu_h} F_1(v_1)|
+   &\le C_{N_1}\|v_1\|_2, \label{eq:one-mark}\\
+ |\Cov_{\mu_h}(F_1(v_1),F_2(v_2))|
+   &\le C_{N_1,N_2}\|v_1\|_2\|v_2\|_2
+            e^{-\kappa d(K_1,K_2)}. \label{eq:two-mark}
+\end{align}
+The constants may depend on $P$ and $\kappa$. They are uniform in
+the cutoff, the positions of all squares and segments, and the kernels.
+The coupling threshold is common to all finite degrees.
+\end{theorem}
+
+\subsection{Independent noise and localized Wick polynomials}\label{subsec:noise-atoms}
+
+For each nonempty finite set $K$ of centers define
+\[
+ N_i=\{j\in\mathbb Z^2:|j-i|\leq 3\},\qquad
+ N_K=\bigcup_{i\in K}N_i,\qquad d(j,K)=\min_{i\in K}|j-i|
+\]
+with $i,j\in\mathbb Z^2$. Real white noise \(\xi\) on
+\(L^2(\mathbb R^2)\) has independent restrictions to the squares. The
+convolution kernel of \((-\Delta+1)^{-1/2}\) is
+\[
+ k(z)=\frac{1}{4\pi\sqrt\pi}\int_0^\infty
+ u^{-3/2}e^{-u-|z|^2/(4u)}\,du
+ =\frac{e^{-|z|}}{2\pi |z|}.
+\]
+The heat representation gives the integral. With \(r=|z|>0\), the
+substitution \(w=r/(2\sqrt u)\) reduces its evaluation to
+\(J(b)=\int_0^\infty e^{-w^2-b^2/w^2}\,dw\) at \(b=r/2\).
+Differentiating for \(b>0\) and substituting \(s=b/w\) yields
+\(J'(b)=-2J(b)\), while \(J(0)=\sqrt\pi/2\) by dominated convergence.
+Thus $k*k=G$, and we may realize $\Phi=k*\xi$ as a random distribution.
+
+For an integer \(n\geq1\), put \(k_n(z)=k(z)\mathbf1_{\{|z|\geq1/n\}}\)
+and \(c_n=\|k_n\|_2^2\). Polar integration gives
+\begin{equation}\label{eq:noise-k-bounds}
+ c_n\leq C(1+\log n),\qquad
+ k\in L^1\cap L^{4/3},\qquad \|k-k_n\|_{4/3}\leq C n^{-1/2}.
+\end{equation}
+For \(a_j\in[0,1]\), let \(a\) be the function equal to \(a_j\) on
+\(Q_j\), and set \(X_{a,n}(z)=\xi(a\,k_n(z-\cdot))\). We require
+\(a_j=1\) on \(N_K\) when the observation cells have centers in \(K\).
+The Wick polynomials $H_\ell(x;c)$ are determined by
+\[
+ \sum_{\ell\ge0}H_\ell(x;c)\,\frac{t^\ell}{\ell!}=\exp(tx-ct^2/2).
+\]
+Wick ordering of $X_{a,n}$ uses $c_n$ for every $a$.
+For $z\in\overline{Q_i}$, $i\in K$, its variance deficit is
+\begin{equation}\label{eq:noise-variance-deficit}
+ \delta_a(z)=c_n-\mathbb E X_{a,n}(z)^2
+    =\int_{\mathbb R^2}(1-a(y)^2) k(z-y)^2\,dy.
+\end{equation}
+Indeed, if \(j\notin N_K\) and \(y\in Q_j\), then
+\(|z-y|\geq |j-i|-\sqrt2>1\), so the truncation does not affect the
+integrand. The same bound on the distance gives
+\(0\leq\delta_a(z)\leq C\), uniformly in \(a,z\) and \(K\).
+
+For the data of \eqref{eq:local-monomial}, write $d\boldsymbol z$ for
+the product measure and define
+\begin{equation}\label{eq:noise-mark-def}
+ F_{a,n}(v)=\int v(\boldsymbol z)
+             \prod_{b=1}^r H_{\ell_b}(X_{a,n}(z_b);c_n)
+             \,d\boldsymbol z .
+\end{equation}
+The integrals at finite \(n\) may be taken in Gaussian \(L^q\) for every
+finite \(q\). In fact \(z\mapsto a k_n(z-\cdot)\) is continuous into
+\(L^2\) and the factors in \eqref{eq:noise-mark-def} have bounded Gaussian
+moments at fixed \(n\). If a finite collection of \(a_j\)'s varies, the
+integral is a polynomial in these parameters with random coefficients.
+
+For finite \(T\subset N_K^c\), let
+\(\partial_T=\prod_{j\in T}\partial_{a_j}\). For \(q\geq 2\),
+\begin{equation}\label{eq:noise-mark-deriv}
+ \|\partial_T F_{a,n}(v)\|_q
+ \leq C_N(q-1)^{N/2}\|v\|_2\,e^{-\sum_{j\in T}d(j,K)}.
+\end{equation}
+The derivative vanishes if \(|T|>N\). To prove the bound, expand it by
+assigning each \(j\in T\) to one of the \(r\) integration variables.
+Differentiating a Wick polynomial uses
+\(\partial_x H_\ell(x;c)=\ell H_{\ell-1}(x;c)\) and inserts the
+Gaussian direction \(Y_{j,n}(z)=\xi(\mathbf1_{Q_j} k_n(z-\cdot))\).
+For a direction assigned to a variable in \(Q_i\), the scaled kernel
+\[
+   e^{|i-j|}\mathbf1_{Q_j}(y) k_n(z-y)
+\]
+is bounded uniformly in \(y,z,n\), by the distance estimate above and
+the explicit formula for \(k\). The corresponding Gaussian direction
+has bounded variance, and its covariance with any unscaled
+\(X_{a,n'}(w)\), even in another cell, is bounded by \(C\|k\|_1\) by
+integration over \(Q_j\). Covariances between scaled directions are
+bounded by Cauchy--Schwarz.
+
+Compute the squared norm for an assignment by taking the Gaussian
+expectation of the Wick generating functions at the \(2r\) variables in
+two copies of the integral. At each variable insert the generating
+variables for its scaled directions. After subtracting the Wick
+diagonals, the coefficients of the Gaussian quadratic form are the
+bounded diagonals \(-\delta_a(z)\), the bounded covariances involving
+directions, and the field covariances between distinct variables.
+The latter are bounded by \(G(z-w)\), since \(0\leq a\leq1\) and
+\(0\leq k_n\leq k\). Extracting the coefficient bounds the absolute
+integrand for scaled directions by a sum of at most \(C_N\) products
+of at most \(N\) factors \(1+G(z-w)\). These products have bounded
+\(L^2(d\boldsymbol z\,d\boldsymbol w)\) norms. For any fixed \(s<\infty\)
+and any allowed square or segment \(E\),
+\begin{equation}\label{eq:noise-pair-logs}
+ \sup_{z\in\mathbb R^2}\int_E (1+G(z-w))^s\,dw\leq C_s.
+\end{equation}
+Indeed \(G(u)\leq C(1+\log_+(1/|u|))\). Replacing \(|z-w|\) in
+the logarithm by the distance in a coordinate along the segment,
+or in one coordinate of the square, reduces the integral to a
+one-dimensional logarithmic moment on an interval of length one. Integrating out unused variables and applying
+Hölder to the at most \(N\) pair factors proves the \(L^2\) bound.
+Cauchy--Schwarz against \(v(\boldsymbol z)\overline{v(\boldsymbol w)}\)
+now gives a squared norm bounded by \(C_N\|v\|_2^2\) for the scaled
+directions. Removing the scales costs one factor
+\(e^{-d(j,K)}\) per derivative in each copy. There are at most \(N^N\)
+assignments. Gaussian hypercontractivity \cite[Thm.~I.22]{Simon} on the sum of chaoses of
+degrees at most \(N\) proves \eqref{eq:noise-mark-deriv}.
+
+For fixed domains, kernel and degrees, and for each admissible \(a\),
+\eqref{eq:noise-mark-def} has a limit \(F_a(v)\) in Gaussian \(L^q\)
+for every finite \(q\), with convergence uniform in \(a\).
+Indeed, put
+\[
+ C_{a;n,m}(z,w)=\int a(y)^2 k_n(z-y) k_m(w-y)\,dy .
+\]
+For \(z\ne w\) it converges to \(C_a(z,w)=\int a(y)^2
+k(z-y)k(w-y)\,dy\) by monotone convergence, and
+\begin{equation}\label{eq:noise-cross-bracket}
+ 0\leq C_a(z,w)-C_{a;n,m}(z,w)
+ \leq G(z-w)-(k_n*k_m)(z-w).
+\end{equation}
+The Wick generating functions in the second moment of
+\(F_{a,n}(v)-F_{a,m}(v)\) have the same limits off all coincidence
+sets, which have product measure zero. Their coefficients are
+polynomials in the pair covariances and the bounded diagonals from
+\eqref{eq:noise-variance-deficit}. By \eqref{eq:noise-cross-bracket},
+their differences from the limiting coefficients tend to zero uniformly
+in \(a\) off the coincidence sets. They are dominated by products of
+local logarithms with bounded \(L^2\) norm as in
+\eqref{eq:noise-pair-logs}. Cauchy--Schwarz against the pair of kernels
+gives \(L^2\) convergence, and hypercontractivity gives all finite
+\(L^q\) limits. If \(a^{(M)}\to a\) coordinatewise, then at fixed \(n\),
+\[
+ \mathbb E|X_{a^{(M)},n}(z)-X_{a,n}(z)|^2
+   =\|(a^{(M)}-a)k_n(z-\cdot)\|_2^2\longrightarrow 0.
+\]
+It is bounded by \(c_n\). Gaussian moment bounds and dominated
+convergence in \eqref{eq:noise-mark-def}, followed by uniform removal
+of \(n\), give \(F_{a^{(M)}}(v)\to F_a(v)\) in every finite \(L^q\).
+
+For full \(a=1\), this definition agrees with the usual Wick
+construction, including sharp slices. To verify this, use a compactly
+supported nonnegative probability mollifier in the plane for a square
+variable and along the segment for a line variable.
+Convolution of \(k\) with either mollifier belongs to \(L^2\), since its
+squared norm is the integral of \(G\) against the two mollifiers and
+\eqref{eq:noise-pair-logs} gives local integrability on both types of
+sets. A pair covariance between these usual regularizations is an
+average of translates of \(G\), and converges off the coincidence set
+by continuity of \(G\) there. Jensen's inequality and
+\eqref{eq:noise-pair-logs} bound all its finite moments over the two
+integration variables, uniformly over the mollifier scales. The
+resulting Wick coefficients converge in \(L^2\) over the joint
+integration variables by the uniform \(L^4\) bounds furnished by the
+same argument with Hölder. The mixed covariance with \(X_{1,n}\) at
+fixed \(n\) is an average of translates of \(k_n*k\), which is bounded
+and uniformly continuous by \(k_n\in L^\infty\) and translation
+continuity of \(k\) in \(L^1\). It tends uniformly to \(k_n*k\) as
+the mollifier is removed. Thus the mixed second-moment kernels
+converge first to the corresponding kernels with cross covariance
+\(k_n*k\), then as \(n\to\infty\) to the same limit as the two unmixed
+second moments. Testing against the two copies of \(v\) proves
+equality in \(L^2\). In particular a horizontal segment at time \(t\)
+uses the usual time-slice Wick powers. At positive mollifier scale
+the integral belongs to the free local polynomial closure over any
+open set containing all mollifier supports. Each Wick factor is a
+polynomial in the corresponding linear tests, and Bochner integration
+preserves the closure. A sharp-time linear test is approximated there
+by transverse mollification using the same two-point covariance
+argument. The limits preserve the local closure of degree at most
+\(N\) when the original supports lie at positive distance from the
+complement of the open set.
+
+\begin{lemma}\label{lem:noise-stability}
+Let \(0\leq h\leq1\) on \(Q_i\), and set
+\[
+ A_{i,a,n}=\int_{Q_i}h(z)\sum_{\ell=0}^{2p}P_\ell
+                    H_\ell(X_{a,n}(z);c_n)\,dz .
+\]
+Suppose \(a_j=1\) on \(N_i\). The limit \(A_{i,a}\) exists in all
+finite Gaussian \(L^q\), and with \(n=\infty\) denoting that limit,
+\begin{equation}\label{eq:noise-exp-moments}
+ \log\|e^{-\lambda A_{i,a,n}}\|_q
+ \leq C\lambda(1+\log(1+q\lambda))^p,\qquad
+ q\geq1,\quad \lambda\geq0 .
+\end{equation}
+The bound is uniform in \(h,i,a,n\). These exponentials converge in
+each finite \(L^q\) under \(n\to\infty\) or an allowable pointwise
+limit of \(a\).
+\end{lemma}
+
+\begin{proof}
+The quantitative estimate needed here is
+\begin{equation}\label{eq:noise-plane-uv}
+ \|A_{i,a,m}-A_{i,a,n}\|_q\leq C (q-1)^p n^{-1/4},
+ \qquad m\geq n,\quad q\geq2 .
+\end{equation}
+To see this, replace each full Wick polynomial by Wick polynomials
+relative to \(\mathbb E X_{a,n}(z)^2\) using the generating function.
+The change-of-ordering coefficients are monomials in
+\(-\delta_a(z)/2\) with factorial coefficients, and are bounded and
+independent of \(n\) by \eqref{eq:noise-variance-deficit}. For each
+resulting chaos degree \(\ell\geq1\), Wick isometry expresses the
+squared \(L^2\) norm of the increment using the difference between
+the two same-cutoff covariance powers and the two mixed covariance
+powers. Pointwise the mixed covariances lie between \(C_{a;n,n}\)
+and \(C_{a;m,m}\). Thus the absolute value of the difference of the
+four terms is bounded by \(C_{a;m,m}^\ell-C_{a;n,n}^\ell\), which is
+at most
+\[
+ \ell (1+G(z-w))^{\ell-1}
+           \bigl(G(z-w)-(k_n*k_n)(z-w)\bigr).
+\]
+The integrals use bounded smearings on \(Q_i\). The bound for their
+absolute value is \(C n^{-1/2}\) by Cauchy--Schwarz on the difference
+square and
+\[
+ \|G-k_n*k_n\|_{L^2(\mathbb R^2)}
+ \leq (\|k\|_{4/3}+\|k_n\|_{4/3})\,\|k-k_n\|_{4/3},
+\]
+which follows from Young's inequality. The degree-zero terms agree.
+Taking square roots and applying hypercontractivity proves
+\eqref{eq:noise-plane-uv}.
+
+The polynomial \(\sum_\ell P_\ell H_\ell(u;c)\) is bounded below by
+\(-C(1+c)^p\). Indeed, set \(u=\sqrt{1+c}\,y\) and divide by
+\((1+c)^p\). The coefficients of the resulting polynomial in \(y\)
+are bounded uniformly in \(c\geq0\), and its leading coefficient is
+the fixed positive number \(P_{2p}\). Consequently
+\(A_{i,a,n}\geq -C(1+\log n)^p\). Take
+\(n(t)=\lfloor e^{\eta t^{1/p}}\rfloor\) with \(\eta>0\) small
+enough that this lower bound at \(n(t)\) is at least \(-t/2\) for
+all \(t\geq t_0\). For \(n\leq n(t)\) the negative tail at \(-t\)
+is then zero. For \(n>n(t)\), including \(n=\infty\), use
+\eqref{eq:noise-plane-uv} with \(q_t=n(t)^{1/(8p)}\geq2\). The
+norm of the difference from \(A_{i,a,n(t)}\) is at most
+\(C n(t)^{-1/8}\), and Markov's inequality at threshold \(t/2\)
+gives, after increasing \(t_0\),
+\begin{equation}\label{eq:noise-negative-tail}
+ \mathbb P(A_{i,a,n}<-t)\leq
+    \exp\bigl(-c_1 e^{c_2 t^{1/p}}\bigr),\qquad t\geq t_0.
+\end{equation}
+For \(s\geq0\), choose \(T_s=C'(1+\log(1+s))^p\geq t_0\) so
+\(c_1 e^{c_2 t^{1/p}}\geq (1+s)t\) for \(t\geq T_s\).
+Such \(C'\) exists by reserving half the exponent to dominate \(t\)
+and the other half to dominate \(1+s\). Tail integration at
+\(X=(A_{i,a,n})_-\) gives
+\[
+ \mathbb E e^{sX}\leq e^{sT_s}
+          +s\int_{T_s}^\infty e^{st-c_1e^{c_2t^{1/p}}}\,dt
+ \leq e^{sT_s}(1+s).
+\]
+Use \(s=q\lambda\) and \(\log(1+s)\leq s\) in the logarithm of the
+last factor to obtain \eqref{eq:noise-exp-moments}. Finally,
+\[
+ |e^{-\lambda x}-e^{-\lambda y}|
+ \leq\lambda|x-y|(e^{-\lambda x}+e^{-\lambda y}).
+\]
+The convergence assertion follows by Hölder from
+\eqref{eq:noise-exp-moments} and the preceding \(L^q\) convergence of
+the Wick polynomial integrals.
+\end{proof}
+
+For a block \(i\) and a finite \(T\subset N_i^c\), let \(A_i(T)\)
+be \(A_{i,a}\) with \(a=\mathbf1_{\cup_{j\in N_i\cup T}Q_j}\).
+For a full-field monomial $F(v)$ with center set $K$, write $F[T]$
+for the same polynomial integral using the indicator of the cells in
+$N_K\cup T$. For finite
+remote sets \(S\) define the activity functions
+\begin{align}
+ D_{i,S}
+   &=\sum_{T\subset S}(-1)^{|S|-|T|}\bigl(e^{-\lambda A_i(T)}-1\bigr),
+       & B(i,S)&=N_i\cup S,\label{eq:noise-atom-unmarked}\\
+ D_{F,S}
+   &=\sum_{T\subset S}(-1)^{|S|-|T|}F[T],
+       & B(F,S)&=N_K\cup S .\label{eq:noise-atom-marked}
+\end{align}
+The sets on the right are the noise cells on which the functions
+depend. The definitions include the empty remote set. At finite \(n\)
+use the same formulas with the corresponding regularized Wick
+integrals.
+
+\begin{lemma}\label{lem:noise-atoms}
+Fix \(0<\sigma<1\). There is \(Q_0\geq2\) such that, with
+\[
+ R_{i,S}=\max\bigl(\{3\}\cup\{|j-i|:j\in S\}\bigr),\qquad
+ q_{i,S}=Q_0(1+R_{i,S})^4,
+\]
+for \(0\leq\lambda\leq1\) one has
+\begin{align}
+ \|D_{i,S}\|_{q_{i,S}}
+   &\leq C_\sigma\lambda
+                 \exp\Bigl(-\sigma\sum_{j\in S}|j-i|\Bigr),
+                 \label{eq:noise-atom-potential-bound}\\
+ \|D_{F,S}\|_{8}
+   &\leq C_N\|v\|_2
+                 \exp\Bigl(-\sum_{j\in S}d(j,K)\Bigr).
+                 \label{eq:noise-atom-mark-bound}
+\end{align}
+The marked activity vanishes for \(|S|>N\).
+The bounds hold uniformly in the center locations, the plane or
+segment variables, \(h\) with \(0\leq h\leq1\), and the ultraviolet
+cutoff, including the limits. For any family of unmarked functions
+with distinct centers and at most two marked functions,
+\begin{equation}\label{eq:noise-product-holder}
+  \mathbb E\prod_\alpha |D_\alpha|
+      \leq\prod_\alpha\|D_\alpha\|_{q_\alpha},
+\end{equation}
+where the \(q_\alpha\)'s equal \(q_{i,S}\) or \(8\), as specified
+above.
+\end{lemma}
+
+\begin{proof}
+Suppose first \(S\ne\varnothing\) in
+\eqref{eq:noise-atom-unmarked}. At finite \(n\), vary the noise
+coefficients \(a_j\) on \(S\) in \([0,1]^S\), keeping the near
+coefficients one and the rest zero. Finite differences are integrals
+of the mixed derivatives over the coefficient cube. This follows by
+repeated application of the fundamental theorem of calculus, since the
+regularized action is a polynomial in the parameters with random
+coefficients. The partition form of the chain rule gives
+\[
+ \partial_S e^{-\lambda A_{i,a,n}}
+  = e^{-\lambda A_{i,a,n}}
+       \sum_{\pi\text{ partition of }S}
+          \prod_{T\in\pi}(-\lambda\partial_T A_{i,a,n}).
+\]
+For \(T\ne\varnothing\), \eqref{eq:noise-mark-deriv} applied to each
+degree with \(K=\{i\}\), \(v=h|_{Q_i}\), gives
+\[
+ \|\partial_T A_{i,a,n}\|_q
+ \leq C(q-1)^p e^{-\sum_{j\in T}|j-i|},\qquad q\geq2.
+\]
+Use Hölder with exponents \(2q\) for the exponential and
+\(2q|\pi|\) for each other factor. Put \(s=|S|\geq1\) and
+\(L=\sum_{j\in S}|j-i|\). Since \(\lambda^{|\pi|}\leq\lambda\)
+and there are at most \(s^s\) partitions, \eqref{eq:noise-exp-moments}
+gives
+\[
+ \|D_{i,S}\|_q
+ \leq \lambda\exp\bigl[-L+C s\log((s+1)(q+1))
+                             +C(1+\log(q+1))^p\bigr].
+\]
+For \(q=q_{i,S}\) the positive terms in the exponent are \(o(L)\)
+as \(L\to\infty\), uniformly in \(S\) and \(\lambda\in[0,1]\).
+Indeed \(R_{i,S}\leq L\), and the bound \(C r^2\) on the number of
+lattice sites in a Euclidean ball of radius \(r\geq1\) gives
+\(s\leq C L^{2/3}\) by ordering the distinct cells by distance.
+This proves \eqref{eq:noise-atom-potential-bound} for any indicated
+\(\sigma\). For \(S=\varnothing\), \(q_{i,S}\) is fixed and one
+uses \(|e^{-\lambda x}-1|\leq\lambda|x|(1+e^{-\lambda x})\),
+the bound \eqref{eq:noise-mark-deriv} with \(T=\varnothing\),
+and \eqref{eq:noise-exp-moments}. Passage to \(n=\infty\) follows
+from the convergence in Lemma~\ref{lem:noise-stability}.
+
+For \eqref{eq:noise-atom-mark-bound}, integrate
+\(\partial_S F_{a,n}(v)\) over the coefficient cube, and apply
+\eqref{eq:noise-mark-deriv} directly at exponent \(8\). The derivatives
+of order greater than \(N\) vanish identically, and the Wick limits
+preserve the bound and the vanishing.
+
+Finally choose \(Q_0\) so large that
+\[
+ Q_0^{-1}\sum_{i\in\mathbb Z^2}(1+|i|)^{-4}\leq\tfrac12 .
+\]
+If a noise cell \(j\) belongs to \(B(i,S)\), then
+\(|j-i|\leq R_{i,S}\). The unmarked functions using \(j\) therefore
+have sum of reciprocal exponents at most \(1/2\), and the two marks
+add at most \(1/4\). To prove \eqref{eq:noise-product-holder},
+integrate the independent noise restrictions one at a time. At
+each restriction apply ordinary Hölder to the functions that depend
+on it, filling the unused reciprocal exponent with the function
+one. The affected functions become their indicated conditional
+\(L^{q_\alpha}\) norms in that restriction. Iterating and applying
+Fubini gives exactly the full norms on the right of
+\eqref{eq:noise-product-holder}.
+\end{proof}
+
+For a finite set \(\Lambda\) of available noise cells containing the
+near sets of all centers, finite Möbius inversion gives the ordinary
+cell factor \(e^{-\lambda A_i(\Lambda\setminus N_i)}\) as
+\(1+\sum_{S\subset\Lambda\setminus N_i}D_{i,S}\) and the monomial
+\(F[\Lambda\setminus N_K]\) as
+\(\sum_{S\subset\Lambda\setminus N_K}D_{F,S}\). These identities
+also hold with finite \(n\). A compactly supported cutoff \(h\)
+has finitely many active centers. Thus a single finite ball of
+noise centers can be used for all cell factors and both insertions.
+As its radius and \(n\) tend to infinity, these unsummed cell
+factors converge in each finite \(L^q\) by
+Lemma~\ref{lem:noise-stability}, and the monomials converge by
+\eqref{eq:noise-cross-bracket} and the coordinatewise coefficient
+limit. Hölder gives \(L^1\) convergence of every product of these
+finitely many cell factors and at most two insertions. The limiting
+zero-source expectation \(Z(h)\) is positive, since its integrand
+is the strictly positive \(e^{-U(h)}\), and is finite by the same
+product estimate. Therefore the normalized expectations with one
+or both insertions and their covariances converge to those of
+\(\mu_h\).
+
+\subsection{Summation of the connected expansion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clustering}]
+Work first with a finite set $\Lambda$ of noise cells containing the near
+sets of all active interaction cells and of both marks. Give the
+two insertions independent scalar parameters $u_1,u_2$. In the
+unnormalized expectation insert $(1+u_1F_1)(1+u_2F_2)$, with the
+marks and all Boltzmann factors evaluated using this common noise.
+The finite difference identities following \cref{lem:noise-atoms}
+expand each factor as one plus a sum. Index each summand by a label
+$\alpha$, and write $D_\alpha$ for its random variable, including its
+scalar parameter, and $B_\alpha$ for its set of noise cells.
+A label has one of the forms $(i,S)$ or $(F_b,S)$ in
+\eqref{eq:noise-atom-unmarked}--\eqref{eq:noise-atom-marked}.
+Its type is the interaction site $i$ or the marked insertion $b$.
+A term chooses at most one label of each type.
+
+Connect labels when their sets of noise cells intersect. A polymer
+$\Gamma$ is a nonempty connected set of labels of distinct types. Put
+$B_\Gamma=\bigcup_{\alpha\in\Gamma}B_\alpha$ and
+$w(\Gamma)=\mathbb E\prod_{\alpha\in\Gamma}D_\alpha$.
+Components with disjoint cell sets use independent noise. Also, two
+labels of the same type share their near cells. Decomposition into
+components therefore gives the exact partition function
+\begin{equation}\label{eq:noise-gas}
+ Z_\Lambda(u_1,u_2)=\sum_{\mathcal P}\ \prod_{\Gamma\in\mathcal P}w(\Gamma),
+\end{equation}
+where the sum includes the empty family and all unordered families
+of polymers with pairwise disjoint cell sets.
+
+Choose $\kappa<\sigma<1$. Let $b_\alpha$ be the right side of
+\eqref{eq:noise-atom-potential-bound} for an interaction label and
+$|u_b|$ times the right side of \eqref{eq:noise-atom-mark-bound} for
+an insertion. By \eqref{eq:noise-product-holder},
+$|w(\Gamma)|\le\prod_{\alpha\in\Gamma}b_\alpha$. Give the lattice
+the shortest-path pseudometric in which an edge from $i$ to $j$
+has cost $|i-j|$, with additional zero-cost edges within each of
+$K_1$ and $K_2$. Their distance in this pseudometric is $d(K_1,K_2)$.
+For disjoint sets the part of any joining path from its last visit
+to $K_1$ before its first visit to $K_2$ has Euclidean length at
+least $d(K_1,K_2)$. Intersecting sets have distance zero.
+
+Let $r_\alpha$ be the diameter of $B_\alpha$ in this pseudometric,
+and write $K=\{i\}$ or $K=K_b$ according to the type of $\alpha$.
+Then
+\begin{equation}\label{eq:noise-diameter}
+ r_\alpha\le 6+\sum_{j\in S}d(j,K).
+\end{equation}
+Indeed, two distinct endpoints can be joined through their nearest
+centers in $K$. An endpoint in the near set costs at most three,
+and each remote endpoint costs its own summand.
+
+There exist $0<\varepsilon_{P,\kappa}\le1$ and $t_N>0$ such that for
+$\lambda<\varepsilon_{P,\kappa}$ and $|u_b|\|v_b\|_2\le t_{N_b}$,
+\begin{equation}\label{eq:noise-site-sum}
+ \sup_{x\in\mathbb Z^2}
+   \sum_{\alpha:\,x\in B_\alpha}
+          b_\alpha e^{\kappa r_\alpha+3|B_\alpha|}\le\tfrac14 .
+\end{equation}
+Here and below $|B|$ counts cells. To see the uniformity, put
+$\delta=(\sigma-\kappa)/2$, $B_0=|N_0|$ and
+$M=\sum_{j\in\mathbb Z^2}e^{-\delta|j|}<\infty$.
+Since $|B_\alpha|\le B_0|K|+|S|$, summing over remote sets after
+reserving $e^{-\delta\sum_{j\in S}d(j,K)}$ costs at most
+\[
+ \prod_{j\notin N_K}(1+e^3 e^{-\delta d(j,K)})
+        \le \exp(e^3 |K|M).
+\]
+For interaction labels at most $B_0$ choices of $i$ have $x\in N_i$.
+If $x\in S$, the reserved factor pays $e^{-\delta|i-x|}$, summable
+over all $i$. Thus the interaction contribution is at most
+$C_{P,\kappa}\lambda$. For each of the two marks one can sum over
+all $S$, since there is just one type and $|K_b|\le N_b$. Its
+contribution is at most $C_{N_b,P,\kappa}|u_b|\|v_b\|_2$. Choose
+the three allowances in \eqref{eq:noise-site-sum} separately.
+
+The convergence criterion for the hard-core gas \eqref{eq:noise-gas}
+is of Koteck\'y--Preiss type \cite{KP}. We give the tree estimate
+in the form needed here. Suppose objects $a$ have nonempty finite
+supports $B_a$ and weights $y_a\ge0$ satisfying
+\[
+ \sup_x\sum_{a:\,x\in B_a} y_a e^{|B_a|}\le1 .
+\]
+Consider rooted trees in which adjacent objects have intersecting
+supports. Give each vertex $a$ weight $y_a$, sum over the objects
+at the vertices with repetitions permitted, and fix the root object.
+Divide the sum on $n$ numbered vertices, with root numbered one, by
+$(n-1)!$. The total with root $a$ is at most $y_a e^{|B_a|}$.
+In fact the height-truncated sums starting at $T_0(a)=0$ obey
+\[
+ T_{k+1}(a)=y_a\exp\!\left(\sum_{a':\,B_{a'}\cap B_a\ne\varnothing}
+                                  T_k(a')\right).
+\]
+Splitting the nonroot labels into unordered child subtrees gives
+the exponential and the factorials. The claimed bound follows by
+induction, since the exponent is at most $|B_a|$.
+
+Apply this estimate to labels with
+$y_\alpha=b_\alpha e^{\kappa r_\alpha+2|B_\alpha|}$. Every
+connected set of distinct labels has a spanning tree and, for a
+specified root, $(n-1)!$ numberings of its other vertices. Summing
+over a root whose support contains $x$ and using
+\eqref{eq:noise-site-sum} gives
+\begin{equation}\label{eq:noise-polymer-sum}
+ \sup_x\ \sum_{\Gamma:\,x\in B_\Gamma} z_\Gamma e^{2|B_\Gamma|}
+ \le\tfrac14,\qquad
+ z_\Gamma=\prod_{\alpha\in\Gamma}b_\alpha e^{\kappa r_\alpha}.
+\end{equation}
+
+For an ordered tuple of polymers form the graph on its positions
+whose edges join intersecting supports, including distinct positions
+with the same polymer. Let $\phi$ be the sum of $(-1)^{|E|}$ over its
+connected spanning edge sets, with $\phi=1$ for a singleton.
+Its absolute value is bounded by the number of spanning trees.
+Indeed, order all edges strictly and assign each connected subgraph
+to its minimum spanning tree. The subgraphs assigned to a tree form
+the interval from that tree to its union with all edges heavier than
+every edge on their tree path. The alternating sum on such an interval
+has modulus at most one.
+
+Consider the series
+\begin{equation}\label{eq:noise-log}
+ \sum_{n\ge1}\frac{1}{n!}
+   \sum_{\Gamma_1,\ldots,\Gamma_n}
+      \phi(\Gamma_1,\ldots,\Gamma_n)\prod_{j=1}^n w(\Gamma_j).
+\end{equation}
+With weights $z_\Gamma$ in place of $|w(\Gamma)|$, the sum of
+absolute values over tuples meeting any fixed cell $x$ is at most
+$1/4$. Marking an occurrence meeting $x$ replaces $1/n!$ by
+$1/(n-1)!$. The spanning-tree bound and the rooted estimate, this
+time on polymers, bound the result by
+$\sum_{\Gamma:\,x\in B_\Gamma}z_\Gamma e^{|B_\Gamma|}$.
+By \eqref{eq:noise-polymer-sum} the same argument works with twice
+the weights, giving a bound of $1/2$. In finite $\Lambda$ this proves
+absolute convergence and uniform convergence on the source discs.
+The exponential of \eqref{eq:noise-log} equals \eqref{eq:noise-gas}.
+To verify the identity, multiply every polymer weight by a scalar $s$.
+In the ordered partition sum, expand the product over pairs of positions
+of one minus the indicator of intersecting supports. Separating the
+resulting graphs into connected components identifies its coefficients
+with those of the exponential of \eqref{eq:noise-log}. The doubled
+bound gives convergence for $|s|<2$, so the formal identity holds at
+$s=1$.
+
+The coefficient of $u_1u_2$ in this logarithm is the covariance of
+the two marks for the normalized finite-noise law, by differentiation
+of the partition function. Every contributing tuple contains one
+occurrence of each insertion. For $\phi\ne0$ its labels form a
+connected family of supports, also when the two insertions lie in one
+polymer. Their union contains both $K_1$ and $K_2$, so
+$\sum r_\alpha\ge d(K_1,K_2)$, summing over occurrences. This follows
+by following a simple chain of intersecting supports between the
+marks. Every such tuple meets any specified cell of $K_1$. Evaluate
+the positive majorants at $|u_b|=t_{N_b}/\|v_b\|_2$, omitting the
+trivial case of a zero kernel. The fixed-cell bound for the
+$z_\Gamma$ then bounds the absolute coefficient by
+$e^{-\kappa d(K_1,K_2)}/(4|u_1u_2|)$. The coefficient of $u_1$ with
+$u_2=0$ gives the one-mark expectation by the same fixed-cell bound.
+Finally remove the finite noise horizon and the regularization as
+shown after \cref{lem:noise-atoms}.
+\end{proof}
+
+\subsection{Time-separated fields and physical units}
+
+For $g\in\cut$ set $b_{T,g}=\mathbf1_{[-T,T]}\otimes g$. Let $F$
+be a real polynomial in finitely many time-zero linear fields with
+real $C_c^\infty(\R)$ test functions. Under the hypotheses of
+\cref{thm:main}, for every $t\ge0$ and $T>t/2$ one has
+\begin{equation}\label{eq:temporal}
+ \big|\Cov_{\mu_{b_{T,g}}}(J_{-t/2}F,J_{t/2}F)\big|
+       \le C_F e^{-\gamma t},\qquad \gamma=\kappa m .
+\end{equation}
+At mass one, split each spatial smearing at the boundaries of the
+lattice columns. Each resulting monomial has a tensor product
+kernel on horizontal segments in a single time row. The time
+coordinates of the centers of the two rows differ by at least $t-1$.
+Terms constant on either side give zero covariance. Summation of
+\eqref{eq:two-mark} over the other terms gives the assertion.
+
+For general $m$ change variables to $z'=mz$. By \eqref{eq:kernel},
+$G_m(z)=G_1(mz)$, and transporting the mollifiers in the Wick
+limits preserves the orderings. The new spacetime cutoff is
+$h(z'/m)$, the coupling is $\lambda/m^2$, and a spatial smearing
+$f$ becomes $m^{-1}f(\cdot/m)$. A time separation $t$ becomes $mt$,
+which gives \eqref{eq:temporal}. A common translation of the lattice
+throughout \cref{thm:clustering} likewise preserves all estimates,
+by translation invariance of the free covariance.
+
+\section{Finite propagation and the cutoff gap}\label{sec:slabs}
 
 \subsection{Local dynamics}
 If $f$ has compact essential support $B$ inside an interval $J$,
@@ -359,7 +957,7 @@ $P(u)$ by $P(-u)$. Simplicity of the ground eigenvalue gives the
 state assertions.
 \end{proof}
 
-\section{Finite-volume estimates and the cutoff gap}\label{sec:slabs}
+\subsection{Finite-volume estimates}
 
 \begin{lemma}\label{lem:stability}
 Fix $m>0$, $\lambda\ge0$ and a real polynomial $P$ of even degree
@@ -504,12 +1102,106 @@ vectors in $\Omega_g^\perp$. Increasing $E$ to $\gamma$ proves the
 spectral inclusion.
 \end{proof}
 
+\subsection{Quadratic interactions}
+
+\begin{proposition}\label{prop:quadratic}
+Let $P$ have degree two, with $P_2>0$. For every $m>0$, $\lambda\ge0$
+and $g\in\cut$, the cutoff gap is $\Delta(g)=m$. The local convergence,
+moment and vacuum conclusions of \cref{thm:main} hold at these couplings
+with $\gamma=m$.
+\end{proposition}
+
+\begin{proof}
+Put $q_\lambda=2\lambda P_2$ and let $M_h$ denote multiplication by a
+compact spacetime cutoff $0\le h\le1$. Under $\mu_h$ the field is Gaussian with covariance
+\begin{equation}\label{eq:quadratic-cov}
+ G_h=G^{1/2}(1+B_h)^{-1}G^{1/2}
+      =(-\Delta+m^2+q_\lambda M_h)^{-1},\qquad
+ B_h=q_\lambda G^{1/2}M_hG^{1/2}.
+\end{equation}
+In an isonormal process on $L^2(\R^2)$ write
+$\Phi(v)=\xi(G^{1/2}v)$. The operator $B_h$ is positive
+Hilbert--Schmidt. Indeed $M_{\sqrt h}GM_{\sqrt h}$ has squared
+Hilbert--Schmidt norm bounded by $\|h\|_1\|G\|_2^2$, which is finite
+by the Fourier multiplier of $G$. Applying the polar decomposition to
+$M_{\sqrt h}G^{1/2}$ identifies the nonzero eigenvalues of
+$M_{\sqrt h}GM_{\sqrt h}$ and $G^{1/2}M_hG^{1/2}$. In an eigenbasis $(e_j)$
+of $B_h$, let $b_j$ be its eigenvalues and $\xi_j=\xi(e_j)$.
+Up to the constant $\lambda P_0\int h$, the action is
+\[
+ \tfrac12\sum_j b_j(\xi_j^2-1)+\xi(v_h),
+ \qquad v_h=\lambda P_1G^{1/2}h .
+\]
+For the quadratic term, mollifying the field replaces the kernel
+by $T_\epsilon B_hT_\epsilon$ for a symmetric convolution mollifier
+$T_\epsilon$. These operators converge in Hilbert--Schmidt norm,
+first for finite-rank approximants to $B_h$ and then for $B_h$ by
+$\|T_\epsilon\|\le1$. The second-chaos isometry gives the stated
+$L^2$ limit. Finite truncations in the eigenbasis give independent
+shifted Gaussian coordinates of variances $(1+b_j)^{-1}$ by
+completion of the square. For $s>1$, the exponential of minus $s$
+times the truncated, constant-free action has expectation bounded by
+\[
+ \exp\!\left(s^2\|B_h\|_{\rm HS}^2/4+s^2\|v_h\|_2^2/2\right).
+\]
+This follows from the one-dimensional Gaussian integral and
+$0\le u-\log(1+u)\le u^2/2$ for $u\ge0$. The actions converge in
+probability, hence their Boltzmann factors converge in $L^1$ by
+this bound. The characteristic functionals converge to the Gaussian
+with mean $-G^{1/2}(1+B_h)^{-1}v_h$ and covariance
+\eqref{eq:quadratic-cov}. The operator identity follows by factoring
+the positive quadratic form of $-\Delta+m^2+q_\lambda M_h$.
+
+Take the slabs $h=b_{T,g}$. As $T\to\infty$, multiplication by
+$h$ tends strongly on $L^2(\R^2)$ to multiplication by $g(x)$.
+Thus $B_h$ converges strongly and so does $(1+B_h)^{-1}$ by the
+resolvent identity and the contraction bound. This convergence applies
+to a sharp-time test $\delta_t\otimes f$, since
+$\|G^{1/2}(\delta_t\otimes f)\|_2^2
+=\langle f,(2\disp)^{-1}f\rangle$. Such tests can be approximated
+by temporal mollification in this norm, and hence in the covariance
+and mean pairings in \eqref{eq:quadratic-cov} at each finite $T$.
+Let $\mathsf e_{m,g}=(-\partial_x^2+m^2+q_\lambda M_g)^{1/2}$ on the spatial
+one-particle space. Fourier inversion in time gives the limiting
+two-slice covariance operator
+\[
+ (2\mathsf e_{m,g})^{-1}e^{-|t-s|\mathsf e_{m,g}}.
+\]
+At each fixed slice the means converge to the same ground-state
+means by the single-insertion slab formula. Indeed the simplicity
+of the ground state and \cref{lem:rough} give $L^4$ convergence of
+the end vectors as in the proof of \cref{thm:gap}. The limits for
+each finite list of slices are therefore Gaussian. The one-slice law
+is $|\Omega_g|^2\nu$, by transfer on bounded continuous cylinder
+functions.
+
+Multiplication by $\Omega_g$ maps $L^2(|\Omega_g|^2\nu)$ unitarily
+onto $\HH$ since $\Omega_g>0$ almost everywhere. Under this unitary
+the matrix elements of $e^{-tH_g}$ are the two-slice expectations
+just obtained, first on bounded continuous cylinder functions by slab transfer
+and then on $L^2$ by density. Relative to the centered Gaussian
+coordinates, the first chaos identifies with the closure of
+$(2\mathsf e_{m,g})^{-1/2} C_c^\infty(\R)$, which is all of $L^2(\R)$
+because $(2\mathsf e_{m,g})^{-1/2}$ is bounded, self-adjoint and injective.
+On this chaos the two-slice contraction is $e^{-t\mathsf e_{m,g}}$. Pairing
+Wick monomials from opposite slices gives its symmetric tensor power
+on each higher chaos, with zero pairings between distinct degrees.
+The Wick monomials span these chaoses, so $H_g$ is unitarily equivalent
+to $d\Gamma(\mathsf e_{m,g})$. Positivity of $q_\lambda g$ gives $\mathsf e_{m,g}\ge m$.
+Normalized smooth bumps of width $L$ translated outside $\supp g$
+have Rayleigh quotients for $\mathsf e_{m,g}^2$ equal to $m^2+O(L^{-2})$.
+The bottom of the one-particle spectrum, and hence the cutoff gap,
+is $m$. The common-gap arguments of \cref{thm:moments,thm:comparison,prop:vacuum-limit}
+and the proof of \cref{thm:main} give the asserted vacuum conclusions.
+\end{proof}
+
 \section{The response to a local change of interaction}\label{sec:response}
 
 For a spatial cutoff $g$ with gap at least $\gamma>0$, write $R_g$ for
 $H_g^{-1}$ on $Q_g\HH$, extended by zero on $\C\Omega_g$.
 In particular $\|R_g\|\le\gamma^{-1}$.
 
+\filbreak
 \begin{proposition}\label{prop:path}
 Let $g,g'$ be measurable compactly supported spatial cutoffs with values
 in $[0,1]$. Put $v=g'-g$ and $g_s=g+sv$. Suppose $H_{g_s}$ has a simple
@@ -579,6 +1271,7 @@ Applying $R_{g_s}$ gives $\partial_s\Omega_{g_s}=-R_{g_s}V(v)\Omega_{g_s}$.
 Differentiation of the vector state proves \eqref{eq:path-differential}.
 \end{proof}
 
+\filbreak
 \begin{lemma}\label{lem:response}
 Let $H_g$ have gap at least $\gamma>0$ and let $A=A^*\in\A(I)$.
 Suppose that $X$ is self-adjoint, $\Omega_g\in D(X)$, and its spectral
@@ -704,6 +1397,26 @@ The inequality $\sqrt{r^2+s^2}\ge cr+s\sqrt{1-c^2}$ gives
 \end{proof}
 
 \section{Uniform moments and comparison of cutoff states}\label{sec:comparison}
+
+At weak coupling the Euclidean one-point estimate already controls
+sharp-time moments in the cutoff vacuum. At mass one, split $f$
+over the unit columns meeting its support and expand $V(f)^{2n}$.
+For $|f|\le1$ supported in an interval of fixed length, the number
+of terms and the joint $L^2$ kernel norms are bounded at each $n$.
+Equation~\eqref{eq:one-mark} bounds
+$\mathbb E_{\mu_{b_{T,g}}}|J_0V(f)|^{2n}$ uniformly in $g,T,f$.
+The time-zero marginal in this slab has density
+$\psi_T^2/\|\psi_T\|_2^2$ relative to $\nu$, with
+$\psi_T=e^{-TH_g}1$. Indeed the single-slice transfer formula gives
+this equality on bounded cylinder functions, which determine the
+measure. The densities tend in $L^1(\nu)$ to $|\Omega_g|^2$ by
+$L^2$ convergence of the normalized vectors. Test first against
+$\min(|V(f)|^{2n},M)$ and then let $M\uparrow\infty$. This bounds
+the vacuum moments of order $2n$, hence all smaller positive orders.
+Dilation gives the same conclusion for each $m>0$.
+
+The following argument gives a moment bound at any coupling for which
+the cutoff Hamiltonians have a common gap.
 
 \begin{theorem}\label{thm:moments}
 Suppose $\ker H_g=\C\Omega_g$ and
@@ -953,42 +1666,48 @@ sequence is increasing and cofinal.
 
 \section{Time-zero fields at spacetime cutoffs}\label{sec:euclidean}
 
-\subsection{Approximation by time averages}
-In this section lengths and energies are expressed at the reference mass
-$m_*$, as in \cref{sec:inputs}. Thus $\gamma$ denotes the clustering
-exponent in those coordinates.
+We use the mass-one coordinates of \cref{thm:clustering} and fix
+$0<\kappa<1$ and $0\le\lambda<\varepsilon_{P,\kappa}$. Write $\mathbb E_h$
+for integration against $\mu_h$. All cutoffs in this
+section are compactly supported and take values in $[0,1]$, unless a
+different range is specified.
 
-Write $W_\ell(v)=\int v(z){:}\Phi(z)^\ell{:}\,dz$ for a spacetime Wick
-power, and $\mathbb E_h$ for integration against $\mu_h$. For $v\in L^2$
-supported on a compact set $K$, Wick isometry and Young's inequality bound
-$\|W_\ell(v)\|_{L^2(\mu)}^2$ by $\ell!\|v\|_2^2\int_{K-K}G(z)^\ell\,dz$.
-Consequently these integrals and $U(v)$ extend from bounded kernels to this
-class. We use the unit-square lattice in the coordinates of the clustering theorem.
-For $F=\prod_{i=1}^{a}W_{\ell_i}(v_i)$ with
-$1\le\ell_i\le 2p$ and each $v_i$ supported in a unit square, the
-integrated form of \cite[Theorem~1.1.7, (1.1.5)--(1.1.10)]{GJS} gives
-\begin{equation}\label{eq:integrated-cluster}
- \big|\Cov_{\mu_h}(F,U(w))\big|
- \le C_a e^{-\gamma r}\|w\|_2\prod_{i=1}^a\|v_i\|_2 .
+For $\ell\ge1$ put
+\[
+ W_\ell(v)=\int v(z){:}\Phi(z)^\ell{:}\,dz.
+\]
+If $v$ is supported in a compact set $K$, Wick's isometry and Young's
+inequality give
+\[
+ \|W_\ell(v)\|_{L^2(\mu)}^2
+ \le \ell!\,\|v\|_2^2\int_{K-K}G(z)^\ell\,dz .
+\]
+This defines the integral for all such $v\in L^2$. The corresponding
+sharp-time estimate uses $G(0,x)^\ell$ and a spatial $L^2$ kernel.
+Both estimates extend to higher finite $L^q(\mu)$ norms by Gaussian
+hypercontractivity. When applying \eqref{eq:one-mark} or
+\eqref{eq:two-mark} to a product of Wick integrals, we split each
+kernel at the unit cells. The resulting joint kernels are tensor
+products and their $L^2$ norms are the products of the individual
+norms. Constant factors can be integrated first. In particular, if
+a bounded set $K$ meets a fixed finite number of cells, then
+\begin{equation}\label{eq:bounded-action-cell-moments}
+ \sup_{h}\ \sup_{\substack{|v|\le1\\\supp v\subset K}}
+ \|U(v)\|_{L^q(\mu_h)}<\infty\qquad (1\le q<\infty).
 \end{equation}
-Here $w$ is supported in one unit square separated from all the squares of
-$F$ by a horizontal or vertical strip of width $r>0$. The norms of the
-kernels are Lebesgue $L^2$ norms on spacetime. The estimate is used for
-all compactly supported $0\le h\le1$. For fixed $a$ the weights in the
-localization norm are bounded in terms of $a,p$ and the clustering constants,
-since the total degree is at most $2pa$. In the integrated form (1.1.6)
-the time variables of the factors are integrated independently. This is
-the convention on p.~595 of \cite{GJS} and in its application of the
-clustering theorem to products of spacetime-smeared fields in (1.1.12).
-Thus the kernel of $F$ has norm $\prod_i\|v_i\|_2$. Expansion of $P$
-gives the interaction partner.
+Indeed, for an even integer $2n\ge q$, expand $U(v)^{2n}$ and apply
+\eqref{eq:one-mark} to each product. The number of terms is bounded
+in terms of $n$, $P$ and the number of cells, and every split kernel
+has $L^2$ norm at most one. This argument also applies at any coupling
+strictly below $\varepsilon_{P,\kappa}$.
 
-Fix an interval $I$ of length two. For real $f$ supported in $I$ with
-$|f|\le1$, put $Y(t)=J_tV(f)$. Fix a nonnegative smooth probability density $\varrho$
-supported in $[-1,1]$. Put $\varrho_\eta(t)=\eta^{-1}\varrho(t/\eta)$
-and $Y_\eta=U(\varrho_\eta\otimes f)$. Let $S$ be a rectangle
-of three consecutive unit squares in the row centered at time zero,
-covering $[-1/4,1/4]\times I$ up to null sets.
+\subsection{The free time increment}
+
+Fix an interval $I$ of length two and real $f$ supported in $I$ with
+$|f|\le1$. Set $Y(t)=J_tV(f)$. Let $\varrho$ be a nonnegative smooth
+probability density supported in $[-1,1]$, put
+$\varrho_\eta(t)=\eta^{-1}\varrho(t/\eta)$, and write
+$Y_\eta=U(\varrho_\eta\otimes f)$.
 
 \begin{lemma}\label{lem:free-time}
 Write $d=2p$ and let $P_d$ be the leading coefficient of $P$. For
@@ -1004,9 +1723,9 @@ For each fixed $f$,
  =\lambda^2 P_d^2\,d\,d!\,(2\pi)^{1-d}\|f\|_2^2 .
 \end{equation}
 The identity $Y_\eta=\int\varrho_\eta(t)Y(t)\,dt$ holds in $L^2(\mu)$.
-For $\delta_\eta Y=Y_\eta-Y_{\eta/2}$ and $0<\eta\le1/4$,
+For $0<\eta\le1/4$,
 \begin{equation}\label{eq:free-time-difference}
- \|Y_\eta-Y(0)\|_{L^2(\mu)}+\|\delta_\eta Y\|_{L^2(\mu)}
+ \|Y_\eta-Y(0)\|_{L^2(\mu)}
  \le C\|f\|_2\sqrt\eta\,(1+|\log\eta|)^{p-1/2} .
 \end{equation}
 \end{lemma}
@@ -1027,7 +1746,7 @@ in $L^1$ on the difference interval of the support of $f$.
 
 Differentiating \eqref{eq:kernel} and substituting $w=r^2/(4u)$ gives
 \[
- -2\pi r C'(r)=\int_0^\infty e^{-w-m^2r^2/(4w)}\,dw
+ -2\pi r C'(r)=\int_0^\infty e^{-w-r^2/(4w)}\,dw
  \longrightarrow 1 \qquad(r\downarrow0).
 \]
 It follows that $C(r)/\log(1/r)\to(2\pi)^{-1}$. Put
@@ -1065,314 +1784,154 @@ subspace of each homogeneous chaos. Minkowski's inequality and
 $|u|^{1/2}(1+|\log |u||)^{p-1/2}$ is integrable on $[-1,1]$.
 \end{proof}
 
-\begin{theorem}\label{thm:euclidean}
-Under \eqref{eq:integrated-cluster}, for every $0<s<\infty$ there is a
-finite $C_s$ such that, uniformly in $h$, $f$ and $0<\eta\le1/4$,
-\begin{equation}\label{eq:sharp-modulus}
- \begin{aligned}
- \|Y(0)\|_{L^s(\mu_h)}&\le C_s,\\
- \|Y(0)-Y_\eta\|_{L^s(\mu_h)}
- &\le C_s\sqrt\eta\,(1+|\log\eta|)^{3p-1/2}.
- \end{aligned}
-\end{equation}
-For a fixed integer $a\ge1$ let $f_1,\ldots,f_a$ be real, supported in $I$,
-with $|f_i|\le1$. If $|w|\le1$ is supported in a unit square separated
-from $S$ by a horizontal or vertical strip of width $r>0$, then for each
-$0<c<1/(a+1)$,
-\begin{equation}\label{eq:euclidean-covariance}
- \left|\Cov_{\mu_h}\left(\prod_{i=1}^{a}J_0V(f_i),U(w)\right)\right|
- \le C_{a,c} e^{-c\gamma r} .
-\end{equation}
-In particular $Y(0)^2$ satisfies this bound for every $0<c<1/3$.
-The constants are uniform in the locations of $I$ and the square of $w$.
-\end{theorem}
+\subsection{Local polynomial norms}
 
-\begin{proof}
-For an integer $R\ge1$ let $B_R$ contain all squares within $R$ lattice
-steps of $S$ in the maximum norm of their indices, and set $b_R=h\mathbf1_{B_R}$.
-There are at most $C(1+R)^2$ such squares. By Lemma~\ref{lem:stability}
-the density $L_R=d\mu_{b_R}/d\mu$ has $\log\|L_R\|_2\le C\int b_R
-\le C'(1+R)^2$. It has unit $L^1$ norm. For $v_R=2+C''(1+R)^2$ with $C''$ large
-enough, interpolation gives $\|L_R\|_{v_R/(v_R-1)}\le\|L_R\|_2^{2/v_R}\le e^2$.
-The increment $\delta_\eta Y$ belongs to the sum of chaoses of orders at
-most $2p$. Since $\|f\|_2\le\sqrt2$, Gaussian hypercontractivity and
-\eqref{eq:free-time-difference} give for each positive integer $k$
-\begin{equation}\label{eq:box-time-difference}
- \mathbb E_{b_R}|\delta_\eta Y|^{2k}
- \le e^2(2kv_R-1)^{2kp}\|\delta_\eta Y\|_{L^2(\mu)}^{2k} .
-\end{equation}
-
-For an integrated product $F$ whose kernels have squares in $S$, the
-change in its mean on restoring the exterior satisfies
-\begin{equation}\label{eq:exterior-time}
- |\mathbb E_h F-\mathbb E_{b_R} F|
- \le C_a(1+R)e^{-\gamma R}\prod_i\|v_i\|_2.
-\end{equation}
-To see this, differentiate along $h_u=b_R+u(h-b_R)$ for
-$0\le u\le1$. The derivative is the negative sum of
-$\Cov_{\mu_{h_u}}(F,U(h\mathbf1_\Delta))$ over the
-exterior squares $\Delta$ meeting the cutoff. Differentiation under the
-integral follows from $e^{-U(h_\theta)}\le e^{-U(b_R)}+e^{-U(h)}$,
-finite-volume stability, and the finite Gaussian moments of $F$ and $U(h-b_R)$.
-At lattice distance $j>R$ from the rectangle $S$ there are at most $C(j+1)$
-squares. Each has an axial strip of width $j-1$ facing $S$ and
-$\|h\mathbf1_\Delta\|_2\le1$. Summing \eqref{eq:integrated-cluster} and
-integrating in $u$ proves \eqref{eq:exterior-time}.
-
-Since $\delta_\eta Y=U((\varrho_\eta-\varrho_{\eta/2})\otimes f)$,
-its $2k$th power expands into products of at most $2k$ spacetime integrals,
-each with its own integration variable. Splitting $f$ at the three unit
-columns makes their squares lie in $S$. The sum of product kernel norms,
-including coefficients, is at most $C_k\eta^{-k}$ by
-$\|\varrho_\eta-\varrho_{\eta/2}\|_2\le C\eta^{-1/2}$.
-Take $R=\max\{1,\lceil(2k+2)|\log\eta|/\gamma\rceil\}$.
-Equation~\eqref{eq:exterior-time} bounds the change in the $2k$th moment
-by $C_k(1+R)\eta^{k+2}$. Combining this with
-\eqref{eq:box-time-difference} yields
-\[
- \|\delta_\eta Y\|_{L^{2k}(\mu_h)}
- \le C_k\sqrt\eta\,(1+|\log\eta|)^{3p-1/2},
-\]
-since $v_R^p\le C_k(1+|\log\eta|)^{2p}$. For each fixed $h$, $Y_\delta\to Y(0)$ in
-$L^{2k}(\mu_h)$ as $\delta\downarrow0$, by $d\mu_h/d\mu\in L^2(\mu)$,
-\eqref{eq:free-time-difference} and hypercontractivity. Summing the increments
-at $2^{-j}\eta$ proves the second bound of \eqref{eq:sharp-modulus},
-since $\sum_{j\ge0}2^{-j/2}(1+j)^{3p-1/2}<\infty$. The mean of
-$Y_{1/4}^{2k}$ is uniformly bounded by \eqref{eq:exterior-time} at $R=1$
-and H\"older on the fixed box with its uniform density bound. This gives
-the first bound, and choosing $2k\ge s$ gives both bounds at order $s$.
-
-The same fixed-box comparison for $U(w)^2$, centered at its own square,
-gives $\sup_{h,w}\|U(w)\|_{L^2(\mu_h)}<\infty$. Its free moments on that
-box are uniformly bounded by the Wick isometry and hypercontractivity,
-since $|w|\le1$ and fixed powers of $G$ are integrable on a unit square.
-Write $Y_i=J_0V(f_i)$ and $Y_{i,\eta}=U(\varrho_\eta\otimes f_i)$.
-Telescoping the product difference and applying H\"older with each of its
-$a$ factors in $L^{2a}(\mu_h)$ gives, by \eqref{eq:sharp-modulus},
-\[
- \left\|\prod_iY_i-\prod_iY_{i,\eta}\right\|_{L^2(\mu_h)}
- \le C_a\sqrt\eta\,(1+|\log\eta|)^{3p-1/2}.
-\]
-Together with the $L^2$ bound on $U(w)$ this bounds the change in covariance.
-The sum of the product kernel norms for $\prod_iY_{i,\eta}$ is at most
-$C_a\eta^{-a/2}$ after splitting the $f_i$ at the unit columns. Consequently
-\eqref{eq:integrated-cluster} bounds its covariance by
-$C_a\eta^{-a/2}e^{-\gamma r}$. With $\eta=\tfrac14e^{-2\gamma r/(a+1)}$
-the sum of the two bounds is at most $C_a(1+\gamma r)^{3p-1/2}e^{-\gamma r/(a+1)}$,
-which gives \eqref{eq:euclidean-covariance}.
-\end{proof}
-
-\subsection{Local polynomial observables}
-
-The following argument uses temporal clustering for general compact spacetime
-cutoffs. Let each of two products of spatially smeared Wick powers be taken at a
-single time. Each factor has Wick degree at most $2p$ and a kernel $v_i$
-supported in one unit spatial column. If the localization squares of the two products
-are separated by a horizontal strip of width $s>0$, then
-\begin{equation}
- \bigl|\Cov_{\mu_h}(F_1,F_2)\bigr|
- \le C_N e^{-\gamma s}\prod_i\|v_i\|_2 ,
- \label{eq:disk-temporal}
-\end{equation}
-where $N$ is the total degree and the constants are uniform in the cutoff
-and locations. This follows for product kernels at fixed times from
-\cite[Theorem~1.1.7 and (1.1.7)--(1.1.9)]{GJS}. At fixed $N$ the square
-weights in those norms are bounded in terms of $N$. The number of factors
-is unrestricted.
-
-Write $\mathsf L=-\Delta+m^2$ and let $\mathcal E=H^1(\R^2)$
-carry the energy inner product
+Write $\mathsf L=-\Delta+1$. The Cameron--Martin space
+$\mathcal E=H^1(\R^2)$ carries the inner product
 \[
  \langle u,v\rangle_{\mathcal E}
- =\int_{\R^2}(\nabla u\cdot\nabla v+m^2uv)\,dz
+ =\int_{\R^2}(\nabla u\cdot\nabla v+uv)\,dz .
 \]
-on real functions. This is the Cameron--Martin space of $\mu$.
 
 \begin{lemma}\label{lem:disk-law}
-Let $0<\lambda<\lambda_1$, assume \eqref{eq:disk-temporal} at coupling
-$\lambda_1$, and put $\rho=\lambda_1/\lambda$. Fix a disk $D$ and
-write $h^-=h\mathbf1_{D^c}$. Under $\mu_{h^-}$ the field on $D$ is
-the sum of an independent free Dirichlet field $\Phi_D$ and a smooth
-massive harmonic field $\Psi$. On every compact $K\subset D$ all finite
-absolute moments of $\Psi(z)$ are bounded uniformly in $z\in K$ and $h$.
-At coupling $\lambda$ one also has
+Let $D$ be a disk and write $h^-=h\mathbf1_{D^c}$. Under
+$\mu_{h^-}$ the field on $D$ is the sum of an independent free
+Dirichlet field $\Phi_D$ and a smooth field $\Psi$ satisfying
+$\mathsf L\Psi=0$ on $D$. For every compact $K\subset D$ and each
+$1\le q<\infty$ the moments $\mathbb E_{h^-}|\Psi(z)|^q$ are bounded
+uniformly in $z\in K$ and $h$.
+
+For $0<\lambda<\lambda_1<\varepsilon_{P,\kappa}$ and
+$\rho=\lambda_1/\lambda$, at coupling $\lambda$ one has
 \begin{equation}\label{eq:disk-refill}
  \sup_h\left(
-  \left|\log\frac{Z(h)}{Z(h^-)}\right|+
-  \left\|\frac{d\mu_h}{d\mu_{h^-}}\right\|_{L^\rho(\mu_{h^-})}
+  \left|\log\frac{Z(h)}{Z(h^-)}\right|
+   +\left\|\frac{d\mu_h}{d\mu_{h^-}}\right\|_{L^\rho(\mu_{h^-})}
        \right)<\infty .
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Every measure at coupling $\lambda$ and cutoff $h$ is the measure at
-$\lambda_1$ and cutoff $(\lambda/\lambda_1)h$. Thus the clustering
-bound at $\lambda_1$ applies at both couplings.
-At either coupling we first bound the mean of one spacetime Wick power $W_k(w)$,
-$0\le k\le 2p$, for $|w|\le1$ supported in a unit lattice square.
-Restrict $h$ to the concentric three-by-three box, then restore its
-remaining squares in successive rings. On the fixed box the uniform
-$L^2(\mu)$ bound for its density from Lemma~\ref{lem:stability}, together
-with Wick isometry, bounds the mean. Along an affine
-change in a single square $S$ the derivative of the mean is
-$-\Cov(W_k(w),U(h\mathbf1_S))$. Differentiation follows by
-H\"older from finite Gaussian moments of the two Wick polynomials and the
-integrability of the endpoint weights to every finite power. Each square
-in ring $j\ge1$ has a horizontal or vertical separating strip of width $j$.
-Take the normal to that strip as time axis and slice each of the two integrals
-at its own time. Quarter-turns of both the fields and the cutoff preserve
-expectations, by radiality of $G$ and Wick approximation with a radial
-mollifier. For a degree-$k$ slice with kernel $v$, Wick isometry and Young's
-inequality give the squared free norm bound
-$k!\|v\|_2^2\int_{-1}^1G(0,x)^k\,dx$. Hypercontractivity then bounds its
-$L^4(\mu)$ norm by $C_k\|v\|_2$. For fixed $v$ the slice is continuous
-in time in $L^4$ by Wick isometry, dominated convergence with
-$G(t,x)\le G(0,x)$, and hypercontractivity. Approximation by simple
-tensor kernels thus gives strongly measurable slices for general $w$.
-They are integrable in free
-$L^4$, since $\int\|w(t,\cdot)\|_2\,dt\le\|w\|_2$. Their integrals agree
-with $W_k(w)$ by Gaussian Wick isometry, first for simple kernels and then
-by $L^2$ approximation. The cutoff density lies in $L^2(\mu)$, so Fubini
-also applies to the tilted covariance. By \eqref{eq:disk-temporal} each
-square costs at most $C e^{-\gamma j}$. The ring contains $8(j+1)$ squares,
-which proves
-\begin{equation}
- \sup_{h,w}\left|\int W_k(w)\,d\mu_h\right|<\infty .
- \label{eq:disk-cell-mean}
-\end{equation}
-The degree-zero case is deterministic.
+Realize $\Phi(v)$ as the isonormal Gaussian variable indexed by
+$\mathsf L^{-1}v\in\mathcal E$. Orthogonal projection onto
+$H^1_0(D)$, extended by zero to the plane, and onto its orthogonal
+complement gives $\Phi_D$ and $\Psi$ under the free measure. The
+first field has the Dirichlet Green operator $G_D$ on $D$ as
+covariance. Indeed the projected index of $\Phi(v)$ solves the
+Dirichlet equation weakly, since its energy pairing with
+$u\in H_0^1(D)$ is $\int_D uv$. The index is zero if $v$ is
+supported outside $D$. The second field
+annihilates $\mathsf L C_c^\infty(D)$, since the isonormal index of
+$\Phi(\mathsf L v)$ is $v$. The action $U(h^-)$ is measurable with
+respect to the exterior field. In the Wick construction one may
+first omit an exterior collar of width $\delta$ about the circle
+and mollify with radius smaller than $\delta$, then send $\delta$
+to zero by the Wick isometry. Thus $\Phi_D$ retains its free law
+and is independent of $\Psi$ under $\mu_{h^-}$.
 
-For a cutoff $b$ in $n$ unit squares, Lemma~\ref{lem:stability} gives
-$\log\|d\mu_b/d\mu\|_2\le Cn$. Interpolation with its unit $L^1$ norm gives
-\begin{equation}
- \int|F|\,d\mu_b\le e^2\|F\|_{L^{q_n}(\mu)},
- \qquad q_n=2+C(1+n),
- \label{eq:disk-volume}
-\end{equation}
-after increasing $C$, since $\|d\mu_b/d\mu\|_{q_n/(q_n-1)}\le
-\|d\mu_b/d\mu\|_2^{2/q_n}$.
-
-For the given disk $D$, decompose the free Gaussian field as $\Phi=\Phi_D+\Psi$,
-where $\Phi_D$ is the Dirichlet Gaussian field and $(-\Delta+m^2)\Psi=0$ on $D$.
-Indeed, $\Phi(v)$ is the isonormal Gaussian variable indexed by
-$\mathsf L^{-1}v$ in $\mathcal E$. The projections onto $H^1_0(D)$
-(extended by zero) and its orthogonal complement give the two independent
-fields on the plane. The first is zero outside $D$, has the Dirichlet
-Green kernel $G_D$ as covariance inside $D$, and is
-independent of all exterior fields, which have zero first projection. The
-second annihilates $\mathsf L C_c^\infty(D)$. For a compact
-$K\subset D$, choose $\beta\in C_c^\infty(D)$ equal to one on a
-neighborhood of $K$. For $z$ in a smaller such neighborhood the kernels
-$k_z=\delta_z-\mathsf L(\beta G(\cdot-z))$ are smooth, supported on
-$\supp\nabla\beta$, and uniformly bounded there with all
-$z$-derivatives. Integration against a test function $v$ supported in
-that neighborhood gives $v-\mathsf L(\beta(G*v))$. Pairing with $\Psi$ therefore
-identifies $\Psi(z)$ with $\Psi(k_z)$ on $K$, giving a smooth version.
-Projection and the Fourier multiplier of $\mathsf L^{-1}$ bound the free variance
-of each $\Psi(\partial_z^\alpha k_z)$ by $m^{-2}\|\partial_z^\alpha k_z\|_2^2$. The action $U(h^-)$ is
-measurable with respect to the exterior field. To see this, first
-remove a collar of width $\delta$ about the circle and use mollifiers of
-radius less than $\delta$, then let $\delta$ decrease to zero in the Wick
-isometry. Thus under $\mu_{h^-}$ the Dirichlet component retains its free
-law and is independent of the complementary field.
-
-We claim that the moments of $\Psi(z)$ under $\mu_{h^-}$ are uniformly
-bounded on each fixed compact subset of $D$. Fix an even integer $a\ge2$. Begin
-with $h^-$ restricted to a fixed lattice box containing $D$ with a margin
-of at least three unit squares. Restore one square at a time in rings of
-$O(1+j)$ squares, keeping each interpolating cutoff in a box of side
-$O(1+j)$. For one square in ring $j$ choose the coordinate line through
-$z$ parallel to a separating strip of width at least $j$. On this line
-average the field against a nonnegative smooth kernel of mass one and
-radius $\eta<\eta_0\le1/4$, staying in a fixed compact subset of $D$. Denote the
-averages by $A_\eta=\Phi_D(v_\eta)+\Psi(v_\eta)$ and put
-$\sigma_\eta^2=\mathbb E_\mu[\Phi_D(v_\eta)^2]$. The decomposition follows
-by applying the two Gaussian projections to transverse mollifications,
-which converge in $L^2$ by the logarithmic covariance bound. Also
-$\sigma_\eta^2\le C(1+|\log\eta|)$ since $0\le G_D\le G$. Indeed $G_D$ is positive by the maximum principle,
-and $G-G_D$ with an interior pole is a smooth massive harmonic function
-with nonnegative boundary values on the disk.
-Define $T_\eta$ as the coefficient of $t^a/a!$ in
-$\exp(t A_\eta-t^2\sigma_\eta^2/2)$. Conditional on the complementary
-field, its mean is $\Psi(v_\eta)^a$ at every cleared cutoff. The free Gaussian
-bounds on $\Psi$ and its first derivatives and the difference-of-powers identity
-give $\|\Psi(v_\eta)^a-\Psi(z)^a\|_{L^q(\mu)}\le C_a\eta q^{a/2}$ for $q\ge2$.
-Thus by \eqref{eq:disk-volume} replacing the mean of $\Psi(z)^a$ by that of
-$T_\eta$ costs at most $C_a\eta(1+j)^a$ at either endpoint of this
-single-square comparison.
-
-Each ordinary power $A_\eta^l$ in $T_\eta$ is a product of $l\le a$
-linear fields at one time in the chosen coordinates. Split $v_\eta$ at the
-unit columns. The sum of its piecewise $L^2$ norms is at most
-$C\eta^{-1/2}$, since a fixed finite number of columns meet its support.
-The Hermite coefficients cost at most $C_a(1+|\log\eta|)^{a/2}$.
-Slicing the distant square interaction, \eqref{eq:disk-temporal} bounds
-the change of the mean of $T_\eta$ by
+Choose $\beta\in C_c^\infty(D)$ identically one on a neighborhood
+of $K$ and put
 \[
- C_a e^{-\gamma j}\eta^{-a/2}(1+|\log\eta|)^{a/2} .
+ k_z=\delta_z-\mathsf L\bigl(\beta G(\,\cdot-z)\bigr).
 \]
-Although the observation line may change from square to square, its
-conditional mean always approximates $\Psi(z)^a$. Taking
-$\eta=(\eta_0/2)e^{-\gamma j/(a+2)}$ makes the two error estimates summable
-over all squares. The initial fixed-box estimate follows from
-\eqref{eq:disk-volume} and the Gaussian moments of $\Psi(z)$. This proves
-\begin{equation}
- \sup_{h,\,z\in K}\int |\Psi(z)|^a\,d\mu_{h^-}<\infty \qquad(K\Subset D).
- \label{eq:disk-harmonic-moments}
-\end{equation}
+For $z$ in a smaller neighborhood of $K$, the identity
+$\mathsf L G=\delta_0$ shows that $k_z$ is the negative of
+$[\mathsf L,\beta]G(\,\cdot-z)$. Consequently $k_z$ is a smooth
+test supported in $\supp\nabla\beta$, and all its $z$-derivatives
+are uniformly bounded there for $z\in K$. For any test $v$
+supported in that smaller neighborhood,
+\[
+ \int v(z)k_z\,dz=v-\mathsf L\bigl(\beta(G*v)\bigr).
+\]
+Pairing with $\Psi$ shows that $\Psi(z)=\Psi(k_z)$ gives a smooth
+version on $K$. Its moments follow from
+\[
+ \Psi(k_z)=\Phi(k_z)-\Phi_D(k_z).
+\]
+Indeed the Dirichlet term is Gaussian under $\mu_{h^-}$, with
+variance bounded by the free variance of $\Phi(k_z)$, which is at
+most $\|k_z\|_2^2$. For the full-field term apply
+\eqref{eq:one-mark} to $\Phi(k_z)^{2n}$, for an even order
+$2n\ge q$. Split each test into the finitely many cells meeting
+$\supp\nabla\beta$. The number of products and the kernel norms
+are bounded uniformly in $z\in K$. This bounds the two terms
+uniformly and hence proves the asserted moments.
 
-To restore the interaction in $D$, put $h_D=h\mathbf1_D$. For $0\le t\le\rho$ the
-measure with action $U(h^-+t h_D)$ is the cutoff measure at coupling
-$\rho\lambda$ and cutoff $(h^-+t h_D)/\rho$. Its logarithmic partition-function
-derivative is the mean of $-U(h_D)$. By \eqref{eq:disk-cell-mean} and a
-finite square covering of $D$, this derivative is uniformly bounded in
-$h$ and $t$. Integrating from zero to one bounds
-$|\log(Z(h)/Z(h^-))|$. Integrating also to $\rho$ gives
+For the refill estimate let $h_D=h\mathbf1_D$ and
+$h_\theta=h^-+\theta h_D$ for $0\le\theta\le\rho$. The measure at
+coupling $\lambda$ and profile $h_\theta$ equals the measure at
+coupling $\lambda_1$ and profile $h_\theta/\rho$. In particular
+\eqref{eq:bounded-action-cell-moments}, applied on a finite cell
+covering of $D$ at coupling $\lambda_1$, bounds
+$\mathbb E_{h_\theta}|U(h_D)|$ for the action $U$ at coupling
+$\lambda$, uniformly in $h,\theta$. Differentiation gives
+\[
+ \frac{d}{d\theta}\log Z(h_\theta)=-\mathbb E_{h_\theta}U(h_D).
+\]
+The difference quotients of the weight have the integrable majorant
+\[
+ |U(h_D)|\bigl(e^{-U(h^-)}+e^{-U(h^-+\rho h_D)}\bigr)
+\]
+by finite-volume exponential integrability and the finite Gaussian
+moments of $U(h_D)$. Integrating the
+derivative between zero and one and between zero and $\rho$
+bounds both logarithmic ratios. Finally
 \[
  \left\|\frac{d\mu_h}{d\mu_{h^-}}\right\|_{L^\rho(\mu_{h^-})}
- =\frac{Z(h^-)}{Z(h)}\left(\frac{Z(h^-+\rho h_D)}{Z(h^-)}\right)^{1/\rho}
- \le C_\rho .
+  =\frac{Z(h^-)}{Z(h)}
+    \left(\frac{Z(h^-+\rho h_D)}{Z(h^-)}\right)^{1/\rho}.
 \]
-The partition functions in this display are evaluated at coupling $\lambda$.
+All partition functions in the last formula are at coupling
+$\lambda$, so the two ratio bounds give \eqref{eq:disk-refill}.
 \end{proof}
 
 For a bounded open set $O\subset\R^2$ and an integer $d\ge0$, let
-$\localchaos{d}(O)$ be the closure in $L^2(\mu)$ of the polynomials of
-total degree at most $d$ in finitely many $\Phi(v_i)$, $v_i\in C_c^\infty(O)$.
+$\localchaos{d}(O)$ be the closure in $L^2(\mu)$ of the polynomials
+of total degree at most $d$ in finitely many variables $\Phi(v_i)$
+with $v_i\in C_c^\infty(O)$.
 
 \begin{theorem}\label{thm:euclidean-disk}
-Fix $\lambda=0$, or assume \eqref{eq:disk-temporal} at some
-$\lambda_1>\lambda>0$. For every bounded open $O\subset\R^2$, integer
+For every bounded open $O\subset\R^2$, integer
 $d\ge0$, and $1\le s<\infty$ there are constants $0<c\le C<\infty$
 such that
 \begin{equation}\label{eq:disk-local-chaos}
  c\|F\|_{L^2(\mu)}\le\|F\|_{L^s(\mu_h)}\le C\|F\|_{L^2(\mu)}
 \end{equation}
 for every $y\in\R^2$, $F\in\localchaos{d}(O+y)$ and compact spacetime
-cutoff $0\le h\le1$. In particular the comparison holds throughout
-$0\le\lambda<\lambda_*$ at the reference mass.
+cutoff $0\le h\le1$.
 \end{theorem}
 
 \begin{proof}
-For the upper bound at $\lambda=0$ use Gaussian hypercontractivity.
-Let $0<\lambda<\lambda_1$ and put $\rho=\lambda_1/\lambda$. By a
-translation in $\mathbb Z^2$ we may take the observation region inside
-$O+[0,1]^2$, since the translated cutoff is in the same class. Choose a
-disk $D$ containing the closure of this set in its interior and use the
-decomposition of \cref{lem:disk-law}, with $h^-=h\mathbf1_{D^c}$.
-Choose $\chi\in C_c^\infty(D)$ equal to one on a neighborhood of
-$\overline{O+[0,1]^2}$. On a product probability space take $(\Phi_D,\Psi)$ with law induced by
-$\mu_{h^-}$ and an independent copy
-$\Psi^{\mathrm f}$ of the complementary field under its free law. Then
-$\widehat\Phi=\Phi_D+\Psi^{\mathrm f}$ has law $\mu$. The smooth random function
-$u=\chi(\Psi-\Psi^{\mathrm f})$ belongs to $\mathcal E$.
+For a cylindrical polynomial $F$ normalized by
+$\|F\|_{L^2(\mu)}=1$, set $\mathcal B=\{|F|\ge1/2\}$.
+Cauchy--Schwarz and Gaussian hypercontractivity give
+\[
+ 1\le \frac14+\|F\|_{L^4(\mu)}^2\mu(\mathcal B)^{1/2},
+ \qquad
+ \mu(\mathcal B)\ge\delta_d:=\frac9{16}3^{-2d}.
+\]
+This gives the lower inequality at $\lambda=0$, and the upper
+inequality at $\lambda=0$ follows from hypercontractivity.
+Both then extend by density to $\localchaos{d}(O+y)$.
+
+Suppose $\lambda>0$, choose $\lambda_1\in(\lambda,\varepsilon_{P,\kappa})$,
+and put $\rho=\lambda_1/\lambda$. An integer translation puts the
+observation region inside $O+[0,1]^2$ and preserves the cutoff class.
+Choose a disk $D$ whose interior contains the closure of this
+enlarged region, and take $\chi\in C_c^\infty(D)$ equal to one near
+that closure. Let $(\Phi_D,\Psi)$ have the law under $\mu_{h^-}$
+given by \cref{lem:disk-law} and take an independent copy
+$\Psi^{\mathrm f}$ of the complementary field under its free law.
+Then $\widehat\Phi=\Phi_D+\Psi^{\mathrm f}$ has law $\mu$. The
+smooth random function $u=\chi(\Psi-\Psi^{\mathrm f})$ belongs to
+$\mathcal E$.
 For every smooth solution $\mathsf Lw=0$ on $D$, testing this equation against
 $\chi^2 w$ gives
 \[
  \|\chi w\|_{\mathcal E}^2=\int_D|\nabla\chi|^2|w|^2\,dz .
 \]
-Take $K=\supp\nabla\chi$ in \eqref{eq:disk-harmonic-moments}.
-Minkowski's inequality in $L^{q/2}$ and the free moments of
+By \cref{lem:disk-law} on $K=\supp\nabla\chi$, Minkowski's
+inequality in $L^{q/2}$ and the free moments of
 $\Psi^{\mathrm f}$ give $\sup_h\|\,\|u\|_{\mathcal E}\,\|_{L^q}<\infty$
 for every $q\ge2$.
 
@@ -1386,10 +1945,13 @@ then differentiation of the normalized Hermite basis yields
  \mathbb E\|\nabla^jF(\widehat\Phi)\|^2
   =\sum_{\ell=j}^d \frac{\ell!}{(\ell-j)!}\|F_\ell\|_{L^2(\mu)}^2 .
 \]
-Indeed one differentiation lowers the Hermite index $n$ in a single
-coordinate with coefficient $\sqrt n$, and summing the squared tensor
-coordinates gives the displayed falling factorial. Each tensor coordinate
-has degree at most $d-j$. Hypercontractivity on each coordinate and
+For a normalized Hermite basis element of multi-index $\alpha$,
+a derivative of multi-index $\beta\le\alpha$ has coefficient
+$\sqrt{\alpha!/(\alpha-\beta)!}$. In the tensor of order $j$ the
+derivative of index $\beta$ occurs $j!/\beta!$ times. Summing
+the squares of these coefficients over $|\beta|=j$ gives
+$|\alpha|!/(|\alpha|-j)!$ by the multinomial identity. Each
+tensor coordinate has degree at most $d-j$. Hypercontractivity on each coordinate and
 Minkowski in $L^{q/2}$ applied to the sum of their squares give
 \[
  \big\|\,\|\nabla^jF(\widehat\Phi)\|\,\big\|_{L^q}
@@ -1407,14 +1969,9 @@ the upper inequality of \eqref{eq:disk-local-chaos} for cylindrical polynomials.
 valid since the bound makes the approximants Cauchy in $L^s(\mu_h)$ and
 $\mu_h\ll\mu$ identifies the limit.
 
-For the lower bound take a cylindrical $F$ with $\|F\|_{L^2(\mu)}=1$ and set
-$\mathcal B=\{|F|\ge1/2\}$. Since $1\le1/4+\|F\|_{L^4(\mu)}^2\mu(\mathcal B)^{1/2}$,
-the Paley--Zygmund bound and hypercontractivity give
-$\mu(\mathcal B)\ge\delta_d=(9/16)3^{-2d}$. This already proves the assertion
-at $\lambda=0$.
-
-For $\lambda>0$, keep the disk $D$ and the function $\chi$ used in the
-upper bound, and write $h_D=h\mathbf1_D$.
+For the lower bound take a cylindrical polynomial normalized as
+above and keep the disk $D$, the cutoff $\chi$ and the event
+$\mathcal B$. Put $h_D=h\mathbf1_D$.
 Write $\mathbf P_u$ for the law of $\Phi_D+u$ with deterministic
 $u$ in the Dirichlet Cameron--Martin space $H_0^1(D)$, endowed with
 the energy norm $\|\cdot\|_{\mathcal E}$. On an orthonormal basis of the
@@ -1429,17 +1986,14 @@ Cauchy--Schwarz in the two directions gives
 \]
 On these test fields the free and cleared laws are mixtures of such shifts
 with $u=\chi\Psi^{\mathrm f}$ and $u=\chi\Psi$, respectively. By the
-energy identity and \eqref{eq:disk-harmonic-moments}, choose $R$ so the
+energy identity and \cref{lem:disk-law}, choose $R$ so the
 probability of $\|u\|_{\mathcal E}>R$ is at most $\delta_d/2$ in either
 mixture, uniformly in $h$. The upper shift bound gives
 $\delta_d\le\delta_d/2+e^{R^2/2}\mathbf P_0(\mathcal B)^{1/2}$. The lower shift
 bound on the energy ball then gives $\mu_{h^-}(\mathcal B)\ge b_0>0$ uniformly.
 
-Choose a bounded open $O'$ containing $\overline D$. The action $U(h_D)$
-belongs to $\localchaos{2p}(O')$ by spacetime mollification and
-approximation of the regularized integral by finite sums. Its free
-$L^2$ norm is bounded uniformly in $h$ by Wick isometry on $D$. Applying the upper bound already proved on $O'$ to the cutoff $h^-$, we obtain
-$\sup_h\int|U(h_D)|\,d\mu_{h^-}<\infty$. Hence there is a fixed $M$
+By \eqref{eq:bounded-action-cell-moments} on $D$,
+$\sup_h\int |U(h_D)|\,d\mu_{h^-}<\infty$. Hence there is a fixed $M$
 such that $\mu_{h^-}(\mathcal B\cap\{U(h_D)\le M\})\ge b_0/2$ by Markov's
 inequality. By \eqref{eq:disk-refill}, $Z(h^-)/Z(h)\ge c_0>0$. On this last event the density
 $d\mu_h/d\mu_{h^-}$ is at least $c_0e^{-M}$. It follows that
@@ -1448,17 +2002,15 @@ entire local polynomial space.
 \end{proof}
 
 \begin{corollary}\label{cor:disk-time}
-Under the hypotheses of Theorem~\ref{thm:euclidean-disk}, put
-$Y(t)=J_t V(f)$ for real $|f|\le1$ supported in an interval of length two.
-For every $1\le s<\infty$ one has $\|Y(t)\|_{L^s(\mu_h)}\le C_s$ and
+For every $1\le s<\infty$ one has
+$\|Y(t)\|_{L^s(\mu_h)}\le C_s\|f\|_2$ and
 \[
  \|Y(t+v)-Y(t)\|_{L^s(\mu_h)}
  \le C_s\|f\|_2\sqrt{|v|}\,(1+|\log |v||)^{p-1/2},\qquad 0<|v|\le1/4 .
 \]
-The constants are uniform in $h,f,t$. Averaging $Y(t+v)$ against the
-density $\varrho_\eta(v)$ gives the same upper bound with
-$|v|$ replaced by $\eta$. If $\lambda>0$ and $f$ is fixed and nonzero in
-$L^2$, then for all sufficiently small $|v|$ there is a matching bound
+The constants are uniform in $h,f,t$. If $\lambda>0$ and $f$ is
+fixed and nonzero in $L^2$, then for all sufficiently small $|v|$
+there is a matching bound
 from below, uniformly in $h$ and $t$,
 \[
  \|Y(t+v)-Y(t)\|_{L^s(\mu_h)}
@@ -1476,12 +2028,93 @@ smeared field at fixed time is, in turn, the free $L^q$ limit of fields
 with a smooth temporal mollifier by mean-square continuity and Gaussianity.
 All test supports can be kept in the same open rectangle. Apply
 \eqref{eq:disk-local-chaos} to the slice and to the difference of the
-two slices. The free bounds follow from \eqref{eq:kernel} and
-\eqref{eq:free-time-increment}.
-The same comparison and \eqref{eq:free-time-difference} give the
-upper bound for the average. For fixed nonzero $f$ and $\lambda>0$, the
+two slices. The free bounds follow from Wick's isometry and
+\eqref{eq:free-time-increment}. For fixed nonzero $f$ and $\lambda>0$, the
 limit in \eqref{eq:free-asymptotic} is positive. The lower inequality in \eqref{eq:disk-local-chaos} applied to the
 increment gives the stated lower bound.
+\end{proof}
+
+\subsection{Time averaging and mixed correlations}
+
+\begin{theorem}\label{thm:euclidean}
+For every $0<s<\infty$ there is $C_s<\infty$ such that, uniformly in
+$h$, $f$ and $0<\eta\le1/4$,
+\begin{equation}\label{eq:sharp-modulus}
+ \begin{aligned}
+ \|Y(0)\|_{L^s(\mu_h)}&\le C_s\|f\|_2,\\
+ \|Y(0)-Y_\eta\|_{L^s(\mu_h)}
+ &\le C_s\|f\|_2\sqrt\eta\,(1+|\log\eta|)^{p-1/2}.
+ \end{aligned}
+\end{equation}
+For $\lambda>0$, $1\le s<\infty$ and a fixed nonzero $f$, the
+second norm in \eqref{eq:sharp-modulus} is bounded below by
+$c_s\|f\|_2\sqrt\eta\,(\log(1/\eta))^{p-1/2}$ for all sufficiently
+small $\eta$, uniformly in $h$. Both time-average estimates hold
+about every time $t$ with the translated averaging kernel.
+
+Let $S$ be the union of three consecutive unit squares in the row
+centered at time zero that covers $[-1/4,1/4]\times I$ up to null
+sets. Let $a\ge1$ and let $f_1,\ldots,f_a$ be real, $|f_i|\le1$,
+supported in $I$. If $w$ is real, $|w|\le1$, and supported in
+a unit lattice square $\Delta$ at distance at least $r>0$ from
+$S$, then
+\begin{equation}\label{eq:euclidean-covariance}
+ \left|\Cov_{\mu_h}\left(\prod_{i=1}^{a}J_0V(f_i),U(w)\right)\right|
+ \le C_a e^{-\kappa r}\|w\|_2\prod_{i=1}^a\|f_i\|_2 .
+\end{equation}
+The constants are uniform in the locations of $I$ and $\Delta$.
+In particular $r$ may be the width of any horizontal or vertical
+strip separating $S$ from $\Delta$.
+\end{theorem}
+
+\begin{proof}
+Both $Y(0)$ and $Y_\eta$ lie in $\localchaos{2p}$ of the same
+translated open rectangle with fixed side lengths. For the
+sharp-time variable this was shown in the proof of
+\cref{cor:disk-time}. For the averaged variable, spacetime
+mollification and approximation of the regularized integral by
+finite sums give the claim by Wick's isometry, with all supports
+in the rectangle. Apply \eqref{eq:disk-local-chaos} to the two
+variables $Y(0)$ and $Y(0)-Y_\eta$. Wick's isometry and
+\eqref{eq:free-time-difference} give \eqref{eq:sharp-modulus}, first
+for $s\ge1$ and then for $0<s<1$ by monotonicity of the norms.
+
+For the lower bound write $D_f(t)=\|Y(t)-Y(0)\|_{L^2(\mu)}^2$ and let
+$c_{\mathrm{inc}}(f)$ be the right side of \eqref{eq:free-asymptotic}. Stationarity
+and polarization express $\|Y_\eta-Y(0)\|_{L^2(\mu)}^2$ as
+\[
+ \tfrac12\iint \varrho(u)\varrho(v)
+     \bigl(D_f(\eta u)+D_f(\eta v)-D_f(\eta(u-v))\bigr)\,du\,dv .
+\]
+For $|w|\le2$, the quotient of $D_f(\eta w)$ by
+$\eta(\log(1/\eta))^{2p-1}$ tends to $c_{\mathrm{inc}}(f)|w|$ by
+\eqref{eq:free-asymptotic}. For $\eta\le1/8$ it is bounded by
+$C\|f\|_2^2|w|(1+|\log|w||)^{2p-1}$, continuously extended at
+zero, by \eqref{eq:free-time-increment}. Dominated convergence
+therefore gives the limit for the squared average error divided by
+the same scale as
+\[
+ c_{\mathrm{inc}}(f)\iint_{uv>0}\varrho(u)\varrho(v)\min(|u|,|v|)\,du\,dv>0 .
+\]
+Indeed $c_{\mathrm{inc}}(f)>0$ and the density has positive mass on at least one of
+the two open half-lines. The lower bound in \eqref{eq:disk-local-chaos}
+transfers this free estimate to $\mu_h$. Translating the test and
+the cutoff together proves the assertions at arbitrary times.
+
+For \eqref{eq:euclidean-covariance}, split the spatial test of every
+sharp-time factor at the unit columns meeting $I$ and expand $P$.
+An individual product on the left of the covariance is a mark
+whose slots are on lines inside cells of $S$. The second mark is integrated
+over $\Delta$. The distance
+between the center of $\Delta$ and every marked cell center of
+$S$ is at least $r$. Hence \eqref{eq:two-mark} gives
+$e^{-\kappa r}$ times the product of the slot kernel norms, with a
+constant depending on the degrees. The terms of degree zero on
+one side of the covariance vanish when that side is constant.
+When only some factors of a product are constant, their integrals
+are bounded by their $L^2$ norms times the square roots of their
+support lengths. Summing the finitely many bounds gives
+\eqref{eq:euclidean-covariance}.
 \end{proof}
 
 \begin{thebibliography}{99}
@@ -1507,6 +2140,10 @@ Euclidean quantum field theory as classical statistical mechanics. I,
 \bibitem{GRS75II} F.~Guerra, L.~Rosen, and B.~Simon, The $P(\phi)_2$
 Euclidean quantum field theory as classical statistical mechanics. II,
 \href{https://doi.org/10.2307/1970989}{\emph{Ann. of Math.}} (2) \textbf{101} (1975), 191--259.
+
+\bibitem{KP} R.~Koteck\'y and D.~Preiss, Cluster expansion for abstract
+polymer models, \href{https://doi.org/10.1007/BF01211762}{\emph{Comm. Math. Phys.}}
+\textbf{103} (1986), 491--498.
 
 \bibitem{Newman} C.~M.~Newman, The construction of stationary two-dimensional
 Markoff fields with an application to quantum field theory, \href{https://doi.org/10.1016/0022-1236(73)90029-3}{\emph{J. Funct.

@@ -1,5 +1,17 @@
 # Part I — removal of the spatial cutoff
 
+## Independent clustering proof, 7 December 2026
+
+Theorem 2.1 of the journal manuscript proves exponential decay of the connected expectation of two products of Wick powers. Each field variable can be integrated over a unit square or a line segment, and all variables of a product can share one square-integrable kernel. The bound is uniform over measurable, compactly supported spacetime cutoffs between zero and one. For each κ in (0, 1), a single threshold on λ/m² works for all finite Wick degrees. Prefactors may depend on the degrees. [Journal manuscript](journal.pdf) · [Standalone LaTeX source](journal.tex)
+
+The proof writes the massive field as a convolution of white noise. Restrictions of the noise to distinct squares are independent. Lemma 2.2 bounds the negative tail of a single interaction uniformly in the ultraviolet regulator. Lemma 2.3 controls the joint change of a local Boltzmann factor when the noise in several remote squares varies. Summing the connected terms gives the full rate κm in physical units. Section 3 transfers temporal decay to a uniform cutoff Hamiltonian gap. Section 7 applies the same estimate to mixed sharp-time and spacetime insertions, including transverse separation.
+
+Theorem 1.1 gives local vacuum convergence with error at most C exp(−κmd). As λ/m² tends to zero, the infimum of the cutoff gaps divided by m tends to one. Proposition 3.5 gives an independent calculation for quadratic polynomials with positive leading coefficient, including a linear term. The gap of every compact spatial cutoff is exactly m at every nonnegative coupling, and the vacuum convergence bound holds with exponent m.
+
+The council examined direct Gaussian covariance interpolation, the white-noise expansion, Hamiltonian methods, and known alternatives. The journal proof uses Gaussian hypercontractivity, the spatially cutoff Hamiltonian construction, Feynman–Kac–Nelson transfer, and a finite-volume stability estimate. It derives its interacting clustering estimates within the paper. The historical GJS particle-spectrum theorems and their particular factorial constants are outside the claim. The author’s independent mathematical review remains pending.
+
+Build the standalone manuscript with `latexmk -pdf journal.tex` in this directory. Two independent builds with pdfTeX 1.40.26 and `SOURCE_DATE_EPOCH=1796601600 FORCE_SOURCE_DATE=1` produced the same 32-page PDF, SHA-256 `9cafa48422144fa2b131cec9652dc89236d48bb467c8381f0cdd1f5b8de5cae3`. All 74 labeled destinations were checked against the PDF pages. The edition and audits below refer to `main.tex` and its own theorem numbering.
+
 ## Council revision of 5 December 2026
 
 Theorem 12.2 proves that the full net of weakly coupled spatial cutoffs converges in norm on each local observable algebra. When the cutoff is one throughout a distance `d` around the observation interval, the error is at most `D exp(−m₁d)` in working units. The constant `D` is independent of the cutoff, the interval and the distance. The limiting vacuum is pure. Its time-translation generator has a simple eigenvalue at zero and no positive spectrum below `m₁`. [Manuscript](main.pdf) · [LaTeX source](main.tex)

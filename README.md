@@ -4,6 +4,8 @@ Manuscript, working notes, and the full adversarial audit trail for a Hamiltonia
 that the net of spatially cutoff P(φ)₂ ground states converges in norm on every local
 algebra. This is a research record, not a published paper.
 
+**Part I, 7 December 2026.** The journal manuscript derives the weak-coupling Euclidean clustering estimate from the massive free field. For every fixed fraction κ below one and sufficiently small λ/m², the cutoff gaps are at least κm and the local vacuum error at distance d is at most C exp(−κmd). A separate Gaussian calculation gives the exact cutoff gap m for quadratic interactions at every coupling. The 5 December manuscript and its numbered audits below document the proof using Glimm–Jaffe–Spencer. [Journal manuscript](part_i/journal.pdf) · [LaTeX source](part_i/journal.tex) · [Proof and scope](part_i/README.md)
+
 ## What this is: an AI-assisted, experimental open-science project
 
 This repository is an **experiment in open science, and the work in it is AI-assisted.**
@@ -189,6 +191,7 @@ below by one γ for the whole cutoff class.
 
 | document | | what it is |
 |---|---|---|
+| [`part_i/journal.pdf`](part_i/journal.pdf) | 32 pp | Standalone Part I manuscript with the white-noise proof of clustering and the quadratic calculation |
 | [`part_i/main.pdf`](part_i/main.pdf) | 144 pp | Theorem 12.2 and its proofs, including the exponential rate, the limiting vacuum and the alternative spacetime estimates in Appendix D |
 | [`part_ii/gate_II11_scoping.pdf`](part_ii/gate_II11_scoping.pdf) | 11 pp | the original scoping of the fixed-coarse Part II limit, before the V4 assembly |
 | [`companion/companion.pdf`](companion/companion.pdf) | 20 pp | **a reader's companion:** what is proved, under what, and why; it explains the record and proves nothing new. It is the edition of 7 November 2026 and describes the record of that date (110 pp, commit f213cc8): its page and statement numbers refer to that build. Only a dated notice of 23 November 2026 in the box on its first page mentions Appendix E and that the record of that date restricts Corollary 12.3, which the companion states without restriction, to P(ξ) = ξ⁴ and to cutoffs 0 ≤ g ≤ 1 of GJ3. The companion also repeats three sentences of the record of 7 November that the record of 23 November corrects: "(B1)–(B4) are all load-bearing" (§8.1; (B2) is not used), "no mathematical dependence in either direction" (§8.2; Part II re-uses an argument of Appendix C) and "not exponential" (§§6, 8.1; for λ > 0 only) |
@@ -332,6 +335,6 @@ came from.
 
 ## Citing
 
-See `CITATION.cff`. If you cite the theorem, please cite it as an implication from the
+See `CITATION.cff`. The journal manuscript states the local convergence theorem as Theorem 1.1 and proves its weak-coupling Euclidean estimate in Theorem 2.1. When citing Theorem 12.2 of the 5 December edition, please cite it as an implication from the
 printed imports A1–A8 of §2.4 of the manuscript, and name the open human page readings
 (audit item C5).

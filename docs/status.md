@@ -7,6 +7,10 @@ title: Status
 What is proved, what is conditional, and what is open. Nothing on this page is a
 summary of intent: each line names the statement or the gate it comes from.
 
+## Part I journal manuscript, 7 December 2026
+
+Theorem 2.1 derives weak-coupling clustering uniformly for compact measurable spacetime cutoffs. Theorem 1.1 gives a cutoff gap of at least κm and local vacuum convergence at rate κm for any fixed 0 < κ < 1 and sufficiently small λ/m². Proposition 3.5 gives the exact cutoff gap m for quadratic interactions at all couplings. The proof of the general polynomial result in `part_i/journal.tex` uses its own connected expansion. [Proof dependencies](imports.md)
+
 ## Part I revision of 5 December 2026
 
 **Theorem 12.2.** At weak coupling, the error on a fixed local algebra is bounded by a constant times exp(−m₁d), where m₁ is the common lower bound on excitation energies and d is the distance to the cutoff. The associated vacuum is pure. Its time-translation generator has a simple eigenvalue at zero and the same lower bound on its excitation energies. The optimal error exponent and the classification of other locally normal ground states remain open. [Rate formula](notation.md)

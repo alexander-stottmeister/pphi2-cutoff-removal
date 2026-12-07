@@ -4,6 +4,8 @@ title: Imports
 
 # The standing imports A1–A8
 
+The journal manuscript derives its weak-coupling input in Theorem 2.1, using independent restrictions of Gaussian white noise to lattice squares. Its finite-volume spectral argument uses Feynman–Kac–Nelson transfer. The GJS entries in the inventory below describe the 5 December manuscript. The journal proof covers its temporal and transverse applications with degree-dependent constants. [Current results](status.md)
+
 The weak-coupling input for Theorem 12.2 is exponential clustering across a strip parallel to the time-zero line. The proof uses the estimate for two sharp-time observables at separate times to derive a cutoff-uniform energy gap. It obtains the sharp-time interaction moment from that gap and finite-volume estimates. Appendix D also treats cutoffs that vary in both space and time. The human source checklist C5 remains open. [Status](status.md) · [Result inventory](results.md)
 
 | | assumption | what it supplies |
