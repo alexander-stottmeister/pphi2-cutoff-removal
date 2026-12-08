@@ -1,5 +1,9 @@
 # Removal of the spatial cutoff in $P(\varphi)_2$ — research strategy
 
+## Weak quartic joint limit, 8 December 2026
+
+The periodic lattice vacuum and the continuum circle vacuum converge to the Part I line vacuum on every fixed finite set of physical D4 modes at sufficiently weak coupling. A compact Euclidean representation of momentum translations makes the exterior interaction error uniform in volume, lattice spacing and slab length. A separate bound on the mean occupation of the modes controls the error of finite-rank compression. The trace-norm limit permits independent choices of volume and resolution. A quantitative regulator rate, the stronger-coupling problem, and uniform interacting real-time dynamics remain open. [Manuscript](part_ii/local-quartic-limit.pdf) · [Research and verification note](part_ii/local-quartic-research.md)
+
 ## Results as of 7 December 2026
 
 The continuum weak-coupling theorem derives its clustering estimate from the free massive field. On the line, all compact Wick expectations have cutoff-independent limits under local L² exhaustion. Every compact cutoff has essential spectrum containing the interval from the bare mass upwards. The exact local error for a homogeneous quadratic plateau is governed by twice the homogeneous mass for the centered field and by the homogeneous mass when the linear coefficient is nonzero. Static solutions of the massive wave equation classify the extra locally normal quadratic ground states. [Part I](part_i/journal.pdf) · [Results and proofs](companion/cutoffs-and-resolution.pdf)

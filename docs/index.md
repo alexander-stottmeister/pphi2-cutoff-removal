@@ -8,6 +8,8 @@ Documentation for a Hamiltonian proof that the net of spatially cutoff P(φ)₂ 
 states converges in norm on every local algebra. This is a research record, not a
 published paper.
 
+> **8 December 2026.** At sufficiently weak coupling the periodic quartic lattice and continuum circle vacua converge to the line vacuum on every fixed finite set of physical coarse modes. The lattice resolution and volume can go to their limits at arbitrary relative rates. [Joint quartic limit](status.md#joint-quartic-limit-8-december-2026)
+>
 > **7 December 2026.** The journal manuscript derives weak-coupling Euclidean clustering and uses it to prove exponential local convergence on the line. The companion proves a weighted comparison of spacetime cutoffs, sharp local norm rates for quadratic interactions, and trace-norm convergence at fixed coarse resolution on a finite torus. [Current results](status.md) · [Cutoffs and resolution](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/companion/cutoffs-and-resolution.pdf)
 >
 > **5 December 2026.** Theorem 12.2 gives exponential convergence and a pure, gapped limiting vacuum. All five conclusions use the time-separated case of the classical clustering theorem. Appendix D also gives two proofs of a uniform sharp-time moment for general spacetime cutoffs, and a weaker exponential estimate for the particular transverse covariance used in D.4. Their source assumptions are stated separately. [Proof and source dependencies](imports.md)

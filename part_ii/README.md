@@ -1,8 +1,9 @@
 # Part II — resolution on a spatial torus
 
-The companion note develops the fixed-coarse trace-norm conclusions below and
-explains their relation to Part I's spatial-cutoff theorem on the line.
-[Cutoffs and resolution](../companion/cutoffs-and-resolution.pdf)
+The 8 December manuscript identifies the weakly coupled periodic quartic vacua
+with the Part I line vacuum on every fixed finite set of physical coarse modes.
+The December companion gives the fixed-torus and Gaussian results used below.
+[Joint quartic limit](local-quartic-limit.pdf) · [Research and verification note](local-quartic-research.md) · [Cutoffs and resolution](../companion/cutoffs-and-resolution.pdf)
 
 ## Mathematical status
 
@@ -45,15 +46,24 @@ explains their relation to Part I's spatial-cutoff theorem on the line.
   difference. This obstruction also survives a common homogeneous quadratic mass
   change and a matched linear displacement.
   [Quadratic obstruction](lamport_part_ii_quadratic_obstruction.tex)
-- **Interacting torus-to-line and joint limits.** Identification of the V3 torus
-  vacua with Part I's line vacuum as $L\to\infty$ remains open in this programme,
-  as does a joint quartic volume and resolution limit. V4's scale gap is at fixed
-  $L$. A volume-uniform gap alone would leave the global thermal trace tail
-  volume-dependent, already in the free theory. Part I's white-noise estimates
-  apply to the continuum line construction. A lattice cutoff or mixed
-  lattice–continuum argument needs uniform interacting estimates for its own
-  Euclidean action and an identification with the corresponding ground states.
-  [Part I manuscript](../part_i/journal.pdf)
+- **Interacting torus-to-line and joint limits.** At sufficiently weak coupling the
+  continuum circle vacua and the matched quartic lattice vacua converge in trace
+  norm to the Part I line vacuum on each fixed finite set of physical D4 modes.
+  The continuum circumferences are arbitrary. On the compatible dyadic lattices
+  the refinement and volume limits may be taken at any relative speed. Lattice
+  profiles in $[0,1]$ may tend to one in local physical mean. For the homogeneous
+  lattice the refinement error relative to the matching circle tends to zero
+  uniformly over sufficiently large admissible volumes.
+  [Theorem 1.1](local-quartic-limit.pdf) · [Source](local-quartic-limit.tex)
+- **Uniform estimates at weak coupling.** For any fixed $0<\kappa<1$ and
+  sufficiently small $\lambda/m^2$, the excitation gap is at least $\kappa m$
+  on homogeneous continuum circles and sufficiently fine periodic lattices with
+  arbitrary profiles in $[0,1]$, for $2mL\ge1$. All fixed local sharp-time
+  interaction moments are bounded uniformly in these regulators. A uniform
+  bound on the occupation of the fixed coarse modes converts errors in finitely
+  many Weyl measurements into a bound for their reduced density. An explicit
+  trace-norm rate in the mesh and circumference remains open.
+  [Estimates and remaining questions](local-quartic-research.md)
 - **Momentum and dynamics.** For $p\ne0$, a sharp-time momentum source $\delta'_0\otimes p$
   has infinite free Euclidean covariance norm even at fixed spatial lattice
   spacing, since Euclidean time is continuous. The thermal Weyl formula instead
@@ -109,11 +119,12 @@ From the repository root:
 ```sh
 python3 part_ii/m2_ii_checkpoint.py
 python3 part_ii/free_rate_checkpoint.py
+OPENBLAS_NUM_THREADS=1 python3 part_ii/local_quartic_jump_check.py
 ```
 
-The scripts require NumPy; the first also requires SciPy.  Their assertions check only
-finite-scale consistency; the proof does not use numerical convergence as a substitute
-for the analytic limits.
+The scripts use NumPy. The quadratic and compact-jump calculations also use
+SciPy. The compact-jump check compares an oscillator wavefunction overlap
+with imaginary-time propagation in a nonzero Wick-quartic potential.
 
 ## August 2026 development and audit history
 

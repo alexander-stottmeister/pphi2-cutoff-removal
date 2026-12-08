@@ -4,9 +4,11 @@ Manuscript, working notes, and the full adversarial audit trail for a Hamiltonia
 that the net of spatially cutoff P(φ)₂ ground states converges in norm on every local
 algebra. This is a research record, not a published paper.
 
+**Part II, 8 December 2026.** At weak quartic coupling the vacuum on a growing periodic lattice converges to the Part I line vacuum on any fixed finite set of physical wavelet modes. The convergence holds in trace norm however fast the volume grows relative to the refinement. The continuum circle vacua have the same limit. The proof gives uniform excitation gaps, local interaction moments and a bound on the occupation of the coarse modes. [Manuscript](part_ii/local-quartic-limit.pdf) · [LaTeX source](part_ii/local-quartic-limit.tex) · [Research and verification note](part_ii/local-quartic-research.md)
+
 **Part I, 7 December 2026.** The journal manuscript derives the weak-coupling Euclidean clustering estimate from the massive free field. For every fixed fraction κ below one and sufficiently small λ/m², the cutoff gaps are at least κm and the local vacuum error at distance d is at most C exp(−κmd). A separate Gaussian calculation gives the exact cutoff gap m for quadratic interactions at every coupling. The 5 December manuscript and its numbered audits below document the proof using Glimm–Jaffe–Spencer. [Journal manuscript](part_i/journal.pdf) · [LaTeX source](part_i/journal.tex) · [Proof and scope](part_i/README.md)
 
-**Consequences for the project, 7 December 2026.** The quadratic cutoff error now has matching upper and lower bounds on the full local observable algebra. In the homogeneous quadratic theory every locally normal ground state is a mixture of static field displacements of the vacuum. Spatial translation invariance selects the vacuum. In Part II the matched quartic lattice vacua converge in trace norm on every fixed coarse algebra of a fixed torus. For free and homogeneous quadratic fields, the lattice spacing and volume can also be taken to their limits together on a fixed set of physical coarse sites. The interacting comparison between a growing torus and the line remains open. [Companion manuscript](companion/cutoffs-and-resolution.pdf) · [LaTeX source](companion/cutoffs-and-resolution.tex)
+**Consequences for the project, 7 December 2026.** The quadratic cutoff error now has matching upper and lower bounds on the full local observable algebra. In the homogeneous quadratic theory every locally normal ground state is a mixture of static field displacements of the vacuum. Spatial translation invariance selects the vacuum. In Part II the matched quartic lattice vacua converge in trace norm on every fixed coarse algebra of a fixed torus. For free and homogeneous quadratic fields, the lattice spacing and volume can also be taken to their limits together on a fixed set of physical coarse sites. Section 5 formulates the interacting torus-to-line question addressed in the 8 December manuscript. [Companion manuscript](companion/cutoffs-and-resolution.pdf) · [LaTeX source](companion/cutoffs-and-resolution.tex)
 
 ## What this is: an AI-assisted, experimental open-science project
 
@@ -194,6 +196,7 @@ below by one γ for the whole cutoff class.
 
 | document | | what it is |
 |---|---|---|
+| [Weak quartic joint limit](part_ii/local-quartic-limit.pdf) | 28 pp | Joint volume and lattice limit on fixed physical modes, uniform excitation gaps, local moments and finite-mode occupation |
 | [`part_i/journal.pdf`](part_i/journal.pdf) | 32 pp | Standalone Part I manuscript with the white-noise proof of clustering and the quadratic calculation |
 | [`companion/cutoffs-and-resolution.pdf`](companion/cutoffs-and-resolution.pdf) | 19 pp | Cutoff continuity and spectra, sharp quadratic rates and ground states, fixed-coarse trace norm, and the Gaussian joint limit |
 | [`part_i/main.pdf`](part_i/main.pdf) | 144 pp | Theorem 12.2 and its proofs, including the exponential rate, the limiting vacuum and the alternative spacetime estimates in Appendix D |

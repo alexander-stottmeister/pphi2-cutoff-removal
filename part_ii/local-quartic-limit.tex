@@ -1,0 +1,1796 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\W}{\mathfrak W}
+\newcommand{\A}{\mathfrak A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\obs}{\mathcal I}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\hypersetup{pdftitle={A joint lattice and spatial-volume limit for the weakly coupled quartic vacuum},
+pdfkeywords={constructive quantum field theory, wavelet, Weyl algebra, trace norm, mass gap}}
+\title[A joint lattice and spatial-volume limit]{A joint lattice and spatial-volume limit for the weakly coupled $\varphi^4_2$ vacuum}
+\date{8 December 2026}
+\subjclass[2020]{Primary 81T08. Secondary 81T25, 82B21}
+\keywords{Constructive quantum field theory, spatial cutoff, vacuum, wavelet, canonical commutation relations}
+\begin{document}
+\begin{abstract}
+At sufficiently weak coupling we compare the massive Wick-quartic vacuum on the line with
+the ground states of periodic nearest-neighbour lattices. On every
+fixed finite set of physical Daubechies coarse modes, the reduced
+density operators converge in trace norm as the mesh tends to zero
+and the spatial circumference tends to infinity, with independent
+choices of the two limits. The continuum circle vacua have the same
+limit. We represent a time-zero momentum translation by a field
+shift with compact spacetime support and estimate the effect of
+removing distant interaction cells uniformly in the regulators.
+We also obtain a common lower bound on the excitation gap and
+uniform local sharp-time interaction moments for the homogeneous
+continuum circles and for fine periodic lattices with arbitrary
+interaction profiles between zero and one. A uniform bound on the
+occupation of the coarse modes controls finite-rank approximations
+of their reduced densities.
+\end{abstract}
+\maketitle
+
+\section{The local limit}
+
+The Euclidean construction of the weakly coupled polynomial field and
+its relation to ground-state expectations are classical
+\cite{GJS,GRS,Simon}. The wavelet embeddings of
+Morinelli, Morsella, Stottmeister and Tanimoto fix a common algebra
+of observables on which different lattice spacings can be compared
+\cite{MMST}. At fixed circumference the homogeneous Wick-quartic
+lattice vacua on this algebra converge to the continuum circle
+vacuum \cite[Theorems~6.2 and~6.4]{V4}. On the line, increasing
+a spatial plateau selects a locally normal vacuum for the continuum
+dynamics \cite[Theorem~1.1]{journal}. We identify the local limit
+when the lattice spacing and the inverse circumference tend to zero
+together.
+
+Fix a bare mass $m>0$. On a circle of circumference $\ell=2L$ with
+spacing $\varepsilon$, use measure $\varepsilon\sum_x$ and the nearest-neighbour
+Laplacian $\Delta_\varepsilon$. The interaction in the Hamiltonian is
+\[
+  \lambda\varepsilon\sum_x g(x)
+      {:}\varphi(x)^4{:}_{c_{\varepsilon,\ell}},
+ \qquad
+ c_{\varepsilon,\ell}=\frac1\ell\sum_k
+       \frac1{2\sqrt{m^2+4\varepsilon^{-2}\sin^2(\varepsilon k/2)}} ,
+\]
+where $0\le g\le1$ and the sum over $k$ uses the first Brillouin zone.
+These are the Hamiltonian and ground state of
+\cite[(3.1)--(3.7), Proposition~3.1]{model}. The continuum circle
+uses $m^2-\partial_x^2$, $g=1$, and its own vacuum Wick convention.
+Its Hamiltonian is the semigroup realization of \cite[Theorem~4.1]{V3}.
+On the line we use the vacuum $\omega_\infty$ of \cite{journal}, with
+the same $m$ and coefficient $\lambda$ multiplying the Wick fourth power.
+
+Keep a physical coarse spacing $b>0$, an integer coarse label $M$, and a
+nonempty finite set $X\subset b\mathbb Z$ fixed. The admissible
+lattice half-lengths are $L=2^s b$ for integers $s\ge M$, and the fine spacings are
+$\varepsilon=b2^{-r}$ for integers $r\ge0$. Conditions on sufficiently large $L$
+below ensure that the compact supports lie within one period.
+Real site vectors $(q,p)$ on $X$ have symplectic pairing
+$b\sum_{x\in X}(q(x)p'(x)-p(x)q'(x))$.
+Let $\W(X)$ be their Weyl algebra. Pull back the finite-lattice vacuum
+to this algebra by $r$ steps of the $D4$ refinement
+\cite[Section~2]{model}, and the continuum circle or line vacuum
+by the corresponding periodized or unperiodized scaling functions.
+On the continuum circle any sufficiently large real $L$ is admissible.
+Indeed, all the smears have support in one fixed interval before
+periodization. When its length is less than $2L$ the distinct
+periodic images have disjoint interiors, and the circle pairings
+agree with the line pairings $b\delta_{xy}$ of the scaling functions.
+Each pullback is regular. In the irreducible Schr\"odinger
+representation of these finitely many modes, denote the associated
+trace-one densities by $D_{r,L,X}^{g}$, $D^{\rm ct}_{L,X}$ and
+$D^{\rm line}_X$ respectively. Their definition is intrinsic up to
+a common unitary change of canonical coordinates
+\cite[Theorem~4.1]{companion}.
+
+\begin{theorem}\label{th:joint}
+Fix $0<\kappa<1$. There exists a dimensionless $u_\kappa>0$ such
+that for $0\le\lambda/m^2<u_\kappa$,
+\begin{align}
+  \lim_{L\to\infty}\|D^{\rm ct}_{L,X}-D^{\rm line}_X\|_1&=0,
+                 \label{eq:ct-conclusion}\\
+  \lim_{r,s\to\infty}\|D_{r,L,X}^{g}-D^{\rm line}_X\|_1&=0.
+                 \label{eq:joint-conclusion}
+\end{align}
+The second assertion holds for the homogeneous lattice $g=1$.
+It also holds for profiles $g=g_{r,L}$ whose piecewise-constant
+lifts to the line converge to one in $L^1(I)$ on every bounded
+interval $I$ as $r,s\to\infty$. The lift extends each site value
+over its centered cell and is periodic of period $2L$. In
+particular any family eventually equal to one on each fixed
+interval has this property. The indices may grow at arbitrary
+relative rates. The threshold is
+independent of $b,X$, the profile and the Weyl data.
+For any sufficiently large admissible $L_0$ the homogeneous
+lattice-to-circle approximation satisfies
+\begin{equation}\label{eq:coarse-uniform}
+ \lim_{r\to\infty}\ \sup_{L=2^s b\,\ge L_0}
+       \|D_{r,L,X}^{1}-D^{\rm ct}_{L,X}\|_1=0 .
+\end{equation}
+\end{theorem}
+
+Trace norm gives uniform convergence over the operator unit ball of
+the fixed coarse modes, including momentum measurements. The spatial
+and frequency resolutions of this observation algebra are fixed
+before either limit. The high-frequency tests of
+\cite[display~(R)]{diagonal} have a positive limiting discrepancy
+already in the free theory when their resolution follows the fine mesh.
+
+We use open Euclidean time. At each fixed regulator a long slab with
+free end vectors projects onto its vacuum. The local estimates apply
+before taking the slab length to infinity and are uniform in that
+length. A Weyl insertion is represented by a jump of the field at
+time zero. Cutting off the harmonic extension of that jump gives
+a compact source for the ordinary Euclidean field. The positive
+quartic interaction in the support of the insertion is included in
+the observable. This permits estimates at a common coupling for
+arbitrarily large, fixed Weyl data.
+
+\section{A compact Euclidean formula for Weyl operators}\label{sec:compact-jump}
+
+Let the spatial domain be the line, the circle of length $\ell=2L$, or
+its periodic spatial mesh $\Lambda_\varepsilon$. Use spatial measure
+$d\sigma=dx$ in the first two cases and $d\sigma=\varepsilon\sum_{x\in
+\Lambda_\varepsilon}\delta_x$ in the last. Write $(f,g)_\sigma$ and
+$\|f\|_\sigma$ for the scalar product and norm of the real space
+$L^2(d\sigma)$. Let $\omega$ be the positive square root of
+$m^2-\Delta_x$ or $m^2-\Delta_\varepsilon$, respectively. The free Gaussian
+law $\mu$ in Euclidean time has covariance $(-\partial_t^2+\omega^2)^{-1}$. Its
+stationary slice law $\nu$ has covariance $(2\omega)^{-1}$. We use
+$W(q,p)=\exp i(\varphi(q)+\Pi(p))$ with
+$[\varphi(q),\Pi(p)]=i(q,p)_\sigma$. Thus $W(q,p)$ on the mesh is
+$W_N(\varepsilon q+ip)$ in \cite[Sections~1--2]{model}.
+
+For the line take a compact spatial cutoff $0\le g\le1$. On the continuum
+circle take $g=1$. On a finite mesh allow every profile $0\le g\le1$. Let $K$ be the corresponding Wick
+quartic Hamiltonian. We use its Gaussian representation with the free
+Hamiltonian normalized to have free vacuum $1$ at energy zero. A
+scalar shift of $K$ leaves all normalized slab vectors unchanged.
+For $T>0$ put
+\begin{align*}
+ h(t,x)&=\mathbf1_{[-T,T]}(t)g(x),&
+ U(h)&=\lambda\int h(t,x){:}\Phi(t,x)^4{:}\,dt\,d\sigma(x),\\
+ d\mu_h&=\frac{e^{-U(h)}}{Z(h)}\,d\mu,&
+ Z(h)&=\mathbb E_\mu e^{-U(h)}.
+\end{align*}
+All Wick powers use the corresponding free Gaussian law. The
+Feynman--Kac formula with free end vectors gives
+$Z(h)=\|e^{-TK}1\|_{L^2(\nu)}^2$. The open-interval formula and the
+positive simple ground state used here are provided on the mesh by
+\cite[Proposition~3.1]{model} after conjugating by its free
+Gaussian ground vector, on the circle by
+\cite[Theorems~4.1(ii) and~7.1]{V3}, and on the line by
+\cite[Section~1.2 and Lemma~3.3]{journal}. In Gaussian coordinates the
+same formula gives, for $\nu$-almost every $x$,
+\[
+ (e^{-TK}1)(x)=\mathbb E\left[
+    \exp\left(-\lambda\int_0^T\int g(y)
+          {:}\Phi_s(y)^4{:}\,d\sigma(y)\,ds\right)\,\middle|\,\Phi_0=x\right],
+\]
+where $\Phi_s$ denotes the time-$s$ slice of the stationary
+Ornstein--Uhlenbeck field. Its conditional transition mean is
+$e^{-s\omega}x$. Testing against bounded functions of $\Phi_0$ gives this
+identity. On the finite mesh the conjugation of the free oscillator
+semigroup is its Mehler semigroup, and the multiplication potential
+is preserved. The Feynman--Kac formula then uses its stationary
+Gaussian path measure, just as in \cite[Theorem~3.1(ii)]{V3}.
+
+Fix real $q\in L^2(d\sigma)$ and
+$p\in \operatorname{Dom}(\omega^{1/2})\cap L^\infty(d\sigma)$ with compact spatial
+support. The test functions considered below have fixed compact spatial support.
+In the continuum the momentum tests lie in $H^s$ for some $s>1/2$.
+Choose smooth real cutoffs $\chi$ in space, equal to one on a
+neighborhood of the support of $p$, and $\zeta$ in time, even, equal
+to one near zero, and vanishing near $\pm T$. On a mesh use the
+restriction of $\chi$. Assume their supports lie in a fixed bounded
+rectangle, regarded as a rectangle on the circle for large $\ell$.
+Define on the two open halves
+\begin{equation}\label{eq:compact-jump-profile}
+ H(t)=\tfrac12\operatorname{sgn}(t)\zeta(t)\chi
+           e^{-|t|\omega}p,\qquad
+ J(t)=(-\partial_t^2+\omega^2)H(t),\quad t\ne0,
+\end{equation}
+where the operator defining $J$ is taken separately on the two
+halves. Thus $H(0\pm)=\pm p/2$. In particular $J$ has no contribution
+supported on the separating slice. Introduce the energy and real
+random variable
+\begin{align}
+ E(H)&=\int_{t\ne0}\bigl(\|\partial_tH(t)\|_\sigma^2+
+                            \|\omega H(t)\|_\sigma^2\bigr)\,dt,
+ \label{eq:compact-jump-energy}\\
+ B_h(H)&=\Phi(J)+\lambda\int h\bigl(4H{:}\Phi^3{:}
+                 +6H^2{:}\Phi^2{:}+4H^3\Phi+H^4\bigr)\,dt\,d\sigma.
+ \label{eq:compact-jump-b}
+\end{align}
+The Euclidean field $\Phi(J)$ tested against $J$ has variance
+at most $m^{-2}\|J\|_2^2$. Both $J$ and the coefficient
+functions in \eqref{eq:compact-jump-b} have support in a bounded
+rectangle independent of $T$, once $T$ exceeds the support of
+$\zeta$. On the mesh this rectangle can be enlarged by one mesh step
+to contain the support of $J$.
+
+\begin{lemma}\label{lem:compact-jump}
+Let $H$ and $J$ be as in \eqref{eq:compact-jump-profile}, with $H$
+bounded. Then the normalized vector
+$\widehat\psi_T=e^{-TK}1/\|e^{-TK}1\|_{L^2(\nu)}$ satisfies
+\begin{equation}\label{eq:compact-jump-identity}
+ \ip{\widehat\psi_T}{W(q,p)\widehat\psi_T}
+   =e^{-E(H)/2}\,\mathbb E_{\mu_h}
+                 \bigl[e^{i\Phi_0(q)-B_h(H)}\bigr].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $F_+(s)=H(s)$ and $F_-(s)=H(-s)$ for $0<s<T$, and write
+$b_\pm=F_\pm(0)=\pm p/2$. The spectral theorem gives
+\[
+ \int_0^\infty\|\omega e^{-s\omega}p\|_\sigma^2\,ds
+       =\tfrac12\|\omega^{1/2}p\|_\sigma^2.
+\]
+Together with the product rule for $\chi\zeta$ this gives finite
+half energies. Indeed, the spatial energy norm is the sum of the
+squared mass term and the squared gradient, using a first difference
+on the mesh. The source on each half is the commutator of
+$-\partial_s^2-\Delta$ with $\zeta\chi$ on the uncut extension
+$\pm e^{-s\omega}p/2$. Each term contains at most one derivative of
+the uncut extension. On the mesh put
+\(\nabla_\varepsilon^\pm f(x)=(f(x\pm\varepsilon)-f(x))/\varepsilon\). Then
+\[
+ \Delta_\varepsilon(\chi f)-\chi\Delta_\varepsilon f
+ = (\Delta_\varepsilon\chi) f+
+       \sum_{\pm}(\nabla^\pm_\varepsilon\chi)
+                     (\nabla^\pm_\varepsilon f).
+\]
+It follows that $J_\pm(s)=(-\partial_s^2+\omega^2)F_\pm(s)$ belongs to
+$L^2(ds\,d\sigma)$, including for the stated rough data.
+
+In finite-dimensional Schr\"odinger coordinates the Weyl unitary
+acts as $f(x)\mapsto e^{i(q,x+p/2)_\sigma}f(x+p)$. If $\rho$ is the
+free slice density, then
+\[
+ [\rho(x-p/2)\rho(x+p/2)]^{1/2}
+      =\rho(x)e^{-(p,\omega p)_\sigma/4},
+\]
+since $\rho(x)$ is proportional to $e^{-(x,\omega x)_\sigma}$.
+Consequently in Gaussian coordinates, for a real vector $f$,
+\begin{equation}\label{eq:compact-jump-qspace}
+ \ip{f}{W(q,p)f}=e^{-\|\omega^{1/2}p\|_\sigma^2/4}
+    \int e^{i\varphi(q)(x)} f(x-p/2)f(x+p/2)\,d\nu(x).
+\end{equation}
+The Gaussian Cameron--Martin formula proves the same identity in
+the continuum. More explicitly, momentum translation there is
+\[
+ f(x)\longmapsto
+    e^{-\varphi(\omega p)(x)-\|\omega^{1/2}p\|_\sigma^2/2}
+    f(x+p).
+\]
+The test $\varphi(\omega p)$ is the Gaussian $L^2$ limit over spectral
+projections, with variance $\|\omega^{1/2}p\|_\sigma^2/2$. The
+translation formula is unitary by the Cameron--Martin identity. On
+smooth data it gives the canonical momentum group by differentiating
+on Gaussian cylinder functions. It extends to $\operatorname{Dom}(\omega^{1/2})$
+by convergence on bounded continuous cylinder functions and
+unitarity. Applying that identity to the change of variable
+$x\mapsto x+p/2$ in the matrix element gives
+\eqref{eq:compact-jump-qspace}, and Cauchy--Schwarz in the original
+unitary matrix element gives absolute integrability of the product.
+
+Apply \eqref{eq:compact-jump-qspace} to $f=e^{-TK}1$ using the two
+conditional half paths. Given their common midpoint, the negative-
+and positive-time branches are independent. This follows from
+their centered Gaussian covariance
+$e^{-|t-s|\omega}(2\omega)^{-1}$. Starting each branch at the
+displaced midpoint changes only its conditional mean. On both
+halves together the deterministic change is
+\[
+ H_*(t)=\tfrac12\operatorname{sgn}(t)e^{-|t|\omega}p .
+\]
+The slab numerator is therefore its free midpoint factor times
+the expectation of $e^{i\Phi_0(q)}$ times the Boltzmann weight
+with field $\Phi+H_*$. For each half the initial translation
+belongs to the slice Cameron--Martin space
+$\operatorname{Dom}(\omega^{1/2})$. Propagating it by the conditional mean gives
+an equivalent path law on that half. This justifies evaluating the
+conditional expectations at the translated slices.
+
+We localize the jump by an ordinary Gaussian translation on all of
+spacetime. Write $v=H-H_*$. Its two traces at zero vanish, and the
+finite half energies imply that $v$ belongs to the free spacetime
+energy space with norm
+\[
+ \|v\|_{\mathcal E}^2=
+    \int_{\R}\big(\|\partial_t v\|_\sigma^2+
+                            \|\omega v\|_\sigma^2\big)\,dt .
+\]
+Indeed, each half is in the corresponding form domain and the
+equal traces eliminate a distributional first derivative at zero.
+In the weak sense $(-\partial_t^2+\omega^2)v=J$. For odd smooth
+test functions the trace at zero vanishes, and integration by parts
+on the two open halves gives the asserted equality. One may
+approximate a zero-trace energy test by tests supported away from
+zero on each half. For even test functions both pairings vanish by
+oddness. The same integration by parts against each zero-trace
+half of $v$ shows that its energy pairing with $H_*$ is zero,
+since $H_*$ solves the homogeneous equation there. Consequently
+\[
+ E(H)=E(H_*)+\|v\|_{\mathcal E}^2,\qquad
+ E(H_*)=\tfrac12\|\omega^{1/2}p\|_\sigma^2.
+\]
+The last equality follows by integrating the squared semigroup
+multipliers in time.
+
+For the free Euclidean Gaussian law, substituting
+$\Phi=\Psi+v$ gives the density
+$\exp(-\Psi(J)-\|v\|_{\mathcal E}^2/2)$.
+This is the Cameron--Martin formula with covariance
+$(-\partial_t^2+\omega^2)^{-1}$, since this covariance sends $J$
+to $v$. To evaluate the midpoint use time averages of $\Phi(q)$
+over intervals shrinking to zero. They converge in Gaussian $L^2$
+by the slice covariance. The corresponding averages of $(v,q)_\sigma$
+tend to zero since $v\in H^1(\R;L^2(d\sigma))$ and $v(0)=0$.
+Thus the midpoint phase is preserved and the translated field becomes $\Psi+H$.
+Combining the two free scalar factors gives $e^{-E(H)/2}$.
+
+For the continuum Wick terms, mollification inside each half gives
+the Appell identity
+\[
+ {:}(\Phi+H)^4{:}={:}\Phi^4{:}
+         +4H{:}\Phi^3{:}+6H^2{:}\Phi^2{:}+4H^3\Phi+H^4 .
+\]
+The harmonic shift is bounded by $\|p\|_\infty/2$. Indeed, subordination
+expresses $e^{-s\omega}$ as a positive average of the spatial heat
+semigroups weighted by the mass, with total weight $e^{-ms}$.
+The compact shift is bounded as well. After half-space mollification
+their bounded powers converge locally in $L^2$. For a compactly
+supported coefficient $a$, the squared norm of the $j$th Wick
+integral is $j!$ times its quadratic form with kernel $G(z-w)^j$,
+where $G$ is the free covariance kernel. The row and column
+integrals of this kernel on bounded sets are finite by
+\eqref{eq:joint-kern-slices}. Thus $L^2$ convergence of the
+coefficients suffices for convergence of the integrals.
+Equivalently, on each half the harmonic shift changes only its
+Cameron--Martin midpoint, and the additional shift $v$ is a
+spacetime Cameron--Martin vector. Thus the Wick limits taken
+before translation still converge in probability under the
+translated laws. Removing a thin time collar about zero preserves the
+integrated Wick limits by the same isometry. On a mesh the finite
+variance gives the pointwise Hermite identity directly. The positive
+unphased expectation is finite by \eqref{eq:compact-jump-qspace}
+for the positive vector $e^{-TK}1$. Division by $Z(h)$ gives
+\eqref{eq:compact-jump-identity}.
+\end{proof}
+
+
+In $L^2(\nu)$ the vector $\widehat\psi_T$ converges at fixed model to
+the positive normalized ground vector $\Omega$ as $T\to\infty$.
+Indeed, after subtracting the ground energy from $K$, the spectral
+theorem gives $e^{-TK}1\to\ip{\Omega}{1}\Omega$ in $L^2(\nu)$. The
+coefficient is positive since $\Omega$ is positive. Thus the
+left-hand side of \eqref{eq:compact-jump-identity} tends to the
+vacuum Weyl functional at fixed model. This step uses ground-state
+simplicity and the spectral theorem.
+
+\subsection{Coarse data and their compact extensions}\label{sec:coarsedata}
+Let the physical coarse spacing be $b>0$, let $X\subset b\mathbb Z$
+be finite, and let $q,p$ on $X$ denote the real coarse coefficients.
+Under the $D4$ map the line smear for a coefficient vector $f$ is
+$\sum_{x\in X} f(x)\phi((\cdot-x)/b)$, where $\phi$ is supported
+in $[0,3]$. The circle version is its periodization. The refined
+mesh data have the same support bound $X+[0,3b]$ before
+periodization by \cite[(2.11)--(2.14)]{model}. Choose $\chi$ equal to
+one on a neighborhood of this interval and use the same $\chi,\zeta$
+in \eqref{eq:compact-jump-profile} for all models.
+
+With $r$ refinement steps, $\varepsilon=b2^{-r}$, and
+$k\in(2\pi/\ell)\mathbb Z\cap[-\pi/\varepsilon,\pi/\varepsilon)$, the
+physical Fourier coefficient of the mesh smear is
+\begin{equation}\label{eq:compact-jump-D4}
+ \varepsilon\sum_y f_{\varepsilon,\ell}(y)e^{-iky}
+     = b\sum_{x\in X} f(x)e^{-ikx}P_r(bk),\qquad
+       P_r(u)=\prod_{j=1}^r m_0(2^{-j}u).
+\end{equation}
+This follows by iterating the refinement map of
+\cite[(2.6)--(2.7)]{model}. The continuum coefficient is the
+same expression with $P_\infty=\widehat\phi$ and the whole frequency
+lattice or the real frequency line. With the normalized mask $m_0$ of \cite[(2.1)--(2.4)]{model}, the
+factorization
+\[
+ m_0(u)=\left(\frac{1+e^{-iu}}2\right)^2
+        \frac{1+\sqrt3+(1-\sqrt3)e^{-iu}}2
+\]
+gives, for $|u|\le\pi 2^r$,
+\begin{equation}\label{eq:compact-jump-D4-envelope}
+ |P_r(u)|\le C(1+|u|)^{-1-\eta/2},\qquad
+ \eta=2(1-\log_2\sqrt3)>0.
+\end{equation}
+The estimate is \cite[Lemma~2.1, (2.12)]{free}. The sine-product
+identity bounds the product of the unsquared cosines by
+$\min(1,\pi/|u|)$. Splitting the remaining factors at
+$\lceil\log_2\max(1,|u|)\rceil$ bounds their product by
+$C(1+|u|)^{\log_2\sqrt3}$. Passing to the infinite product gives the
+same envelope on the real line. In particular, the continuum smears
+are in $H^s$ for every $s<(1+\eta)/2$, so the momentum smears belong
+to the required space and are bounded. The continuum line unitary
+is in the local algebra of any larger interval by compact smooth
+approximation in the canonical field norms and strong continuity
+of the Weyl representation.
+
+We record the convergence that will be used with the local formulas.
+For $r,\ell\to\infty$ jointly, and also for the continuum circles
+as $\ell\to\infty$, the compact profile $H$, its regular source $J$,
+and the compact position smear $q$ have the following limits to the
+corresponding line data. Represent the compact periodic supports
+in a single chart and extend by zero. The profiles and position smears converge
+in $L^\infty$ after piecewise-constant interpolation of mesh values,
+the sources converge in $L^2(dt\,dx)$, and the energies converge.
+To see this, project the uncut extension to $|k|\le R$ and its
+complement. On the bounded frequency interval the mask products
+converge uniformly, the mesh dispersion
+$(m^2+4\varepsilon^{-2}\sin^2(\varepsilon k/2))^{1/2}$ converges uniformly
+to $(m^2+k^2)^{1/2}$, and the normalized sum $\ell^{-1}\sum_k$
+converges to $(2\pi)^{-1}\int dk$. Indeed the normalized number of
+summands on the bounded interval is bounded, and the limiting
+integrands are uniformly continuous there, uniformly on each compact
+space-time rectangle. These statements give uniform
+convergence on compact space-time rectangles of the low-frequency
+uncut extensions and each first time and spatial derivative used
+in $J$ or $E(H)$. For a mesh derivative the Fourier multiplier
+$(e^{\pm i\varepsilon k}-1)/\varepsilon$ converges uniformly on this
+interval to $\pm ik$. The same low-frequency argument applies to
+$q$. On the complementary frequencies,
+\eqref{eq:compact-jump-D4-envelope} bounds the absolute Fourier sums
+of the smears and their uncut extensions by $C(1+R)^{-\eta/2}$.
+Their first derivatives, in the integrated energy norm on each
+half, have squared tail bounded by
+$C\ell^{-1}\sum_{|k|>R}(1+|k|)^{-1-\eta}$, which is at most
+$C'(1+R)^{-\eta}$ uniformly for large $\ell$. Here the time integral
+of $e^{-2s\omega(k)}$ contributes $(2\omega(k))^{-1}$ and both
+$\omega(k)$ and the spatial gradient multipliers are bounded by
+$C(1+|k|)$. These high-frequency bounds hold for the real-frequency
+integral as well. Multiplying by the fixed cutoffs and using their
+commutator formulas gives the stated convergence of $J$ and of the
+energy terms. For the position smear the support bound keeps this
+uniform convergence local. The constants for these arguments may
+depend on $b,X,q,p$ and the fixed cutoffs.
+
+\section{Uniform estimates for the regulated free field and the interaction}
+\label{sec:joint-bulk}
+
+Work first in mass-one coordinates. The space direction is the line or a
+circle of circumference \(\ell\geq 1\), with either Lebesgue measure or
+mesh measure \(\varepsilon\sum_x\). Time ranges over the real line. In the discrete case, \(0<\varepsilon\leq 1\) and a circle has
+\(\ell/\varepsilon\) sites. Write \(dz\) for spacetime Haar measure and
+\(d(z,w)\) for the Euclidean quotient distance. In the space direction
+use the Laplacian or the nearest-neighbour generator
+\[
+ \Delta_\varepsilon f(x)=\varepsilon^{-2}
+          \bigl(f(x+\varepsilon)+f(x-\varepsilon)-2f(x)\bigr).
+\]
+All Wick orders in this subsection are relative to the free vacuum on
+the given line or spatial circle. In particular at nonzero mesh the
+reference variance is the covariance of the uncut time-zero field on
+the same spatial geometry.
+
+Let \(p_u(t,x)\) be the product heat density of the two axes. Define
+\begin{align*}
+ K_\rho(z)&=\frac1{\sqrt\pi}\int_{\rho^2}^\infty
+                  u^{-1/2}e^{-u}p_u(z)\,du,\qquad K=K_0,\\
+ G(z)&=\int_0^\infty e^{-u}p_u(z)\,du.
+\end{align*}
+The subordination integral for \(v^{-1/2}\) identifies \(K\) with the
+positive square-root kernel of the free covariance. More explicitly,
+positivity, the heat semigroup property and the identity
+\(\int_0^s[u(s-u)]^{-1/2}\,du=\pi\) give \(K*K=G\).
+For the discrete infinite line the heat density in space, relative to
+mesh measure, is the density of \(\varepsilon(N_+-N_-)\), where
+\(N_\pm\) are independent Poisson variables of mean
+\(u/\varepsilon^2\). Passing to a circle means periodizing this density.
+
+\paragraph{Uniform short-distance estimates.}
+The time heat density has supremum at most \(C u^{-1/2}\). The space
+heat density has the same bound on the line. In the discrete case
+Fourier inversion uses frequencies \(\lvert k\rvert\leq\pi/\varepsilon\)
+and the multiplier \(e^{-4u\varepsilon^{-2}\sin^2(\varepsilon k/2)}\).
+The inequality \(\sin(\varepsilon |k|/2)\geq\varepsilon |k|/\pi\)
+bounds the integral by a constant times \(u^{-1/2}\). On a circle
+Fourier inversion uses the sum with normalization \(\ell^{-1}\) at
+spacing \(2\pi/\ell\). A comparison of the decreasing Gaussian
+summands on the positive half-axis with their integral instead gives
+\(C(\ell^{-1}+u^{-1/2})\), uniformly for both spatial regulators.
+The two density factors have mass one. By interpolation, for
+\(1\leq s<\infty\) the product density therefore has \(L^s\) norm
+at most \(C_s u^{-(1-1/s)}\) for \(0<u\leq1\) and \(C_s\) for
+\(u\geq 1\). On either slice with the other coordinate held fixed,
+the corresponding bound has small-time exponent \(1-1/(2s)\).
+Minkowski's inequality in the heat integral proves
+\begin{align}
+ &\|K\|_1=1,\quad \|K\|_{4/3}\leq C,\quad
+       \|K-K_\rho\|_{4/3}\leq C\rho^{1/2}, \label{eq:joint-kern-ln}\\
+ &\|G-K_\rho*K_\rho\|_2\leq C\rho^{1/2},
+ \label{eq:joint-kern-covdiff}\\
+ &\|G\|_s+\sup_t\|G(t,\cdot)\|_s+\sup_x\|G(\cdot,x)\|_s
+      \leq C_s. \label{eq:joint-kern-slices}
+\end{align}
+The norms on the two slices use the corresponding spatial or temporal
+Haar measure. For the gain in \eqref{eq:joint-kern-ln} the integrand is
+bounded by \(C u^{-3/4}\). Equation \eqref{eq:joint-kern-covdiff}
+is Young's inequality applied to the difference of the convolutions.
+For \(0<\rho\leq1\) the reference variance satisfies
+\begin{align}
+ c_\rho:=\|K_\rho\|_2^2
+ &=\frac1\pi\int_{a,b\geq\rho^2}
+       \frac{e^{-(a+b)}}{\sqrt{ab}}p_{a+b}(0,0)\,da\,db
+ \leq C(1+\log(1/\rho)). \label{eq:joint-kern-ref}
+\end{align}
+For the bound split at \(a+b=1\) and integrate first at fixed
+\(a+b\), using the beta integral and the heat supremum. At a fixed
+positive mesh, the space density is also at most \(\varepsilon^{-1}\),
+so \(G(0,0)\) and hence \(\|K\|_2^2\) are finite. The value of \(K\)
+at the origin can have a logarithmic divergence in the small-time
+integral even at fixed mesh.
+It is the \(L^2\) kernel, using continuous time, that defines the
+Gaussian field. In the continuum all pointwise fields used below
+are defined with \(\rho>0\), and the uncut polynomials are limits of
+the smeared regularizations.
+
+\paragraph{Uniform remote bound.}
+Fix \(0<\nu<1\) and reduce the allowed positive mesh if necessary.
+Then, whenever \(d(z,0)\geq1\),
+\begin{equation}
+ K(z)\leq C_\nu e^{-\nu d(z,0)},\qquad
+ 0\leq K(z)-K_\rho(z)\leq C_\nu\rho e^{-\nu d(z,0)}.
+ \label{eq:joint-kern-remote}
+\end{equation}
+Here is a proof on the cover. Take \(\nu<\nu'<1\),
+\(b=\nu' z/|z|\), and tilt the two heat factors by \(b_t,b_x\).
+Their joint cumulant per unit heat time is
+\[
+ \Theta_\varepsilon=b_t^2+
+       2\varepsilon^{-2}(\cosh(\varepsilon b_x)-1)
+ \leq (\nu')^2+C_{\nu'}\varepsilon^2.
+\]
+In the continuum replace the second summand by \(b_x^2\). Choose
+\(\varepsilon\) small enough that \(1-\Theta_\varepsilon\) is bounded
+below by a positive constant. The tilted time density is Gaussian
+with mean \(2u b_t\). The tilted space walk has jump rates
+\(\varepsilon^{-2} e^{\pm\varepsilon b_x}\). The modulus of its
+characteristic function is
+\(e^{-4u\varepsilon^{-2}\cosh(\varepsilon b_x)
+\sin^2(\varepsilon k/2)}\), so its supremum as a density is at most
+\(C u^{-1/2}\). The same statement for tilted continuum space follows
+from the Gaussian formula. The joint tilted displacement \(Z_u\) has second moment at most
+\(Cu\) for \(0<u\leq1\). In space this follows from the walk mean
+\(2u\varepsilon^{-1}\sinh(\varepsilon b_x)\) and variance
+\(2u\cosh(\varepsilon b_x)\), or from the tilted continuum Gaussian.
+The time Gaussian has mean \(2ub_t\) and variance \(2u\).
+Convolve the tilted product density with itself at half-time and split
+its integration variable \(y\) according to whether \(|y|\geq|z|/2\)
+or \(|z-y|\geq|z|/2\). The tilted density at \(z\) is bounded by
+\[
+ 2\|p_{u/2}^{b}\|_\infty\,\mathbb P(|Z_{u/2}|\geq|z|/2)
+   \leq C|z|^{-2}\qquad(0<u\leq1),
+\]
+using the product supremum bound \(C/u\) and the second moment.
+For \(|z|\geq1\), the tilted subordination integrand is therefore at
+most \(Cu^{-1/2}\) at small \(u\) and integrably bounded at larger
+\(u\) by the mass margin.
+Undoing the tilt gives a factor \(e^{-\nu'|z|}\).
+Integrating over all heat times gives the first estimate on the
+cover, and integrating over \(0<u<\rho^2\) gives the second. For
+periodization, choose a representative \(x\in[-\ell/2,\ell/2]\).
+All covering images have distance at least \(d(z,0)\) and their
+spatial shifts satisfy \(|x+n\ell|\geq(|n|-1/2)\ell\) for
+\(n\ne0\). Pull out \(e^{-\nu d(z,0)}\) and sum the remaining
+exponential at rate \(\nu'-\nu\), uniformly for \(\ell\geq1\).
+
+\paragraph{Cells and localized Wick limits.}
+Partition each coordinate into intervals of lengths in \([1,2]\),
+using a fixed regular grid on the noncompact axes. On a circle an
+equal subdivision always exists, and for fixed windows along a
+sequence of growing circles one may keep any fixed grid there and
+fill the remaining interval of length at least 1 by equal pieces
+of lengths in \([1,2]\). For dyadic circumferences and mesh with
+fixed physical coarse spacing \(b\), one can instead use cells of
+side \(d_0=2^k b\) with \(md_0\in[1,2)\) before rescaling, because
+\(d_0\) divides each sufficiently large compatible circumference and
+each sufficiently fine spacing divides \(d_0\). The same time
+partition can be used throughout. The product cells \(Q_i\) have
+uniformly bounded Haar measure. Their centers have at most
+\(C(1+R)^2\) points in a quotient ball of radius \(R\), as seen by
+counting centers separated by at least 1 along each axis in the
+lifted coordinate displacement rectangle. Set \(N_i=\{j:d(i,j)\leq5\}\).
+A point in \(Q_i\) and a point in \(Q_j\) with \(j\notin N_i\)
+have distance at least 1.
+
+Let \(\xi\) be real white noise based on spacetime Haar measure.
+It has independent restrictions to the cells. For coefficients
+\(a_j\in[0,1]\), constant on each cell, put
+\(X_{a,\rho}(z)=\xi(a K_\rho(z-\cdot))\). At an interaction cell
+\(Q_i\) restrict to \(a_j=1\) on \(N_i\). If
+\(v_{a,\rho}(z)=\mathbb E X_{a,\rho}(z)^2\), then
+\[
+ \delta_{a,\rho}(z):=c_\rho-v_{a,\rho}(z)
+ =\int(1-a(y)^2)K_\rho(z-y)^2\,dy .
+\]
+Equation \eqref{eq:joint-kern-remote} and uniform cell growth give
+\(0\leq\delta_{a,\rho}\leq C\) and
+\(\lvert\delta_{a,\rho}-\delta_{a,\rho'}\rvert\leq C\rho\) for
+\(0\leq\rho'\leq\rho\leq1\), uniformly in \(z\in Q_i\). To see
+this directly bound the difference of squares of the kernels by
+\(C\rho e^{-2\nu d(z,y)}\) on \(a\ne1\) and integrate cellwise.
+This deficit remains finite at zero cutoff even when the ensemble
+variance itself is infinite.
+
+Let \(H_j(u;c)\) be generated by \(e^{tu-ct^2/2}\). For a real
+polynomial \(P\) of even degree \(2p\) with positive leading
+coefficient and a measurable \(0\leq\chi\leq1\), define
+\[
+ A_{i,a,\rho}=\int_{Q_i}\chi(z)\sum_{j=0}^{2p}P_j
+                         H_j(X_{a,\rho}(z);c_\rho)\,dz .
+\]
+For every \(q\geq2\), uniformly in \(a,i,\chi\) and the spatial
+regulators,
+\begin{equation}
+ \|A_{i,a,\rho'}-A_{i,a,\rho}\|_q
+       \leq C(q-1)^p\rho^{1/4}\qquad(0<\rho'\leq\rho\leq1).
+ \label{eq:joint-kern-uv}
+\end{equation}
+In particular the limits exist in all finite Gaussian \(L^q\).
+Here are the contraction details. Rewrite each Hermite with respect
+to the actual variance \(v_{a,\rho}(z)\) using the generating function.
+For the quartic this is exactly
+\[
+ H_4(X;c_\rho)=H_4(X;v_{a,\rho})
+              -6\delta_{a,\rho}H_2(X;v_{a,\rho})+3\delta_{a,\rho}^2.
+\]
+For a general polynomial the coefficients of each chaos after
+rewriting are polynomials in \(\delta_{a,\rho}\). They are uniformly
+bounded and their increments are \(O(\rho)\). At a fixed cutoff,
+the mixed Wick second moment of chaos order \(j\) is \(j!\) times
+the corresponding covariance to power \(j\), including at diagonal
+spatial lattice sites. It follows from \eqref{eq:joint-kern-slices}
+that discarding the coefficient increments costs \(O(\rho)\) in
+\(L^2\). For a chaos of order \(j\geq1\) with its coefficient held
+fixed, write \(C_{a;r,s}(z,w)\) for the covariance with kernel
+cutoffs \(r,s\) on the two entries. Positivity orders both crossed
+covariances between \(C_{a;\rho,\rho}\) and
+\(C_{a;\rho',\rho'}\). Hence the absolute value of the four-term
+increment integrand in Wick's isometry is bounded by
+\[
+ C_j(1+G(z-w))^{j-1}(G-K_\rho*K_\rho)(z-w).
+\]
+Indeed the larger covariance less the smaller is bounded by the
+last factor by removing \(a^2\leq1\) from the nonnegative
+convolution difference. For each fixed \(z\), Cauchy--Schwarz in
+\(w\in Q_i\), \eqref{eq:joint-kern-covdiff},
+\eqref{eq:joint-kern-slices} and the uniform volume bound give
+\(O(\rho^{1/2})\) after integration in \(z\). The zeroth chaos
+only has the coefficient increment. Taking square roots and using
+Gaussian hypercontractivity for chaos degree at most \(2p\) proves
+\eqref{eq:joint-kern-uv}. In particular no spatial coincidence site
+was deleted from a mesh sum. At fixed positive mesh the limit is
+ordinary vacuum Wick ordering since the full covariance variance is
+finite and \(K_\rho\to K\) in \(L^2\). In the continuum with full
+noise the limit is the usual Gaussian Wick integral. Indeed, for ordinary
+positive smooth mollifiers, convolved covariances tend to \(G\) away
+from coincidence and have locally bounded moments of every finite
+order by Jensen and \eqref{eq:joint-kern-slices}. At fixed positive
+\(\rho\) the mixed mollified covariance tends to \(K_\rho*K\), since
+\(K_\rho\) is bounded and \(K\) is integrable. Letting \(\rho\to0\)
+then gives \(G\) in local \(L^2\) by
+\eqref{eq:joint-kern-ln} and Young. Wick's isometry and Hölder show
+that the resulting smeared limits agree. This is the heat-cutoff
+version of the construction in \cite[Section~2.1]{journal}.
+
+\paragraph{Uniform local stability.}
+For \(q\geq1\) and \(\lambda\geq0\), uniformly including \(\rho=0\),
+\begin{equation}
+ \log\|e^{-\lambda A_{i,a,\rho}}\|_q
+     \leq C\lambda\bigl(1+\log(1+q\lambda)\bigr)^p.
+ \label{eq:joint-kern-nelson}
+\end{equation}
+For \(c\geq0\) the Wick polynomial with reference \(c\) is bounded
+below by \(-C(1+c)^p\). To verify this, set \(u=(1+c)^{1/2}y\),
+divide the polynomial by \((1+c)^p\), and note that its leading
+coefficient remains \(P_{2p}>0\) and all lower coefficients are
+uniformly bounded. Thus \eqref{eq:joint-kern-ref} gives
+\(A_{i,a,\rho}\geq-C(1+\log(1/\rho))^p\). For a large threshold \(s\)
+choose \(\rho_s=e^{-\eta s^{1/p}}\) with \(\eta>0\) small enough
+that this lower bound is at least \(-s/2\) for \(\rho\geq\rho_s\).
+For \(0\leq\rho<\rho_s\), apply \eqref{eq:joint-kern-uv} with
+\(q_s=\rho_s^{-1/(8p)}\geq2\) to the difference from the action
+with cutoff \(\rho_s\). Its norm is at most \(C\rho_s^{1/8}\), and
+Markov's inequality at level \(s/2\) gives, after increasing the
+minimum threshold,
+\[
+ \mathbb P(A_{i,a,\rho}<-s)\leq e^{-c_1e^{c_2s^{1/p}}}.
+\]
+For any \(u\geq0\) let \(T=C'(1+\log(1+u))^p\), with \(C'\) large enough
+that \(c_1e^{c_2s^{1/p}}\geq(1+u)s\) for \(s\geq T\). Such a choice
+exists by splitting the exponential into one factor dominating
+\(s\) and another dominating \(1+u\). Integrating the tail shows
+\(\mathbb E e^{u(A_{i,a,\rho})_-}\leq e^{uT}(1+u)\).
+Taking \(u=q\lambda\) proves \eqref{eq:joint-kern-nelson}. By H\"older
+and \(|e^{-x}-e^{-y}|\leq|x-y|(e^{-x}+e^{-y})\), the exponentials
+converge in every finite \(L^q\) under removal of the heat cutoff.
+They also converge as the coefficients converge coordinatewise in
+\([0,1]\), with the near coefficients fixed at one. At fixed cutoff
+this follows from \(L^2\) dominated convergence on the noise kernels
+and bounded Gaussian moments on the observation cell. The uniform
+cutoff estimate then removes the cutoff. These arguments preserve
+all finite products of cell weights by ordinary H\"older.
+
+\paragraph{Noise derivatives and activity bounds.}
+For a finite set \(T\subset N_i^c\) let
+\(\partial_T=\prod_{j\in T}\partial_{a_j}\). At positive heat cutoff,
+\begin{equation}
+ \|\partial_T A_{i,a,\rho}\|_q
+ \leq C(q-1)^p e^{-\nu\sum_{j\in T}d(i,j)},\qquad q\geq2,
+ \label{eq:joint-kern-deriv}
+\end{equation}
+and the derivative is zero for \(|T|>2p\). Indeed each derivative
+inserts the Gaussian direction \(Y_j(z)=\xi(1_{Q_j}K_\rho(z-\cdot))\),
+and differentiates a Hermite in its first argument. For \(z\in Q_i\),
+the scaled kernel of \(e^{\nu d(i,j)}Y_j(z)\) has fixed bounded
+supremum by \eqref{eq:joint-kern-remote} and the cell radius bound.
+The scaled direction has bounded variance, its covariance with any
+unscaled field is bounded by the kernel supremum times \(\|K\|_1\),
+and covariances between scaled directions are bounded by
+Cauchy--Schwarz. In the Gaussian generating functions for the
+squared norm of an integrated derivative, the remaining diagonal
+Wick coefficients are \(-\delta_{a,\rho}\), and the covariances
+between different variables are bounded by \(G(z-w)\). Extracting
+the finitely many coefficients and using
+\eqref{eq:joint-kern-slices} bounds the squared \(L^2\) norm with all
+directions scaled. Removing the scales and applying
+hypercontractivity gives \eqref{eq:joint-kern-deriv}. The argument
+also covers a polynomial of smaller degree in place of \(P\), and
+an arbitrary bounded smearing instead of \(\chi\), with the
+corresponding norm factor.
+
+For finite \(T\subset N_i^c\) let \(A_i(T)\) denote the regularized
+or limiting action when precisely the cells in \(N_i\cup T\) retain
+full noise. Define, for finite \(S\subset N_i^c\),
+\begin{align*}
+ D_{i,S}&=\sum_{T\subset S}(-1)^{|S|-|T|}(e^{-\lambda A_i(T)}-1),
+ &B_{i,S}&=N_i\cup S,\\
+ q_{i,S}&=Q\bigl(1+\max(\{5\}\cup\{d(i,j):j\in S\})\bigr)^4.
+\end{align*}
+Here \(B_{i,S}\) is the supporting set of independent noise cells.
+For \(0<\sigma<\nu\) and \(0\leq\lambda\leq1\), uniformly in the
+ultraviolet cutoff and all spatial regulators,
+\begin{equation}
+ \|D_{i,S}\|_{q_{i,S}}\leq C_\sigma\lambda
+                     e^{-\sigma\sum_{j\in S}d(i,j)}.
+ \label{eq:joint-kern-activity}
+\end{equation}
+For \(S\ne\varnothing\), first work at positive heat cutoff.
+Integrate the mixed derivative over \([0,1]^S\) by repeated use of
+the fundamental theorem of calculus. The chain rule gives the
+finite sum over set partitions
+\[
+ \partial_S e^{-\lambda A}=e^{-\lambda A}
+             \sum_{\pi\ \mathrm{partition\ of}\ S}
+                               \prod_{T\in\pi}(-\lambda\partial_T A).
+\]
+Use H\"older at \(2q\) for the exponential and \(2q|\pi|\) for each
+other factor. With \(s=|S|\) and \(L_S=\sum_{j\in S}d(i,j)\),
+\eqref{eq:joint-kern-nelson} and \eqref{eq:joint-kern-deriv} bound
+the result by
+\[
+ \lambda\exp\{-\nu L_S+C s\log((s+1)(q+1))
+                             +C(1+\log(q+1))^p\}.
+\]
+The term \(Cs\log\) includes the bound \(s^s\) on the number of
+partitions and the factor \(\lambda^{|\pi|}\leq\lambda\).
+By ordering the distinct cells by distance and using the uniform
+ball growth, \(s\leq C(1+L_S)^{2/3}\). Also
+\(q_{i,S}\leq C_Q(1+L_S)^4\). Thus the positive terms are \(o(L_S)\),
+which leaves \eqref{eq:joint-kern-activity} for any fixed
+\(\sigma<\nu\) upon changing the constant. With \(S\) empty, use
+\(|e^{-\lambda x}-1|\leq\lambda|x|(1+e^{-\lambda x})\)
+and the same two estimates at fixed exponent. Uniform regularization
+removal gives the limiting activity bound.
+
+Choose \(Q\) large enough that the uniform sum
+\(Q^{-1}\sup_x\sum_i(1+d(i,x))^{-4}\) is at most \(1/2\).
+For any chosen family at distinct centers, the reciprocal exponents
+of the factors using a fixed noise cell sum to at most \(1/2\).
+Indeed, if \(x\in B_{i,S}\), its distance to \(i\) is at most the
+maximum in \(q_{i,S}\). The same statement with bound \(3/4\) allows
+up to two marks of exponent 8. Successive H\"older inequalities in
+each independent noise cell therefore bound the expectation of the
+absolute product by the product of the full assigned norms. For
+any \(0<\kappa<\sigma\), moreover,
+\begin{equation}
+ \sup_x\sum_{(i,S):\,x\in B_{i,S}}
+  C_\sigma\lambda e^{-\sigma\sum_{j\in S}d(i,j)}
+       e^{\kappa\operatorname{diam}(B_{i,S})+3|B_{i,S}|}
+       \leq C_{\sigma,\kappa}\lambda.
+ \label{eq:joint-kern-site}
+\end{equation}
+The diameter is at most \(10+\sum_{j\in S}d(i,j)\). Reserving
+half the difference \(\sigma-\kappa\), write
+\(\delta=(\sigma-\kappa)/2\) and sum over far sets using
+\(\prod_{j\notin N_i}(1+e^3 e^{-\delta d(i,j)})\leq C_\delta\)
+by uniform ball growth. If \(x\in N_i\), there are uniformly
+boundedly many centers \(i\). Otherwise the reserved exponent pays
+\(e^{-\delta d(i,x)}\), summable in \(i\) uniformly. This proves
+\eqref{eq:joint-kern-site}, the bulk smallness estimate for the
+rooted-tree summation in \cite[Section~2.2]{journal}.
+
+Returning to physical mass \(m\), use \(z'=mz\),
+\(\varepsilon'=m\varepsilon\), and \(\ell'=m\ell\). The Haar
+measure scales by \(m^{-2}\), including in the semidiscrete case.
+The covariance obeys \(G_m(z)=G_1(mz)\) with the indicated rescaled
+geometry, and the square-root kernel obeys \(K_m(z)=mK_1(mz)\).
+White noise with this scaling therefore yields the same
+finite-dimensional field covariances and Wick reference. The source
+and data transform as \(J'(z')=m^{-2}J(z'/m)\),
+\(q'(x')=m^{-1}q(x'/m)\), and \(H'(z')=H(z'/m)\).
+The coupling multiplying the mass-one action is \(\lambda/m^2\).
+Thus for a fixed polynomial and fixed choice of exponents the bulk
+smallness condition has a threshold of the form \(c_Pm^2\),
+uniformly for sufficiently small \(m\varepsilon\) and spatial
+circumference \(m\ell\geq1\). The dimensionless constants do not
+involve the physical coarse grid spacing.
+
+\section{Local insertions and truncation of the interaction}\label{sec:local-insertions}
+
+Work first with a finite spacetime action on the plane or the
+spatial cylinder. The same proof applies with the periodic spatial
+mesh and its spacing-weighted counting measure. Use the independent
+white-noise cells above, their center metric $d$, and the near sets
+$N_i$. We use the uniform polynomial derivative, ultraviolet and
+cell stability bounds from the kernel estimates and the connected
+expansion of \cite[Section~2]{journal}. Fix $0<\kappa<\sigma<\nu$,
+where $\nu$ is an available uniform exponent for the remote kernel.
+All periods and meshes below are in the range of those bounds.
+Here $\Phi_0(q)$ is the position test on the time-zero slice and
+$\Phi(J)$ is the spacetime test of Section~\ref{sec:compact-jump}.
+
+Let $D$ be a fixed bounded spacetime region containing the supports
+of $H$, $J$ and the time-zero smearing $q$, where $H$ is real and
+bounded and $J,q$ are real and square integrable in spacetime and
+on the slice, respectively. All sizes of $D$ are fixed in physical
+coordinates. For a finite profile $0\le h\le1$ let $h^-=h\mathbf1_{D^c}$.
+Define the two observables
+\begin{equation}\label{eq:cavity-marks}
+ \begin{split}
+ F_h&=\exp\left(i\Phi_0(q)-\Phi(J)
+       -\lambda\int_D h(z){:}(\Phi(z)+H(z))^4{:}\,dz\right),\\
+ F_h^0&=\exp\left(-\lambda\int_D h(z){:}\Phi(z)^4{:}\,dz\right).
+ \end{split}
+\end{equation}
+Here and below the notation $dz$ includes the spacing-weighted spatial
+counting measure on the mesh. The Wick reference is the native
+stationary vacuum covariance throughout. The estimates hold for
+arbitrary $h|_D$ in $[0,1]$.
+We allow constants to depend on $D$ and upper bounds on
+$\|H\|_\infty$, $\|J\|_2$, $\|q\|_2$, but the coupling threshold will
+be independent of these data.
+
+\begin{lemma}\label{lem:cavity-local}
+There is a common $\lambda_0>0$ such that, for $0\le\lambda<\lambda_0$,
+$F=F_h$ or $F_h^0$ has uniformly bounded expectation under any finite
+unshifted bulk profile $b$, $0\le b\le1$. If $\obs$ contains the centers
+of the cells meeting the supports of the terms in $F$, and
+$P_i(v)=\int_{Q_i}v(z){:}\Phi(z)^4{:}\,dz$, then
+\begin{equation}\label{eq:cavity-cov}
+ \big|\operatorname{Cov}_{b}(F,P_i(v))\big|
+   \le C_D\|v\|_{L^2(Q_i)}e^{-\kappa d(i,\obs)}.
+\end{equation}
+The same one-mark estimate bounds $|\mathbb E_b P_i(v)|$ by
+$C\|v\|_{L^2(Q_i)}$. Both assertions also hold with any Wick power
+of order at most four in $P_i(v)$. All expectations are with
+respect to the normalized Euclidean measures. No disjointness of
+the insertion and bulk supports is required.
+\end{lemma}
+
+\begin{proof}
+Write $\obs$ for a nonempty finite set of observation centers for $F$.
+Centers not otherwise needed can be included, and its cardinality is
+uniformly bounded for a fixed $D$. At kernel cutoff $\rho$ write
+$X_{a,\rho}(z)=\xi(aK_\rho(z-\cdot))$, with the mask $a_j=1$ on
+$N_{\obs}=\bigcup_{i\in\obs}N_i$. As in the bulk calculation, use the
+unmasked Wick constant $c_\rho=\|K_\rho\|_2^2$ even for masked
+fields. Indeed the relative-ordering coefficients are given by
+\[
+ \begin{split}
+ \exp\left(tx-c_\rho t^2/2\right)
+ &=\exp\left(tx-\mathbb E X_{a,\rho}(z)^2t^2/2\right)
+      \exp\left(-\delta_{a,\rho}(z)t^2/2\right),\\
+ \delta_{a,\rho}(z)&=c_\rho-\mathbb E X_{a,\rho}(z)^2.
+ \end{split}
+\]
+For $z$ in a cell with center in $\obs$, the deficit integral has only
+remote cells. It is uniformly bounded and its ultraviolet increment
+has the remote cutoff bound from the kernel estimates. The Wick
+binomial expresses $H_4(X_{a,\rho}+H;c_\rho)$ as a sum of orders
+$0,\ldots,4$ with bounded deterministic coefficients. In particular
+its leading coefficient is still one. The local polynomial estimates
+therefore give the cell stability and convergence for the action
+in \eqref{eq:cavity-marks} with constants depending on
+$\|H\|_\infty$. This uses the pointwise lower bound
+$H_4(u;c_\rho)\ge-6c_\rho^2$ for all real $u$, which also holds at
+$u=X_{a,\rho}+H$. The negative-tail argument of
+\cite[Lemma~2.2]{journal} uses this lower bound, the logarithmic
+variance estimate and the ultraviolet comparison and is unchanged
+for the bounded coefficients in the Wick binomial. A finite product
+of the cell exponentials consequently has every finite Gaussian
+$L^r$ norm bounded, by ordinary H\"older with an exponent multiplied
+by the number of cells meeting $D$.
+
+Write $Y_{a,\rho}=\Phi_{a,\rho}(J)$ and
+$Y^0_{a,\rho}=\Phi_{a,\rho}(0,q)$. For the area source,
+\[
+ \operatorname{Var}Y_{a,\rho}
+   =\|a(K_\rho*J)\|_2^2\le\|K\|_1^2\|J\|_2^2
+\]
+by convolution and $|a|\le1$. The slice source has the corresponding
+uniform variance bound $C\|q\|_2^2$, since in the heat representation the
+$L^2$ norm of the representing integrand
+$p_u^t\otimes P_u^x q$ is at most
+$C(u^{-1/4}+1)\|q\|_2$ by temporal heat bounds and the spatial heat
+contraction. Multiplying by the mask can only reduce the norm.
+Integrating from $0$ to $\rho^2$ against
+$e^{-m^2u}\,du/\sqrt{\pi u}$ also shows convergence of the slice
+source in $L^2$ uniformly in masks. The area source converges by
+$\|K-K_\rho\|_1\to0$. Both then converge in each finite Gaussian
+$L^r$. The Gaussian formula for exponential moments gives
+\(\|e^{-Y_{a,\rho}}\|_r=\exp(r\operatorname{Var}Y_{a,\rho}/2)\).
+H\"older, the cell bounds and $|e^{iY^0_{a,\rho}}|=1$ give a uniform
+finite $L^r$ bound for $F_{h,a,\rho}$ at each fixed $r$. The limit
+as $\rho\downarrow0$, and subsequently as the available noise cells
+exhaust the geometry, holds in each finite $L^r$. For instance the
+exponential difference inequality for real exponents and the
+Lipschitz bound for the phase reduce this to the stated convergence
+of the action and sources in $L^{2r}$ and H\"older with higher
+exponential moments. Noise exhaustion can first be done at fixed
+positive cutoff by convergence of the kernels in $L^2$.
+
+Set $F_{h,a,\rho}=e^{B_a}$ for the indicated complex exponent. For
+nonempty $T\subset N_{\obs}^c$ write
+$\partial_T=\prod_{j\in T}\partial_{a_j}$. The multilinear
+coefficient calculation for the quartic and the remote kernel
+bound give
+\begin{equation}\label{eq:cavity-derivative}
+ \|\partial_T B_a\|_r\le C_D(r-1)^2
+           e^{-\nu\sum_{j\in T}d(j,\obs)},\qquad r\ge2.
+\end{equation}
+To see the role of the two sources, their first derivatives are
+centered Gaussians. The representing kernels are restricted to
+$Q_j$ and have $L^2$ norm at most
+$C e^{-\nu d(j,\obs)}(\|q\|_1+\|J\|_1)$, by the remote supremum
+bound and bounded cell measure. The source $L^1$ norms are bounded
+by the support volumes and the specified $L^2$ norms. Their
+higher derivatives vanish. For the quartic, differentiation with
+respect to $a_j$ inserts the Gaussian direction with kernel
+$\mathbf1_{Q_j}K_\rho(z-\cdot)$ and lowers the order of the
+Hermite polynomial by one. Scaling that kernel by $e^{\nu d(j,i)}$
+for the cell $Q_i$ of $z$ makes its variance and all covariances
+with unscaled fields bounded, the latter by $C\|K\|_1$. The
+unscaled Wick contractions have off-diagonals bounded by the local
+moments of $G$, and the unmasked ordering contributes only the
+bounded deficit above. Polynomial coefficient extraction and
+Gaussian hypercontractivity give \eqref{eq:cavity-derivative},
+after summing over the finitely many cells meeting $D$ and using
+$d(j,i)\ge d(j,\obs)$.
+
+For finite $S\subset N_{\obs}^c$, let $D_{F,S}$ be the M\"obius difference
+of $F[a]$ over noise coefficients in $S$, with the near coefficients
+one and all other coefficients zero. At finite cutoff this is the
+integral of $\partial_S e^{B_a}$ over $[0,1]^S$. The partition
+formula for the derivative is
+\[
+  \partial_S e^{B_a}=e^{B_a}\sum_{\pi}\prod_{T\in\pi}\partial_T B_a,
+\]
+with $\pi$ ranging over partitions of $S$. Use H\"older with
+exponent $16$ for $e^{B_a}$ and $16|\pi|$ for each derivative
+factor. Put $s=|S|$ and $L_S=\sum_{j\in S}d(j,\obs)$. The number of
+partitions is at most $s^s$, so for $s\ge1$
+\[
+ \|D_{F,S}\|_8\le C_D\exp[-\nu L_S+C_D s\log(s+1)].
+\]
+The ball count about $\obs$ is at most $C|\obs|(1+r)^2$. Thus, except
+for bounded $s$, at least $s/2$ of the sites have distance at least
+$c\sqrt{s/|\obs|}$ from $\obs$. This gives
+$s\le C_{\obs}(1+L_S)^{2/3}$ and the bound
+\begin{equation}\label{eq:cavity-mark-activity}
+ \|D_{F,S}\|_8\le C_{D,\sigma}e^{-\sigma L_S}.
+\end{equation}
+The case $S=\varnothing$ uses the direct moment bound. The limit
+at cutoff zero inherits \eqref{eq:cavity-mark-activity} by the
+convergence above. The proof for $F_h^0$ has the sources and shift
+set to zero.
+
+We give the site-sum and rooting details for the use of
+\eqref{eq:cavity-mark-activity} in the connected expansion. Give the
+two insertion types independent scalar parameters $u_1,u_2$. The
+composite mark is one type, including every term of its exponent.
+The polynomial $P_i(v)$ is a second type with support centers
+$\obs_2=\{i\}$. Its activities have $L^8$ bound
+$C\|v\|_2 e^{-\sigma\sum_{j\in S}d(j,\obs_2)}$ by the polynomial
+noise derivative estimate. For $v\in L^2(Q_i)$ the squared norm
+after extraction of the scaled directions is bounded by the pairing
+of $|v|$ with a kernel bounded by $C(1+G(z-w))^4$ applied to
+$|v|$. The row and column integrals on the cell are bounded by
+\eqref{eq:joint-kern-slices}, so the pairing is bounded by
+$C\|v\|_2^2$. The same majorant applies to every lower order
+by the finite contraction formula. Normalize the mark by $\|v\|_2$ if nonzero.
+The ordinary bulk label $(i,S)$ has support $N_i\cup S$ and the
+uniform bound
+$C\lambda e^{-\sigma\sum_{j\in S}d(j,i)}$ at its cell-dependent
+H\"older exponent. The independent-noise H\"older estimate applies
+to distinct ordinary centers and these two marks. The ordinary
+reciprocal exponents sum to at most $1/2$ at any fixed noise cell,
+and the marked ones add at most $1/4$. The estimate uses
+unconditional $L^r$ norms and does not require the noise support
+of a polynomial mark to be disjoint from the noise support of
+the composite mark. Two labels of the same type share their
+near cells, so they cannot occur in distinct compatible components.
+
+For a label $\alpha$ let $b_\alpha$ be its activity-norm majorant
+including its marked source if any, and let $r_\alpha$ be its
+support diameter in the pseudometric collapsing each marked
+center set. Its support $B_\alpha$ is the corresponding near set
+union $S$, and $r_\alpha\le 2R_0+\sum_{j\in S}d(j,\obs_\alpha)$ for
+the near radius $R_0$ and its center set $\obs_\alpha$. Reserving
+part of $\sigma-\kappa$ to sum over a designated remote cell if
+needed, the sum of all possible other remote subsets is bounded
+by $\prod_j(1+e^3 e^{-c d(j,\obs_\alpha)})\le\exp(C|\obs_\alpha|)$.
+The uniform ball count and the fixed number of marked types yield
+\[
+ \sup_x\sum_{\alpha:\,x\in B_\alpha}
+  b_\alpha e^{\kappa r_\alpha+3|B_\alpha|}
+ \le C\lambda+C_1|u_1|+C_2|u_2|.
+\]
+Choose the bulk allowance at most $1/12$ by taking
+$\lambda<\lambda_0$ independently of $C_1,C_2$, and each source
+radius so that its allowance is at most $1/12$. The two rooted tree
+bounds in \cite[Section~2.2]{journal}, first for forming connected
+polymers and then for their Ursell coefficients, give an absolute
+sum at most $1/4$ for connected tuples meeting a specified cell
+when activities are weighted by $e^{\kappa r_\alpha}$. Explicitly,
+for a fixed root a tree sum with vertex majorants $y_a$ is bounded
+by $y_a e^{|B_a|}$ when
+$\sup_x\sum_{a:\,x\in B_a}y_a e^{|B_a|}\le1$. Forming polymers uses
+$y_\alpha=b_\alpha e^{\kappa r_\alpha+2|B_\alpha|}$ and leaves a
+polymer site sum bounded by $1/4$ with the weight
+$e^{2|B_\Gamma|}$. Applying the tree sum to the polymers and
+marking a root occurrence meeting the specified cell proves the
+claimed connected sum. The doubled polymer bound also converges,
+so the rooted series is the logarithm of the finite-noise
+partition function on these source discs.
+
+The coefficient of $u_1$ is the normalized one-mark expectation.
+The coefficient of $u_1u_2$ is the bilinear covariance. Every
+contributing tuple meets any chosen near cell of the first mark.
+For the covariance it connects the two center sets. Collapsing
+within each set leaves their mutual distance unchanged. Following
+a chain of intersecting supports between the two gives a sum of
+their diameters at least $d(i,\obs)$. Hence the unweighted coefficient
+pays $e^{-\kappa d(i,\obs)}$. Divide the corresponding absolute
+bounds by the chosen source radius or their product and restore
+$\|v\|_2$. This gives the asserted bounds. Taking the ultraviolet
+and noise-horizon limits in the finite-volume normalized
+expectations uses H\"older as above for the finitely many bulk
+factors and the two marks, and positivity of the unmarked partition
+function. This is the same coefficient identification as in
+\cite[Section~2.2]{journal}.
+\end{proof}
+
+Let $h_R=h\mathbf1_{\{d(z,0)\le R\}}$ and take $R$ large enough
+that this window contains $D$ and the associated cells. For the
+line and the cylinder the radius is in the corresponding
+spacetime metric about the insertion. Then $F_{h_R}=F_h$ and
+$F^0_{h_R}=F^0_h$. Interpolate linearly between $h^-$ and $h_R^-$.
+The derivative of the expectation of either fixed insertion is a
+sum of covariances with $-\lambda P_i((h_R^--h^-)|_{Q_i})$.
+Differentiation is valid by H\"older, since action differences are
+finite sums of Wick integrals with all finite moments and at each
+fixed volume the negative action exponentials and the marks have
+all finite moments. One can dominate the endpoint interpolants by
+the sum of the two endpoint exponentials as in
+\cite[Theorem~1.1]{companion}. The summands vanish for cells fully
+inside the window. Their smearing norms are bounded by the square
+root of the cell measure. By \eqref{eq:cavity-cov}, ball counting
+and the bounded distance of $\obs$ from the origin, for any
+$0<\kappa'<\kappa$,
+\begin{equation}\label{eq:cavity-window}
+ \left|\mathbb E_{h^-}F_h-\mathbb E_{h_R^-}F_h\right|
+ +\left|\mathbb E_{h^-}F_h^0-\mathbb E_{h_R^-}F_h^0\right|
+ \le C_D e^{-\kappa' R} .
+\end{equation}
+This does not require disjoint center sets at small $R$, and the
+constant is independent of the total extent of the finite action.
+
+The unphased denominator satisfies
+\begin{equation}\label{eq:cavity-denominator}
+ \mathbb E_{h^-}F_h^0
+  \ge\exp\left[-\lambda\mathbb E_{h^-}\int_D h{:}\Phi^4{:}\right]
+  \ge c_D>0 .
+\end{equation}
+The first step is Jensen's inequality. For the second, apply the
+ordinary one-polynomial-mark bound in each of the finitely many
+cells meeting $D$, with smearing $h\mathbf1_D$. The same lower
+bound holds for the truncated profile. The corresponding complex
+numerators are uniformly bounded by Lemma~\ref{lem:cavity-local}.
+
+The jump identity gives the normalized slab matrix element as
+\begin{equation}\label{eq:cavity-ratio}
+ e^{-E(H)/2}\frac{\mathbb E_{h^-}F_h}{\mathbb E_{h^-}F_h^0} .
+\end{equation}
+Indeed, after the jump shift the numerator before normalization
+has the exterior factor $e^{-U(h^-)}$ and the factor $F_h$.
+The unshifted normalizer is exactly $Z(h^-)\mathbb E_{h^-}F_h^0$.
+The same ratio identity holds for any finite profile in the
+Euclidean functional. Equations \eqref{eq:cavity-window} and
+\eqref{eq:cavity-denominator} show that replacing $h$ by $h_R$
+changes the ratio by at most $C_D e^{-\kappa'R}$. The free factor
+$e^{-E(H)/2}\le1$ preserves this bound.
+
+\section{Removal of the regulators in a bounded window}
+\label{sec:window-convergence}
+
+We record the local convergence needed after the interaction has been
+restricted to a fixed bounded window. The Euclidean time direction is
+open throughout this subsection. Let
+\(\mathcal Y_{\varepsilon,\ell}=\mathbb R\times(\varepsilon\mathbb Z/\ell\mathbb Z)\)
+for positive mesh \(\varepsilon\) and spatial period \(\ell\in \varepsilon\mathbb N\),
+with measure \(dt\,\varepsilon\sum_x\). For \(\varepsilon=0\) use the continuum
+circle and Lebesgue measure. The notation \(\ell=\infty\) denotes
+the corresponding unperiodized space. Write \(\mu_{\varepsilon,\ell}\) for
+the centered free Gaussian law whose covariance is
+\(G_{\varepsilon,\ell}=(-\partial_t^2-\Delta_{\varepsilon}+m^2)^{-1}\), where
+\(\Delta_0=\partial_x^2\). Since time is open, its time-zero
+covariance is exactly \((2\sqrt{m^2-\Delta_{\varepsilon}})^{-1}\). Thus the
+Wick convention is the actual spatial-volume vacuum convention,
+including at finite \(\ell\).
+
+For \(\varepsilon>0\), lift a function on the spatial mesh to the function that
+is constant on \([x-\varepsilon/2,x+\varepsilon/2)\) with value at \(x\). We use the
+same notation for this lift in deterministic norms and choose a common
+bounded rectangle containing the supports and their lifts. It is
+embedded in one period for all sufficiently large \(\ell\). For
+\(\varepsilon=0\) the lift is the function itself. Integration of an exact
+lattice product against the lattice measure equals integration of its
+lift. Assume that the lifts of the real data \(q_{\varepsilon},J_{\varepsilon}\) converge
+strongly to \(q,J\) in spatial and spacetime \(L^2\), respectively,
+and all their lifts have fixed compact supports. Let \(h_{\varepsilon},H_{\varepsilon}\) be
+real, uniformly bounded, compactly supported spacetime data whose
+lifts converge strongly in \(L^2\) to \(h,H\), with \(h_{\varepsilon}\ge0\).
+In the application \(h_{\varepsilon}\) is the product of the spatial
+profile with the indicator of a fixed window \(W\), and
+\(H_{\varepsilon}\) vanishes outside its central region \(D\). The
+formulation in terms of lifted \(L^2\) convergence also covers other
+window conventions. In particular a rectangle has this convergence
+since only the spatial boundary strips differ. More generally, for
+a bounded window with boundary of Lebesgue measure zero, the lifted
+indicator converges pointwise away from the boundary and in \(L^2\)
+by dominated convergence. This includes the fixed Euclidean balls.
+For a general
+measurable coefficient one may take its spatial cell averages, which
+converge in \(L^2\) by density of smooth functions and contraction of
+averaging. Pointwise sampling of a general measurable coefficient
+would require its own convergence argument.
+
+For \(\lambda\ge0\) fixed define the two actions by
+\begin{equation}\label{eq:window-unreg-actions}
+ U^{H}_{\varepsilon,\ell}=\lambda\int h_{\varepsilon}(z){:}(\Phi(z)+H_{\varepsilon}(z))^4{:}\,dz,
+ \qquad
+ U^{0}_{\varepsilon,\ell}=\lambda\int h_{\varepsilon}(z){:}\Phi(z)^4{:}\,dz.
+\end{equation}
+Here and below the notation \(dz\) uses the measure of the stated
+geometry. We prove that, as \(\varepsilon\to0\), \(\ell\to\infty\), the ratio
+\begin{equation}\label{eq:window-ratio}
+ \frac{\mathbb E_{\varepsilon,\ell}
+   \left[e^{i\Phi_0(q_{\varepsilon})-\Phi(J_{\varepsilon})}e^{-U^H_{\varepsilon,\ell}}\right]}
+ {\mathbb E_{\varepsilon,\ell}\left[e^{-U^0_{\varepsilon,\ell}}\right]}
+\end{equation}
+converges to the same ratio on the plane with limiting data. The
+claim also holds for \(\varepsilon=0\) and \(\ell\to\infty\), or on the fixed
+plane when only the data change.
+
+\paragraph{Uniform ultraviolet control.}
+Let \(A=-\partial_t^2-\Delta_{\varepsilon}+m^2\) and write
+\(K=A^{-1/2}\) for its convolution kernel. Let \(K_\rho\) use the
+heat representation of \(K\) with heat times \(u\ge\rho^2\), where
+\(0<\rho\le1\). Use white noise for each geometry individually and
+write \(\Phi_\rho=K_\rho*\xi\) in that geometry. Let
+\(c_\rho=\|K_\rho\|_2^2\), and in the regularized actions replace
+\(\Phi\) by \(\Phi_\rho\) and use the Wick constant \(c_\rho\).
+Each geometry has its own free Gaussian law.
+
+Equations \eqref{eq:joint-kern-uv} and \eqref{eq:joint-kern-nelson},
+with full noise, give the estimates needed in the fixed window.
+Divide the nonnegative weight by the maximum of one and its common
+supremum bound, and multiply the coupling by the same number in
+these local estimates.
+For the shifted quartic, expand in the deterministic bounded function
+$H_{\varepsilon}$ with the Wick binomial. The UV comparison applies to each of
+the finitely many terms with its bounded coefficient. At heat cutoff
+$\rho$ the shifted integrand is bounded below by
+$-6c_\rho^2 h_{\varepsilon}$ before multiplication by $\lambda$. Thus the
+negative-tail proof in Section~\ref{sec:joint-bulk} also applies to
+this action. In particular at every finite $s\ge2$,
+\begin{equation}\label{eq:window-action-error}
+ \|U_{\rho'}-U_\rho\|_s\le C_W(s-1)^2\rho^{1/4},
+ \qquad \sup_{\rho,\varepsilon,\ell}\|e^{-U_\rho}\|_s<\infty
+ \quad (0\le\rho'\le\rho\le1),
+\end{equation}
+for either action, with fixed $m,\lambda,W$ and uniform data bounds.
+The second inequality follows for the entire window by H\"older
+over its finitely many cells.
+
+These action limits use the Hamiltonian Wick powers. For a positive
+fixed lattice mesh the free variance is finite and
+\(c_\rho\) tends to the actual vacuum constant of \cite{model}.
+For the continuum spatial circle one can compare directly with the
+spatial mode cutoffs of \cite{V3}. In a fixed free law let \(P_n\)
+be the one-particle projection onto the retained spatial modes,
+acting also on spacetime white noise. The orthogonal projection of
+its \(j\)-th Gaussian chaos acts on the kernel of a Wick monomial as
+\(P_n^{\otimes j}\). Project the heat-regularized monomial and let
+\(\rho\downarrow0\). For fixed \(n\) this first limit gives the
+finite-mode vacuum Wick monomial because its diagonal variance is
+finite. More explicitly, on the finite set of spatial modes the
+squared multiplier \((\nu^2+m^2+k^2)^{-1}\) is integrable in the
+continuous temporal frequency \(\nu\), giving pointwise Gaussian
+\(L^s\) convergence of the fields and convergence under the bounded
+smearing. Since \(P_n\to I\) strongly, the projections on each
+finite chaos converge strongly, identifying the heat limit with the
+mode-cutoff limit. The shift does not affect this argument by the
+Wick binomial. The same comparison on the plane with a finite
+spatial frequency band, or the covariance comparison of
+\cite{journal}, identifies its ordinary plane Wick powers.
+
+For the linear tests let \(M_\rho(\Lambda)=\pi^{-1/2}
+\int_{\rho^2}^\infty u^{-1/2}e^{-u\Lambda}\,du\). It satisfies
+\[
+ 0\le\Lambda^{-1/2}-M_\rho(\Lambda)
+   \le \min(2\rho/\sqrt\pi,\Lambda^{-1/2}).
+\]
+The uniform multiplier bound gives
+\[
+ \|(\Phi-\Phi_\rho)(J_{\varepsilon})\|_{L^2(\mu_{\varepsilon,\ell})}
+                      \le C\rho\|J_{\varepsilon}\|_2 .
+\]
+For a sharp-time spatial test the square of
+the multiplier difference is integrated in the open temporal
+frequency \(\nu\). Uniformly in the spatial frequency this integral
+is at most \(C\rho\), by integrating
+\(\min(C\rho^2,\nu^{-2})\). Consequently
+\begin{equation}\label{eq:window-phase-error}
+ \| (\Phi-\Phi_\rho)_0(q_{\varepsilon})\|_{L^2(\mu_{\varepsilon,\ell})}
+       \le C\rho^{1/2}\|q_{\varepsilon}\|_2 .
+\end{equation}
+The operators defining the unregularized covariances also give
+\(\mathbb E|\Phi(J_{\varepsilon})|^2\le m^{-2}\|J_{\varepsilon}\|_2^2\) and
+\(\mathbb E|\Phi_0(q_{\varepsilon})|^2\le (2m)^{-1}\|q_{\varepsilon}\|_2^2\).
+
+\paragraph{Convergence at fixed heat cutoff.}
+The covariance of the regularized field has Fourier multiplier
+\(M_\rho(\nu^2+\gamma_{\varepsilon}(k)^2)^2\), where
+\(\gamma_{\varepsilon}(k)^2=m^2+4\varepsilon^{-2}\sin^2(\varepsilon k/2)\) on the Brillouin zone
+and \(\gamma_0(k)^2=m^2+k^2\). The spatial Fourier measure is
+\(\ell^{-1}\sum_{k\in(2\pi/\ell)\mathbb Z}\) restricted to that zone
+in the discrete case, and \(dk/(2\pi)\) if \(\ell=\infty\).
+The temporal Fourier measure is \(d\nu/(2\pi)\). For fixed \(\rho\),
+\(M_\rho(\Lambda)\le\sqrt2\Lambda^{-1/2}e^{-\rho^2\Lambda/2}\).
+The dispersion comparison used above therefore bounds the multiplier
+by \(C_{\rho,m}e^{-d_{\rho,m}(\nu^2+k^2)}\), uniformly on the bands.
+The integrals and Riemann sums of this bound and its moments are
+uniformly bounded, and their tails vanish uniformly as the frequency
+cutoff grows. On compact frequency rectangles the dispersions converge
+uniformly, and the spatial sums converge to the Fourier integral as
+\(\ell\to\infty\). This proves local uniform convergence of the covariance
+and its diagonal, allowing the arguments to move by \(O(\varepsilon)\).
+It also proves the same statement for the continuum finite-volume
+family. With fixed plane geometry there is no covariance limit to take.
+
+To pass from this covariance convergence to integrated actions, we
+use finite partitions of a common rectangle and of a common spatial
+interval, of mesh at most \(\delta\). In each part choose a representative,
+rounded to the spatial grid when \(\varepsilon>0\). The uniform Fourier moment
+bound, the inequality \(|e^{iu}-e^{iv}|\le|u-v|\), and Gaussian
+moment equivalence give, for every fixed finite \(s\ge2\),
+\[
+ \|\Phi_\rho(z)-\Phi_\rho(w)\|_{L^s(\mu_{\varepsilon,\ell})}
+       \le C_{s,\rho}|z-w|.
+\]
+In the step extension this bound applies with the additional spatial
+rounding error at most \(\varepsilon\). For each \(j\le4\), the same bound with
+constant \(C_{s,\rho,j}\) holds for the increment of
+\(H_j(\Phi_\rho(z);c_\rho)\). Indeed, factor the polynomial
+increment by the field increment and use H\"older with uniform
+Gaussian moments and bounded regularized diagonals. Therefore, for a
+coefficient \(b_{\varepsilon}\) supported in the common window, replacing the
+random integrand by its value at the representative of each part
+costs in \(L^s(\mu_{\varepsilon,\ell})\) at most
+\begin{equation}\label{eq:window-partition-error}
+ C_{s,\rho,j}(\delta+\varepsilon)\|b_{\varepsilon}\|_{L^1}.
+\end{equation}
+The estimate applies to a spacetime linear test and to a sharp-time
+linear test as well, using their respective partitions. Each coefficient
+of a shifted action is a fixed multiple of \(h_{\varepsilon}H_{\varepsilon}^{4-j}\), and these
+converge strongly after lifting in \(L^2\), hence in \(L^1\) on the
+common support. For example, on a uniformly bounded range the powers
+are Lipschitz, so this follows from \(L^2\) convergence of both
+factors and the bound on their essential suprema. The coefficients
+\(J_{\varepsilon}\) and \(q_{\varepsilon}\) likewise converge in \(L^1\). Thus, with the
+partition fixed, the deterministic integral of every lifted coefficient
+over each part converges. The finite vector of Gaussian field values
+at the representatives converges in law by its covariance convergence.
+Its polynomial expressions, with the convergent deterministic
+coefficients and regularized Wick constant, converge jointly in law.
+Letting \(\delta\downarrow0\) in \eqref{eq:window-partition-error}
+proves convergence in law of the regularized vector
+\[
+ (U^H_\rho,U^0_\rho,\Phi_\rho(J_{\varepsilon}),(\Phi_\rho)_0(q_{\varepsilon})).
+\]
+This last step can be tested against bounded Lipschitz functions of
+the vector, with error bounded by their Lipschitz constants times the
+sum of the \(L^1\) errors. The same argument, now using
+\eqref{eq:window-action-error} and \eqref{eq:window-phase-error}
+and sending \(\rho\downarrow0\), proves convergence in law of the
+unregularized vectors. It uses no common probability space for
+different geometries. In particular the covariance quadratic form
+\(\mathbb E\Phi(J_{\varepsilon})^2\) converges as well, since these are centered
+Gaussian variables with uniformly bounded fourth moments.
+
+\paragraph{Passage to the ratios.}
+The numerator integrands in \eqref{eq:window-ratio} are uniformly
+integrable. Indeed, their squared moduli have uniformly bounded
+expectations by Cauchy--Schwarz, the local exponential estimate at
+\(s=4\), and the Gaussian exponential bound for \(\Phi(J_{\varepsilon})\) from
+its uniformly bounded variance. The same argument without the linear
+factor applies to the denominator. The convergence in law of the
+vectors therefore gives convergence of both expectations, with real
+and imaginary parts treated separately. The limiting denominator is
+strictly positive since its integrand is almost surely strictly
+positive, and it is finite by the exponential estimate. This proves
+\eqref{eq:window-ratio} and the corresponding compact-window limits
+in the other stated geometries.
+
+\section{Passage to the vacuum}\label{sec:passage}
+
+\begin{proof}[Proof of Theorem~\ref{th:joint}]
+Fix a Weyl symbol on $X$. Choose the cutoffs in
+\eqref{eq:compact-jump-profile} once for all regulators, and a
+bounded rectangle $D$ strictly containing the observation support,
+the supports of the profiles and the one-mesh-step enlargement
+in the source. It may also be used for their continuum counterparts.
+Take $u_\kappa$ smaller than the threshold in
+\cite[Theorem~1.1]{journal} and the bulk threshold of
+Section~\ref{sec:local-insertions}. In mass-one units choose the
+intermediate exponents strictly between $\kappa$ and one so that
+the loss in the shell sum of \eqref{eq:cavity-window} leaves
+exponent $\kappa$. For fixed $m$ the resulting bound for deleting
+the interaction beyond a spacetime distance $R$ is
+$C_{m,q,p,X,b}e^{-\kappa m R}$. It holds uniformly in all sufficiently
+fine meshes, sufficiently large circumferences, all slab lengths
+larger than the support of the fixed time cutoff, and the exterior
+spatial profiles. The constants for the data are bounded uniformly
+by the dispersion estimates of Section~\ref{sec:coarsedata}.
+
+In the plane let $A_R$ denote the right side of the compact-jump
+formula with the interaction restricted to the ball of radius $R$ about the origin,
+the line data, and profile one in the ball. We include the scalar
+$e^{-E(H)/2}$ in $A_R$. For every sufficiently large $R$, on the
+line choose a compact spatial cutoff $g$ equal to one on the
+projection of that ball and use slabs with $T>R$. Truncation then
+gives exactly $A_R$. At fixed $g$ let $T\to\infty$. Next exhaust
+the line by such plateaus and apply the local norm convergence of
+\cite[Theorem~1.1]{journal} to the fixed, locally represented Weyl.
+The bound uniform in $g,T$ gives
+\begin{equation}\label{eq:plane-window}
+  |\omega_\infty(W(q_{\rm line},p_{\rm line}))-A_R|
+                    \le C_{m,q,p,X,b}e^{-\kappa m R}.
+\end{equation}
+
+On a torus, for fixed $R$ take $\ell>2(R+1)$ and $T>R$. The restricted
+Gaussian expectation ratio is \eqref{eq:window-ratio} with
+coefficient $g\mathbf1_{W_R}$, where $W_R$ is the spacetime ball.
+Lift the ball indicator and its product with $g$ on the central copy
+of the circle and extend them by zero, keeping $g^{\rm lift}$ periodic.
+The lift of the product converges in $L^2$ to $\mathbf1_{W_R}$.
+Indeed it is the product of these lifts. Since both
+factors take values in $[0,1]$, the square of the $L^2$ error is
+at most the $L^1$ error. For $\varepsilon\le1$ the latter is bounded by
+\[
+ \|(\mathbf1_{W_R})^{\rm lift}-\mathbf1_{W_R}\|_1
+      +2R\int_{-R-1}^{R+1}(1-g^{\rm lift}(x))\,dx .
+\]
+The first term tends to zero since the ball boundary has measure
+zero, and the hypothesis on the profiles handles the second. On a
+continuum circle the lifted coefficient equals the indicator. The
+restricted expectation is independent of $T$, since the
+stationary free law has open, unbounded time. Its free scalar and
+data converge by Section~\ref{sec:coarsedata}, and its numerator
+and denominator converge by Section~\ref{sec:window-convergence}.
+Denote this full restricted expression by $A_{r,L,R}$, and its
+continuum-circle version by $A_{L,R}^{\rm ct}$. At each fixed
+regulator the full, untruncated slab matrix elements tend to the
+ground-state values. Taking that limit in the uniform truncation
+inequality gives, for the lattice characteristic function $\chi_{r,L}^g$,
+\begin{equation}\label{eq:final-window}
+ |\chi_{r,L}^{g}(q,p)-\omega_\infty(W(q_{\rm line},p_{\rm line}))|
+  \le 2C_{m,q,p,X,b}e^{-\kappa m R}+|A_{r,L,R}-A_R|.
+\end{equation}
+The same bound holds on the continuum circle with $A_{L,R}^{\rm ct}$.
+For fixed $R$ the last term tends to zero in either stated limit.
+Letting $R$ increase proves pointwise convergence of the
+characteristic functions.
+
+The line state is normal on a bounded interval containing all the
+smearings. Strong continuity of the Fock Weyl operators there
+therefore gives regularity of its finite-mode pullback. The
+Stone--von Neumann multiplicity theorem gives its density in the
+common Schr\"odinger representation. The finite-mode argument of
+\cite[proof of Theorem~4.1]{companion} therefore upgrades both
+convergences to trace norm. In detail the Weyl inversion formula
+for a Gaussian rank-one projection, and its translates, gives
+convergence against compact operators by dominated convergence.
+For positive densities $D$ one has
+$\|D-PDP\|_1\le2\sqrt{1-\Tr(PD)}$ for every projection $P$,
+by factoring through $D^{1/2}$ and applying Hilbert--Schmidt
+Cauchy--Schwarz. Choose a finite-rank $P$ capturing arbitrarily
+nearly all of the limiting trace. Both the compressed matrix
+entries and $\Tr(PD)$ converge, proving
+\eqref{eq:ct-conclusion} and \eqref{eq:joint-conclusion}.
+
+If \eqref{eq:coarse-uniform} failed, there would be $r_n\to\infty$
+and admissible $L_n\ge L_0$ for which the error stayed above a
+positive number. An unbounded subsequence of lengths has a further
+subsequence tending to infinity, contradicting
+\eqref{eq:ct-conclusion}--\eqref{eq:joint-conclusion} by the triangle
+inequality. Bounded admissible lengths take finitely many values.
+A constant subsequence contradicts the fixed-volume limit
+\cite[Theorem~4.1]{companion}, restricted to $X$.
+\end{proof}
+
+For the boundary comparison of \cite[(5.1)]{companion}, take compact
+line cutoffs $g_L$ with plateau distance $d_L\to\infty$ about the
+fixed spatial support. The distance between their pullbacks and the
+continuum torus pullbacks on $\W(X)$ is at most
+$\|D^{\rm ct}_{L,X}-D^{\rm line}_X\|_1+
+ C_{\rm vac}e^{-\kappa m d_L}$. Both summands tend to zero.
+Equation~\eqref{eq:final-window} separates the explicit
+interaction-truncation error from the fixed-window regulator limit.
+Proposition~\ref{prop:occupation} gives a quantitative finite-rank
+truncation and converts a bound on the fixed-window comparison over
+a bounded set of Weyl data into a trace-norm estimate.
+
+\section{Excitation gaps and sharp-time moments}
+\label{sec:joint-gap-moments}
+
+\begin{proposition}\label{prop:gap}Fix $0<\kappa<1$. Use the finite periodic nearest-neighbour mesh,
+with any spatial profile $0\leq g\leq1$, or the matched continuum
+circle Hamiltonian with $g=1$. The mesh and circumference are in the
+uniform range of Section~\ref{sec:joint-bulk}. Write $K_g$ for the
+Hamiltonian in its Gaussian realization, $\Omega_g>0$ for its
+normalized ground vector, and $H_g=K_g-\inf\operatorname{spec}K_g$.
+In each case we use the fixed-model construction, positivity improvement
+and Feynman--Kac formula. There is a $\lambda_\kappa>0$ such that if
+$0\leq\lambda/m^2<\lambda_\kappa$, then
+\begin{equation}\label{eq:joint-gap-moments}
+ \operatorname{spec}H_g\subset\{0\}\cup[\kappa m,\infty),\qquad
+ \|V(f)^n\Omega_g\|^2\leq C_{m,\kappa,n,A}\lambda^{2n}\quad(n\geq1).
+\end{equation}
+Here $V(f)=\lambda\int_I f(x){:}\varphi(x)^4{:}\,dx$ is the sharp-time
+multiplication operator with the native vacuum Wick reference, $I$ is
+an arc of length at most $A$, and $f$ is real with $|f|\leq1$ and
+supported in $I$. On a mesh the integral is the spacing-weighted
+sum. Constants are uniform in the indicated meshes, circumferences,
+profiles and smearings. \end{proposition}
+
+\begin{proof}
+Work first at mass one and choose $\kappa<\sigma<\nu<1$ in the
+kernel and activity bounds. For a real spatial test $f$, let
+$F_f=e^{i\varphi(f)}$. The insertion $F_f$ and its complex conjugate
+satisfy \eqref{eq:cavity-mark-activity}, by specializing the
+exponential mark to its imaginary linear term, with zero action
+and area source. This applies to every real vector on the finite
+mesh and to every real smooth test on the fixed circle. At each
+fixed circumference the observation center set is finite even for
+a test supported on the entire circle.
+In the two-mark calculation of Section~\ref{sec:local-insertions}
+both marks now have their respective $L^8$ bound
+\eqref{eq:cavity-mark-activity}. The same site sum uses two auxiliary
+source radii, each allowed to depend on its mark, while the bulk
+smallness allowance for $\lambda$ is independent of either mark.
+The coefficient of their product in the logarithm is the bilinear
+covariance. For slices at $0$ and $t$ their center sets have
+distance at least $t-C$ with $C$ the uniform time cell diameter.
+Collapsing each center set preserves their mutual distance, and
+the diameters of the connected tuple sum to at least that distance.
+Thus for the slab $b_{T,g}=\mathbf1_{[-T,T]}g$, with $T>t$,
+\begin{equation}\label{eq:joint-two-weyl-time}
+ \big|\operatorname{Cov}_{\mu_{b_{T,g}}}
+      (\overline{F_f}(\Phi_0),F_f(\Phi_t))\big|
+ \leq C_f e^{-\kappa t}.
+\end{equation}
+The source radii enter $C_f$. The exponent and coupling threshold
+are common to all tests.
+
+For bounded multiplication operators $A,B$, the Feynman--Kac and
+Markov formulas identify the two-slice slab expectation with
+\[
+ \frac{\langle e^{-TH_g}1,\,A e^{-tH_g}B e^{-(T-t)H_g}1\rangle}
+      {\|e^{-TH_g}1\|^2}.
+\]
+Take $T\to\infty$ at fixed geometry and fixed $t$. By spectral
+calculus $e^{-sH_g}1\to\langle\Omega_g,1\rangle\Omega_g$ in $L^2$,
+with nonzero overlap by positivity. Applying the same formula to
+the one-slice means, \eqref{eq:joint-two-weyl-time} implies
+\[
+ 0\leq\langle\zeta_f,e^{-tH_g}\zeta_f\rangle\leq C_f e^{-\kappa t},
+ \qquad \zeta_f=(1-|\Omega_g\rangle\langle\Omega_g|)F_f\Omega_g .
+\]
+The complex span of $F_f\Omega_g$ is dense. Indeed, orthogonality
+makes the finite complex measure $\overline v\Omega_g\,d\nu$ have
+zero Fourier transform on every finite family of real time-zero
+test coordinates (apply it to every real linear combination of
+the family). Take the site coordinates on the mesh or the real
+Fourier coordinates on the circle. They generate the field
+sigma-algebra. Fourier uniqueness makes every finite-dimensional
+pushforward zero, so the monotone class theorem gives zero measure
+on the generated sigma-algebra.
+Strict positivity of $\Omega_g$ then gives $v=0$. For every
+$0\leq E<\kappa$, the spectral theorem bounds
+$e^{-Et}\|\mathbf1_{[0,E]}(H_g)\zeta_f\|^2$ by the displayed
+matrix element. Let $t\to\infty$, then use density on the orthogonal
+complement of the simple ground vector and let $E\uparrow\kappa$.
+The fixed-geometry slab projection suffices for this step.
+
+For the moments put $U_\rho(f)=\int_I f(x)H_4(X_{a,\rho}(0,x);c_\rho)\,dx$
+with the mask and reference variance of Section~\ref{sec:joint-bulk}.
+Its observation centers form a set $\obs$ of uniformly bounded
+cardinality for $|I|\leq A$. The noise derivative estimate for this
+slice is
+\[
+ \|\partial_S U_\rho(f)\|_q\leq C_A(q-1)^2
+    e^{-\nu\sum_{j\in S}d(j,\obs)},\qquad q\geq2,
+\]
+and the derivative is zero for $|S|>4$. For each differentiated
+noise direction scale its kernel by $e^{\nu d(j,\obs)}$. Its variance
+and mixed covariances are bounded by the remote kernel estimate,
+while the unscaled Wick contractions are bounded by $G(0,x-y)$
+and the same-variable deficits are bounded. The squared Gaussian
+$L^2$ estimate then follows by integrating the finite products of
+covariance factors with \eqref{eq:joint-kern-slices}; the slice
+measure of $I$ is uniformly bounded (by $A+\varepsilon$ on the
+mesh). Hypercontractivity proves the assertion. This argument
+includes the spatial diagonal in all mesh sums.
+
+Use the single mark $U_\rho(f)^{2n}$. Distributing the directions
+among its $2n$ factors and using H\"older with factor exponent
+$16n$ shows that its M\"obius activity is bounded in $L^8$ by
+$C_{n,A}e^{-\nu\sum_{j\in S}d(j,\obs)}$; it vanishes for $|S|>8n$.
+At fixed geometry these marks converge in every finite Gaussian
+$L^q$ upon removing the kernel cutoff and then exhausting noise.
+For the slice Wick limit the mixed Wick contractions converge off
+the continuum diagonal, and also on the lattice diagonal at each
+fixed positive mesh. They are dominated by bounded deficits and
+powers of $G(0,x-y)$, integrable by \eqref{eq:joint-kern-slices}.
+Wick isometry, hypercontractivity and H\"older give convergence
+of the smeared power. In the full noise the slice covariances
+$(K_\rho*K_\rho)(0,\cdot)$ and $(K_\rho*K)(0,\cdot)$ increase to
+$G(0,\cdot)$ and converge in every finite $L^j$ by
+\eqref{eq:joint-kern-slices}. Spatial mollification convolves the
+slice covariance with an approximate identity and has the same
+$L^j$ limit. At fixed heat cutoff, the mixed covariance with a
+spatially mollified field converges in $L^j$ to $(K_\rho*K)(0,\cdot)$
+as the mollifier is removed. Wick's isometry now identifies the two
+sharp-time fourth powers tested on $I$. The one-mark
+coefficient bound in Section~\ref{sec:local-insertions} therefore
+gives $\mathbb E_{\mu_{b_{T,g}}}|V(f)(\Phi_0)|^{2n}\leq C_{n,A}\lambda^{2n}$.
+Apply the bounded one-slice formula to
+$\min\{|V(f)|^{2n},R\}$ and take $T\to\infty$ at fixed $R$. Monotone
+convergence as $R\to\infty$ proves the ground-state moment and the
+claimed operator domain. All lower positive moments follow from
+H\"older. Rescaling time and space by $m$ changes the coupling to
+$\lambda/m^2$ and the temporal decay rate to $\kappa m$. The
+rescaling of the sharp-time integral is included in $C_{m,\kappa,n,A}$.
+\end{proof}
+
+\section{A bound on the occupation of the coarse modes}
+
+Write $d=|X|$. In the common representation use the position and
+momentum generators $Q_j,P_j$ for the coarse site smears
+$b^{-1/2}\mathbf1_{\{x_j\}}$, with $x_j\in X$. Thus
+$[Q_j,P_k]=i\delta_{jk}$. Define the oscillator number operator by
+its closed quadratic form
+\[
+ N_X=\tfrac12\sum_{j=1}^d(Q_j^2+P_j^2-1).
+\]
+This choice of canonical coordinates is fixed throughout the comparison.
+
+\begin{proposition}\label{prop:occupation}
+In the weak-coupling range of Theorem~\ref{th:joint} the density
+operators there satisfy
+$\Tr(DN_X)\le C_X<\infty$ uniformly for sufficiently fine meshes,
+sufficiently large circumferences and all lattice profiles $0\le g\le1$.
+The constant may depend on $m,\kappa,b,X$. For two normalized
+densities $D,D'$ with this occupation bound put $\Delta=D-D'$.
+In coordinates $z=(u,v)\in\R^{2d}$ define
+\[
+ \eta_S=\sup_{|z|\le S}|\Tr(\Delta W(z))|,\qquad
+ W(u,v)=\exp\big(i(u\cdot Q+v\cdot P)\big).
+\]
+For $S\ge1$ and integers $n\ge0$ one has
+\begin{equation}\label{eq:quantitative-compression}
+ \|\Delta\|_1 \le 4\sqrt{\frac{C_X}{n+1}}
+  +\sqrt{\binom{n+d}{d}}\left(
+       \frac{S^{2d}\eta_S^2}{2^d d!}+\frac{16(2C_X+d)}{S^2}
+                            \right)^{1/2}.
+\end{equation}
+In particular $\|\Delta\|_1\le C_{d,C_X}(S^d\eta_S+S^{-1})^{1/(d+1)}$.
+\end{proposition}
+
+\begin{proof}
+Fix one real coarse momentum smear $p$ and its compact profile $H$.
+For the translation by $\tau p$ the profile and source are $\tau H$
+and $\tau J$. At zero position smear the integrand in
+\eqref{eq:compact-jump-identity} is positive. The unshifted slab
+measure is invariant under $\Phi\mapsto-\Phi$. Jensen's inequality
+and the Wick binomial consequently give
+\[
+ \langle\widehat\psi_T,W(0,\tau p)\widehat\psi_T\rangle
+ \ge \exp\left[-\tau^2 E(H)/2
+   -6\lambda\tau^2\,\mathbb E_h\int hH^2{:}\Phi^2{:}
+   -\lambda\tau^4\int hH^4\right],
+\]
+where the integrals use spacetime Haar measure and $\mathbb E_h$
+denotes expectation under $\mu_h$. At fixed regulator and slab their
+integrability follows by H\"older from the Wick moment bounds and the
+finite-volume exponential stability estimates. The terms involving the linear
+source and the odd Wick powers have mean zero. The order-two case
+of Lemma~\ref{lem:cavity-local}, summed over the cells of the fixed
+support of $H$, uniformly bounds the absolute value of the signed Wick
+expectation. The energy and the integral of $H^4$ are bounded by
+Section~\ref{sec:coarsedata}. The right side is therefore bounded
+below by $e^{-A_p\tau^2-B_p\tau^4}$ for fixed finite $A_p,B_p\ge0$.
+
+For a fixed coarse position smear $q$ the one-mark expansion gives
+$\mathbb E_h|\Phi_0(q)|^2\le C_q$. Indeed the masked linear
+variable $Y$ has Gaussian $L^s$ norm at most
+$C_s(2m)^{-1/2}\|q\|_2$ by the slice covariance. Its derivative in
+a remote noise cell has $L^s$ norm at most
+$C_{s,q}e^{-\nu d(j,\obs)}$ by the remote kernel bound, in the
+mass-one coordinates of Section~\ref{sec:local-insertions}.
+The product rule then gives \eqref{eq:cavity-mark-activity} for
+$Y^2$, with derivatives of order greater than two equal to zero.
+Its normalized one-mark expectation is bounded by the rooted sum
+there. The inequality $1-\cos t\le t^2/2$ bounds the defect of the
+real part of the position characteristic function by $C_q\tau^2/2$.
+
+Both bounds pass to the fixed-regulator vacua as $T\to\infty$ and
+to the line vacuum by local convergence. For a self-adjoint generator
+$B$ with spectral probability measure $\mu_B$ in one of these states,
+Fatou's lemma gives
+\[
+ \int t^2\,d\mu_B(t)
+ \le \liminf_{\tau\to0}\int \frac{2(1-\cos(\tau t))}{\tau^2}\,d\mu_B(t).
+\]
+This bounds every canonical position and momentum second moment.
+Summing the form expectations over the $d$ modes yields the stated
+occupation bound.
+
+Let $\Pi_n=\mathbf1_{[0,n]}(N_X)$. Counting oscillator multi-indices
+gives $\operatorname{rank}\Pi_n=\binom{n+d}{d}$, and the spectral
+bound gives $\Tr((1-\Pi_n)D)\le C_X/(n+1)$. Two applications of the
+trace-norm compression inequality in the proof of Theorem~\ref{th:joint}
+give the first term of \eqref{eq:quantitative-compression}. The
+compressed difference has trace norm at most
+$\sqrt{\operatorname{rank}\Pi_n}\,\|\Delta\|_2$, where $\|\cdot\|_2$
+here denotes the Hilbert--Schmidt norm.
+
+For a trace-class operator $B$ put $\chi_B(z)=\Tr(BW(z))$. The identity
+\[
+ \|B\|_2^2=(2\pi)^{-d}\int_{\R^{2d}}|\chi_B(z)|^2\,dz
+\]
+follows first for finite-rank operators with Schwartz kernel $k_B$.
+Indeed $\chi_B(u,v)$ is the Fourier integral with phase $e^{iu\cdot x}$
+of $k_B(x+v/2,x-v/2)$ in $x$. Fourier Plancherel and the unit
+Jacobian of the change of variables give the identity. Approximation
+in trace norm gives both uniform convergence of characteristic
+functions and Hilbert--Schmidt convergence, proving the general case.
+
+For any one of the $2d$ canonical generators $B$, let $U_t=e^{itB}$.
+The spectral theorem gives
+$\|(U_t-1)D^{1/2}\|_2\le |t|(\Tr(DB^2))^{1/2}$. Since
+$\|D^{1/2}\|\le1$, decomposing the conjugation difference gives
+$\|U_tDU_t^*-D\|_2\le2|t|(\Tr(DB^2))^{1/2}$.
+Weyl conjugation multiplies $\chi_D(z)$ by $e^{\pm it z_j}$ for
+the conjugate coordinate $z_j$. Apply the Hilbert--Schmidt identity
+to $U_t\Delta U_t^*-\Delta$, divide by $t^2$ in the squared norm,
+and take the lower limit as $t\to0$. Summing the resulting Fatou
+bounds and using $(a+b)^2\le2(a^2+b^2)$ gives
+\[
+ (2\pi)^{-d}\int |z|^2|\chi_\Delta(z)|^2\,dz
+ \le 8\sum_{j=1}^d\Tr\big((D+D')(Q_j^2+P_j^2)\big)
+ \le 16(2C_X+d).
+\]
+On the ball $|z|\le S$ use
+$(2\pi)^{-d}\operatorname{vol}(B_{2d}(S))=S^{2d}/(2^d d!)$.
+The weighted integral bounds the complementary contribution by
+$16(2C_X+d)S^{-2}$. This proves \eqref{eq:quantitative-compression}.
+For $a=S^d\eta_S+S^{-1}\le1$ choose
+$n+1=\lceil a^{-2/(d+1)}\rceil$. For $a\ge1$ use $\|\Delta\|_1\le2$.
+\end{proof}
+
+In \eqref{eq:quantitative-compression} one can bound $\eta_S$ by finitely
+many measurements. For a $\delta$-net $\mathcal F$ in the ball of radius
+$S$ one has
+\[
+ \eta_S\le \max_{z\in\mathcal F}|\chi_\Delta(z)|
+                       +(S+2\sqrt{2C_X+d})\delta .
+\]
+Indeed, for $z,w$ in the ball the Weyl product phase contributes at
+most $S|z-w|/2$ to the variation of either state's characteristic
+function. Writing $y=z-w$, Hilbert--Schmidt Cauchy--Schwarz bounds the
+other term by $\|(W(y)-1)D^{1/2}\|_2$. The scalar inequality
+$|e^{it}-1|\le |t|$ and Cauchy--Schwarz over the $2d$ canonical
+generators bound this by $|y|\sqrt{2C_X+d}$. For the latter bound,
+approximate each vector in the oscillator form domain by Schwartz
+vectors in its form norm and use closedness of the Weyl generator.
+Taking the difference of the two states proves the assertion.
+
+\begin{thebibliography}{10}
+\bibitem{GJS} J.~Glimm, A.~Jaffe, and T.~Spencer,
+The Wightman axioms and particle structure in the $\mathcal P(\phi)_2$
+quantum field model, \href{https://doi.org/10.2307/1970959}{\emph{Ann. of Math.}}
+(2) \textbf{100} (1974), 585--632.
+\bibitem{GRS} F.~Guerra, L.~Rosen, and B.~Simon,
+The $P(\phi)_2$ Euclidean quantum field theory as classical statistical
+mechanics. I, \href{https://doi.org/10.2307/1970988}{\emph{Ann. of Math.}}
+(2) \textbf{101} (1975), 111--189.
+\bibitem{MMST} V.~Morinelli, G.~Morsella, A.~Stottmeister and Y.~Tanimoto,
+Scaling limits of lattice quantum fields by wavelets,
+\emph{Comm. Math. Phys.} \textbf{387} (2021), 299--360.
+\bibitem{Simon} B.~Simon, \emph{The $P(\Phi)_2$ Euclidean (Quantum) Field
+Theory}, Princeton Series in Physics, Princeton University Press, 1974.
+\bibitem{journal} A.~Stottmeister, \emph{Exponential local convergence of the
+$P(\varphi)_2$ vacuum at weak coupling}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/be69e1d/part_i/journal.pdf}{manuscript}.
+\bibitem{companion} \emph{Spatial cutoffs and lattice resolution in the
+$P(\varphi)_2$ model}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/be69e1d/companion/cutoffs-and-resolution.pdf}{project manuscript}.
+\bibitem{model} \emph{Part II finite-scale model sheet}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/be69e1d/part_ii/lamport_part_ii_model_sheet.pdf}{project note}.
+\bibitem{free} \emph{Part II free fixed-coarse rate}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/be69e1d/part_ii/lamport_part_ii_free_fixed_coarse_rate.pdf}{project note}.
+\bibitem{diagonal} \emph{The quadratic OAR model obstructs diagonal local
+state-norm convergence}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/be69e1d/part_ii/lamport_part_ii_quadratic_obstruction.tex}{project note}.
+\bibitem{V3} \emph{Gate (II.11), phase V3: The continuum torus package}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/be69e1d/part_ii/v3_continuum_package.pdf}{project note}.
+\bibitem{V4} \emph{Gate (II.11), phase V4: Fixed-$t$ convergence,
+partition functions and the derived gap}, 2026,
+\href{https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/be69e1d/part_ii/v4_assembly.pdf}{project note}.
+\end{thebibliography}
+\end{document}

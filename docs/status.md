@@ -6,6 +6,10 @@ title: Status
 
 Current results and the dated proof and audit record.
 
+## Joint quartic limit, 8 December 2026
+
+At sufficiently weak coupling the periodic quartic vacuum converges in trace norm to the Part I line vacuum on every fixed finite set of physical D4 modes. This holds for arbitrary growing continuum circumferences and for every joint sequence of refinements and growing compatible lattice tori. Lattice interaction profiles in $[0,1]$ may approach one locally in physical mean. The theorem and the bounds on the spectral gap, sharp-time interaction moments, and coarse-mode occupation are in `part_ii/local-quartic-limit.pdf`. [Part II results](#part-ii-and-the-fixed-coarse-torus-limit)
+
 ## Part I journal manuscript, 7 December 2026
 
 Theorem 2.1 derives weak-coupling clustering uniformly for compact measurable spacetime cutoffs. Theorem 1.1 gives a cutoff gap of at least κm and a local vacuum error bounded by C exp(−κmd) for any fixed 0 < κ < 1 and sufficiently small λ/m², where m is the bare mass and d is the spatial plateau buffer. The line vacuum is pure and locally normal, and its own time-translation generator has a simple zero eigenvalue and gap at least κm. Proposition 3.5 gives the exact compact-cutoff gap m for quadratic interactions at all couplings. The general polynomial proof uses the journal’s connected expansion. [Journal manuscript](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_i/journal.pdf) · [Proof dependencies](imports.md)
@@ -174,7 +178,7 @@ C5 records transcription fidelity. Items 1–4 cover the cutoff class, observabl
 
 ## Part II and the fixed-coarse torus limit
 
-Part II studies lattice refinement for the homogeneous Wick-quartic model on a fixed torus. V4 Theorems 6.2 and 6.4 close gate (II.11), identifying the full-sequence limit on each fixed coarse Weyl algebra with the regular continuum torus vacuum at the stated parameters. The companion shows that the coarse density matrices converge in trace norm, equivalently in the norm of the restricted states on that algebra. Both the coarse scale and torus size are fixed. [V4 assembly](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_ii/v4_assembly.tex) · [Cutoffs and resolution](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/companion/cutoffs-and-resolution.pdf)
+Part II studies lattice refinement for the homogeneous Wick-quartic model on a fixed torus. V4 Theorems 6.2 and 6.4 close gate (II.11), identifying the full-sequence limit on each fixed coarse Weyl algebra with the regular continuum torus vacuum at the stated parameters. The companion shows that the coarse density matrices converge in trace norm, equivalently in the norm of the restricted states on that algebra. In V4 both the coarse scale and the torus size are fixed. The 8 December theorem treats the joint limit at weak coupling. [V4 assembly](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/part_ii/v4_assembly.tex) · [Cutoffs and resolution](https://github.com/alexander-stottmeister/pphi2-cutoff-removal/blob/main/companion/cutoffs-and-resolution.pdf)
 
 | claim | status |
 |---|---|
@@ -186,8 +190,10 @@ Part II studies lattice refinement for the homogeneous Wick-quartic model on a f
 | Battle–Federbush as a source for OAR-uniform CE1/CE2 | **not available** — the cited note treats different phase-cell variables |
 | fixed-torus interacting gap along lattice refinement | converges to the strictly positive continuum torus gap by V4 Theorem 5.2 |
 | full-sequence interacting convergence in norm at fixed coarse resolution | **proved** for each fixed torus and coarse scale by the companion |
-| interacting gap and local interaction moment uniform in the torus size and spatial cutoff profile | **open** for the lattice comparison |
-| interacting Lieb–Robinson bound uniform in resolution and joint volume–resolution limit to the line | **open** |
+| interacting gap and sharp-time local interaction moments uniform in torus size | proved at weak coupling for fine lattices with any profile in $[0,1]$ and for homogeneous continuum circles |
+| joint quartic volume and resolution limit to the line on fixed physical coarse modes | proved in trace norm at weak coupling |
+| quantitative quartic trace-norm rate in lattice spacing and circumference | open. The exterior interaction error is exponentially small for each fixed Weyl measurement |
+| interacting real-time Lieb–Robinson bound uniform in resolution | open |
 | the cited Nachtergaele–Raz–Schlein–Sims theorem | **inapplicable** to the Wick quartic: it assumes V′ ∈ L¹(ℝ) |
 | the former path (1−s)H_N + sH | **undefined** without a common Hilbert-space/form realization; removed from the corrected program |
 
